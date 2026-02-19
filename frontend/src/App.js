@@ -135,16 +135,16 @@ const HeroSection = () => {
       <div className="hero-overlay" />
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-32">
         <div className="max-w-3xl">
-          <p className="section-subtitle mb-4 animate-fade-in-up">Desde 1992 en Baleares</p>
+          <p className="text-[#FF6600] font-semibold uppercase tracking-wider text-sm mb-4 animate-fade-in-up">Desde 1992 en Baleares</p>
           <h1 
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 animate-fade-in-up stagger-1"
+            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 animate-fade-in-up stagger-1 text-white"
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
             Ideas que hacen{' '}
             <span className="text-[#FF6600]">crecer</span>{' '}
             las empresas
           </h1>
-          <p className="text-lg md:text-xl text-zinc-600 mb-10 animate-fade-in-up stagger-2 max-w-xl">
+          <p className="text-lg md:text-xl text-gray-200 mb-10 animate-fade-in-up stagger-2 max-w-xl">
             Tu socio estratégico en comunicación, diseño y marketing. 
             Transformamos tu visión en resultados tangibles.
           </p>
