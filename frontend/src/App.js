@@ -55,7 +55,7 @@ const Navigation = ({ activeSection }) => {
           <a href="#inicio" className="flex items-center gap-2" data-testid="logo-link">
             <span className="font-bold text-2xl" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               <span className="text-[#FF6600]">PXS</span>
-              <span className={isScrolled ? 'text-zinc-900' : 'text-zinc-900'}> Comunicación</span>
+              <span className={isScrolled ? 'text-zinc-900' : 'text-white'}> Comunicación</span>
             </span>
           </a>
 
@@ -66,7 +66,7 @@ const Navigation = ({ activeSection }) => {
                 key={link.href}
                 href={link.href}
                 className={`nav-link font-medium ${
-                  isScrolled ? 'text-zinc-700 hover:text-[#FF6600]' : 'text-zinc-700 hover:text-[#FF6600]'
+                  isScrolled ? 'text-zinc-700 hover:text-[#FF6600]' : 'text-white hover:text-[#FF6600]'
                 }`}
                 data-testid={`nav-${link.label.toLowerCase().replace(' ', '-')}`}
               >
@@ -81,7 +81,7 @@ const Navigation = ({ activeSection }) => {
             className="md:hidden p-2"
             onClick={() => setMobileMenuOpen(true)}
           >
-            <Menu className={isScrolled ? 'text-zinc-900' : 'text-zinc-900'} size={28} />
+            <Menu className={isScrolled ? 'text-zinc-900' : 'text-white'} size={28} />
           </button>
         </div>
       </nav>
