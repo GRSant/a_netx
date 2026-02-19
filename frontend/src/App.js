@@ -398,8 +398,8 @@ const ContactSection = () => {
           <div>
             <p className="section-subtitle mb-4">Contacto</p>
             <h2 className="section-title text-3xl sm:text-4xl lg:text-5xl mb-6">
-              ¿Tienes un proyecto{' '}
-              <span className="text-[#FF6600]">en mente</span>?
+              ¿TIENES UN PROYECTO{' '}
+              <span className="text-[#FF6600]">EN MENTE</span>?
             </h2>
             <p className="text-zinc-600 text-lg mb-8">
               ¡Vamos a trabajar juntos! Completa el formulario y nos pondremos 
