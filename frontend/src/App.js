@@ -288,81 +288,7 @@ const ServicesSection = () => {
   );
 };
 
-// Portfolio Section
-const PortfolioSection = () => {
-  const portfolioItems = [
-    {
-      image: 'https://images.pexels.com/photos/139387/pexels-photo-139387.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-      title: 'Estudio Abogados',
-      category: 'Diseño Web',
-    },
-    {
-      image: 'https://images.pexels.com/photos/1440504/pexels-photo-1440504.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-      title: 'Personal Trainer',
-      category: 'Branding',
-    },
-    {
-      image: 'https://images.pexels.com/photos/106344/pexels-photo-106344.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-      title: 'Coach Salud',
-      category: 'Marketing',
-    },
-    {
-      image: 'https://images.pexels.com/photos/6620985/pexels-photo-6620985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-      title: 'Empresa Mudanzas',
-      category: 'Diseño Web',
-    },
-    {
-      image: 'https://images.pexels.com/photos/10757834/pexels-photo-10757834.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-      title: 'Aseo Mascotas',
-      category: 'Branding',
-    },
-    {
-      image: 'https://images.pexels.com/photos/8837598/pexels-photo-8837598.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-      title: 'Jardinería',
-      category: 'Rotulación',
-    },
-  ];
-
-  return (
-    <section id="portfolio" data-testid="portfolio-section" className="py-24 md:py-32 bg-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="text-center mb-16">
-          <p className="section-subtitle mb-4">Nuestro Portfolio</p>
-          <h2 className="section-title text-3xl sm:text-4xl lg:text-5xl mb-6">
-            Creamos <span className="text-[#FF6600]">impresionantes</span> proyectos
-          </h2>
-          <p className="text-zinc-600 text-lg max-w-2xl mx-auto">
-            Descubre algunos de nuestros trabajos más destacados.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {portfolioItems.map((item, index) => (
-            <div
-              key={index}
-              className="portfolio-item group cursor-pointer"
-              data-testid={`portfolio-item-${index}`}
-            >
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover"
-                />
-                <div className="portfolio-overlay flex flex-col justify-end p-6">
-                  <span className="text-orange-400 text-sm font-medium mb-1">{item.category}</span>
-                  <h3 className="text-white text-xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                    {item.title}
-                  </h3>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+// Portfolio Section removed as per user request
 
 // Testimonials Section
 const TestimonialsSection = () => {
@@ -722,7 +648,6 @@ function App() {
       <HeroSection />
       <AboutSection />
       <ServicesSection />
-      <PortfolioSection />
       <TestimonialsSection />
       <ContactSection />
       <Footer />
