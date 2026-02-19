@@ -53,7 +53,7 @@ const Navigation = ({ activeSection }) => {
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           <a href="#inicio" className="flex items-center gap-2" data-testid="logo-link">
-            <span className="font-bold text-2xl" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <span className="font-bold text-2xl" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               <span className="text-[#FF6600]">PXS</span>
               <span className={isScrolled ? 'text-zinc-900' : 'text-zinc-900'}> Comunicación</span>
             </span>
@@ -96,7 +96,7 @@ const Navigation = ({ activeSection }) => {
       <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`} data-testid="mobile-menu">
         <div className="p-6">
           <div className="flex justify-between items-center mb-8">
-            <span className="font-bold text-xl" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <span className="font-bold text-xl" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               <span className="text-[#FF6600]">PXS</span> Comunicación
             </span>
             <button onClick={() => setMobileMenuOpen(false)} data-testid="close-mobile-menu">
@@ -204,7 +204,7 @@ const AboutSection = () => {
                 className="bg-zinc-50 rounded-2xl p-8 text-center hover:shadow-lg transition-shadow"
                 data-testid={`stat-${index}`}
               >
-                <div className="text-4xl font-extrabold text-[#FF6600] mb-2" style={{ fontFamily: 'Syne, sans-serif' }}>
+                <div className="text-4xl font-extrabold text-[#FF6600] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                   {stat.number}
                 </div>
                 <div className="text-zinc-600 font-medium">{stat.label}</div>
@@ -276,7 +276,7 @@ const ServicesSection = () => {
               <div className="service-icon w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center mb-6">
                 <service.icon className="text-[#FF6600]" size={28} />
               </div>
-              <h3 className="text-xl font-bold mb-4" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <h3 className="text-xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                 {service.title}
               </h3>
               <p className="text-zinc-600 flex-grow">{service.description}</p>
@@ -351,7 +351,7 @@ const PortfolioSection = () => {
                 />
                 <div className="portfolio-overlay flex flex-col justify-end p-6">
                   <span className="text-orange-400 text-sm font-medium mb-1">{item.category}</span>
-                  <h3 className="text-white text-xl font-bold" style={{ fontFamily: 'Syne, sans-serif' }}>
+                  <h3 className="text-white text-xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                     {item.title}
                   </h3>
                 </div>
@@ -396,7 +396,7 @@ const TestimonialsSection = () => {
         <p className="text-[#FF6600] font-semibold uppercase tracking-wider text-sm mb-4">
           Testimonios
         </p>
-        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-12" style={{ fontFamily: 'Syne, sans-serif' }}>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-12" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
           Lo que dicen nuestros clientes
         </h2>
 
@@ -409,7 +409,7 @@ const TestimonialsSection = () => {
           <p className="text-zinc-600 text-lg md:text-xl mb-8 leading-relaxed">
             "{testimonials[currentTestimonial].text}"
           </p>
-          <p className="font-bold text-zinc-900" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <p className="font-bold text-zinc-900" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
             — {testimonials[currentTestimonial].name} —
           </p>
         </div>
@@ -626,7 +626,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div>
-            <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               <span className="text-[#FF6600]">PXS</span> Comunicación
             </h3>
             <p className="text-zinc-400 mb-4">
@@ -638,7 +638,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               Servicios
             </h4>
             <ul className="space-y-2">
@@ -652,7 +652,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               Enlaces
             </h4>
             <ul className="space-y-2">
@@ -664,7 +664,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               Contacto
             </h4>
             <ul className="space-y-3">
