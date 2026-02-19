@@ -138,7 +138,7 @@ const HeroSection = () => {
           <p className="section-subtitle mb-4 animate-fade-in-up">Desde 1992 en Baleares</p>
           <h1 
             className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 animate-fade-in-up stagger-1"
-            style={{ fontFamily: 'Syne, sans-serif' }}
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
             Ideas que hacen{' '}
             <span className="text-[#FF6600]">crecer</span>{' '}
