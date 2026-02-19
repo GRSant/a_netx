@@ -260,7 +260,7 @@ const ServicesSection = () => {
         <div className="text-center mb-16">
           <p className="section-subtitle mb-4">Qué Hacemos</p>
           <h2 className="section-title text-3xl sm:text-4xl lg:text-5xl mb-6">
-            Nuestros <span className="text-[#FF6600]">SERVICIOS</span>
+            NUESTROS <span className="text-[#FF6600]">SERVICIOS</span>
           </h2>
           <p className="text-zinc-600 text-lg max-w-2xl mx-auto">
             Ofrecemos soluciones integrales de comunicación y marketing 
