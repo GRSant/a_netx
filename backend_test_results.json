@@ -1,0 +1,212 @@
+{
+  "summary": {
+    "tests_run": 9,
+    "tests_passed": 9,
+    "success_rate": 100.0,
+    "timestamp": "2026-02-19T18:04:02.477734"
+  },
+  "test_results": [
+    {
+      "test_name": "Root API Endpoint",
+      "method": "GET",
+      "url": "https://marketing-agencia.preview.emergentagent.com/api/",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "message": "PXS Comunicaci\u00f3n API - Bienvenido"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Contact Form Submission",
+      "method": "POST",
+      "url": "https://marketing-agencia.preview.emergentagent.com/api/contact",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "7a4c4c85-df37-4fe0-94a2-044da850ca58",
+        "name": "Test User 180401",
+        "email": "test@pxs.es",
+        "phone": "+34600000000",
+        "message": "This is a test message for PXS Comunicaci\u00f3n website testing.",
+        "created_at": "2026-02-19T18:04:01.235183Z",
+        "read": false
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Contact Messages",
+      "method": "GET",
+      "url": "https://marketing-agencia.preview.emergentagent.com/api/contact",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": [
+        {
+          "id": "7a4c4c85-df37-4fe0-94a2-044da850ca58",
+          "name": "Test User 180401",
+          "email": "test@pxs.es",
+          "phone": "+34600000000",
+          "message": "This is a test message for PXS Comunicaci\u00f3n website testing.",
+          "created_at": "2026-02-19T18:04:01.235183Z",
+          "read": false
+        },
+        {
+          "id": "8be78923-9223-49e8-9e50-ddb8c8093274",
+          "name": "Test Usuario",
+          "email": "test@test.com",
+          "phone": "+34600000000",
+          "message": "Mensaje de prueba",
+          "created_at": "2026-02-19T18:02:05.381560Z",
+          "read": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "test_name": "Invalid Contact Form Submission",
+      "method": "POST",
+      "url": "https://marketing-agencia.preview.emergentagent.com/api/contact",
+      "expected_status": 422,
+      "actual_status": 422,
+      "success": true,
+      "response_data": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "name"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            },
+            "url": "https://errors.pydantic.dev/2.12/v/string_too_short"
+          },
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "message"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            },
+            "url": "https://errors.pydantic.dev/2.12/v/string_too_short"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "test_name": "Create Status Check",
+      "method": "POST",
+      "url": "https://marketing-agencia.preview.emergentagent.com/api/status",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "63f5852d-26ab-4f1a-9b20-96dd5dddd7d8",
+        "client_name": "Test Client 180401",
+        "timestamp": "2026-02-19T18:04:01.765915Z"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Status Checks",
+      "method": "GET",
+      "url": "https://marketing-agencia.preview.emergentagent.com/api/status",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": [
+        {
+          "id": "63f5852d-26ab-4f1a-9b20-96dd5dddd7d8",
+          "client_name": "Test Client 180401",
+          "timestamp": "2026-02-19T18:04:01.765915Z"
+        }
+      ],
+      "error": null
+    },
+    {
+      "test_name": "Get Services",
+      "method": "GET",
+      "url": "https://marketing-agencia.preview.emergentagent.com/api/services",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": [
+        {
+          "id": "1",
+          "title": "Dise\u00f1o y Desarrollo Web",
+          "description": "Webs corporativas, e-commerce y soluciones a medida.",
+          "icon": "Globe"
+        },
+        {
+          "id": "2",
+          "title": "Marketing Online",
+          "description": "SEO, SEM y estrategias de crecimiento digital.",
+          "icon": "BarChart"
+        },
+        {
+          "id": "3",
+          "title": "Dise\u00f1o Gr\u00e1fico",
+          "description": "Identidad corporativa, branding y creatividad visual.",
+          "icon": "PenTool"
+        },
+        {
+          "id": "4",
+          "title": "Artes Gr\u00e1ficas",
+          "description": "Impresi\u00f3n de alta calidad para todos los formatos.",
+          "icon": "Printer"
+        },
+        {
+          "id": "5",
+          "title": "Rotulaci\u00f3n",
+          "description": "Visibilidad f\u00edsica para tu negocio y veh\u00edculos.",
+          "icon": "Layout"
+        },
+        {
+          "id": "6",
+          "title": "Merchandising",
+          "description": "Regalos corporativos y uniformidad laboral.",
+          "icon": "ShoppingBag"
+        }
+      ],
+      "error": null
+    },
+    {
+      "test_name": "Get Portfolio Items",
+      "method": "GET",
+      "url": "https://marketing-agencia.preview.emergentagent.com/api/portfolio",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": [],
+      "error": null
+    },
+    {
+      "test_name": "Create Portfolio Item",
+      "method": "POST",
+      "url": "https://marketing-agencia.preview.emergentagent.com/api/portfolio?title=Test Project 180402&category=Test Category&image_url=https://via.placeholder.com/400x300&description=This is a test portfolio item",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "da91563b-c2ec-4e83-95a2-e1451da99713",
+        "title": "Test Project 180402",
+        "category": "Test Category",
+        "image_url": "https://via.placeholder.com/400x300",
+        "description": "This is a test portfolio item",
+        "created_at": "2026-02-19T18:04:02.433966Z"
+      },
+      "error": null
+    }
+  ]
+}
