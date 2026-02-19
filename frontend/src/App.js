@@ -39,7 +39,6 @@ const Navigation = ({ activeSection }) => {
     { href: '#inicio', label: 'Inicio' },
     { href: '#nosotros', label: 'Quiénes Somos' },
     { href: '#servicios', label: 'Qué Hacemos' },
-    { href: '#portfolio', label: 'Portfolio' },
     { href: '#contacto', label: 'Contacto' },
   ];
 
@@ -192,8 +191,8 @@ const AboutSection = () => {
               para que tu negocio se destaque. Estamos comprometidos a mantener los más 
               altos estándares para que tu marca resista la prueba del tiempo.
             </p>
-            <a href="#portfolio" className="btn-primary inline-flex items-center gap-2" data-testid="about-cta">
-              Ver Portfolio
+            <a href="#servicios" className="btn-primary inline-flex items-center gap-2" data-testid="about-cta">
+              Ver Servicios
               <ChevronRight size={20} />
             </a>
           </div>
@@ -584,7 +583,7 @@ const Footer = () => {
             <ul className="space-y-2">
               <li><a href="#inicio" className="footer-link">Inicio</a></li>
               <li><a href="#nosotros" className="footer-link">Quiénes Somos</a></li>
-              <li><a href="#portfolio" className="footer-link">Portfolio</a></li>
+              <li><a href="#servicios" className="footer-link">Qué Hacemos</a></li>
               <li><a href="#contacto" className="footer-link">Contacto</a></li>
             </ul>
           </div>
