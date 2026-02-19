@@ -555,9 +555,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div>
             <img 
-              src="https://customer-assets.emergentagent.com/job_marketing-agencia/artifacts/zj4qerrt_PXS-ON.svg" 
+              src="https://customer-assets.emergentagent.com/job_marketing-agencia/artifacts/a82ga1fi_PXS%20EN%20BLANCO.svg" 
               alt="PXS Comunicación" 
-              className="h-10"
+              className="h-10 mb-4"
             />
             <p className="text-zinc-400 mb-4">
               Desde 1992 apoyando al desarrollo del comercio y empresas de Baleares.
