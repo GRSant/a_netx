@@ -166,9 +166,9 @@ const HeroSection = () => {
 // About Section
 const AboutSection = () => {
   const stats = [
-    { number: '30+', label: 'Años de Experiencia' },
-    { number: '500+', label: 'Proyectos Completados' },
-    { number: '200+', label: 'Clientes Satisfechos' },
+    { number: '+30', label: 'Años de Experiencia' },
+    { number: '+3500', label: 'Proyectos Completados' },
+    { number: '+700', label: 'Clientes Satisfechos' },
     { number: '6', label: 'Servicios Especializados' },
   ];
 
