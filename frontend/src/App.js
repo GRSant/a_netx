@@ -436,6 +436,242 @@ const ServicePage = () => {
   );
 };
 
+// Legal Page Component
+const LegalPage = ({ title, children }) => {
+  return (
+    <div className="min-h-screen bg-white">
+      <Navigation isScrolled={true} />
+      
+      <div className="pt-24 pb-16 bg-zinc-900">
+        <div className="max-w-4xl mx-auto px-6 md:px-12 py-16">
+          <Link 
+            to="/"
+            className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-8 transition-colors"
+          >
+            <ChevronLeft size={20} />
+            Volver al inicio
+          </Link>
+          <h1 
+            className="text-4xl sm:text-5xl font-bold text-white"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          >
+            {title}
+          </h1>
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-6 md:px-12 py-16">
+        <div className="prose prose-lg max-w-none">
+          {children}
+        </div>
+      </div>
+
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
+};
+
+// Aviso Legal Page
+const AvisoLegalPage = () => {
+  return (
+    <LegalPage title="AVISO LEGAL">
+      <h2 className="text-xl font-bold mt-8 mb-4">1. Datos de Identificación</h2>
+      <p className="text-zinc-600 mb-4">
+        En cumplimiento con el deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), a continuación se exponen los datos identificativos de la entidad:
+      </p>
+      <ul className="list-disc pl-6 text-zinc-600 mb-4">
+        <li>Nombre de la empresa: PXS Comunicación</li>
+        <li>NIF/CIF: [Tu NIF/CIF]</li>
+        <li>Dirección: Baleares, España</li>
+        <li>Teléfono: +34 600 682 858</li>
+        <li>Correo electrónico: info@pxs.es</li>
+      </ul>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">2. Acceso al Sitio Web</h2>
+      <p className="text-zinc-600 mb-4">
+        El acceso y/o uso de este sitio web atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, los presentes términos de uso. El acceso y/o uso de ciertos contenidos y servicios puede estar sujeto a condiciones particulares que, según el caso, sustituyen, completan y/o modifican este aviso legal.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">3. Uso del Sitio Web</h2>
+      <p className="text-zinc-600 mb-4">
+        El USUARIO se compromete a utilizar el sitio web y sus servicios y contenidos de forma conforme a la ley, la moral, el orden público y los presentes términos de uso. Asimismo, se compromete a hacer un uso adecuado de los servicios y/o contenidos del sitio web y a no emplearlos para realizar actividades ilícitas o constitutivas de delito, que atenten contra los derechos de terceros y/o que infrinjan la regulación sobre propiedad intelectual e industrial, o cualesquiera otras normas del ordenamiento jurídico aplicable.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">4. Responsabilidad</h2>
+      <p className="text-zinc-600 mb-4">
+        El titular del sitio web no se hace responsable de los daños y perjuicios de cualquier naturaleza que pudieran derivarse de:
+      </p>
+      <ul className="list-disc pl-6 text-zinc-600 mb-4">
+        <li>La falta de disponibilidad, mantenimiento y efectivo funcionamiento del sitio web y/o de sus servicios o contenidos.</li>
+        <li>La existencia de virus, programas maliciosos o lesivos en los contenidos.</li>
+        <li>El uso ilícito, negligente, fraudulento o contrario a este aviso legal.</li>
+        <li>La falta de licitud, calidad, fiabilidad, utilidad y disponibilidad de los servicios prestados por terceros y puestos a disposición de los usuarios en el sitio web.</li>
+      </ul>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">5. Propiedad Intelectual e Industrial</h2>
+      <p className="text-zinc-600 mb-4">
+        Todos los derechos de propiedad intelectual e industrial sobre los contenidos de este sitio web están reservados y, por tanto, queda prohibida su reproducción, distribución, comunicación pública y transformación, salvo autorización expresa del titular.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">6. Política de Privacidad</h2>
+      <p className="text-zinc-600 mb-4">
+        La recogida y tratamiento de datos personales se realizará de conformidad con nuestra <Link to="/politica-privacidad" className="text-[#FF6600] hover:underline">Política de Privacidad</Link>.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">7. Ley Aplicable y Jurisdicción</h2>
+      <p className="text-zinc-600 mb-4">
+        Las presentes condiciones se rigen por la legislación española. Para cualquier controversia que pudiera surgir, las partes se someten a los Juzgados y Tribunales de Palma de Mallorca.
+      </p>
+    </LegalPage>
+  );
+};
+
+// Política de Privacidad Page
+const PoliticaPrivacidadPage = () => {
+  return (
+    <LegalPage title="POLÍTICA DE PRIVACIDAD">
+      <h2 className="text-xl font-bold mt-8 mb-4">1. Introducción</h2>
+      <p className="text-zinc-600 mb-4">
+        Esta Política de Privacidad tiene como objetivo informarte sobre cómo PXS Comunicación recopila, utiliza y protege tus datos personales cuando visitas nuestro sitio web. Queremos que te sientas seguro y protegido al proporcionarnos tus datos personales, y nos comprometemos a utilizarlos de manera responsable y conforme a la normativa vigente en materia de protección de datos.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">2. Datos Personales que Recopilamos</h2>
+      <p className="text-zinc-600 mb-4">
+        Cuando visitas nuestro sitio web, es posible que recopilemos los siguientes datos personales:
+      </p>
+      <ul className="list-disc pl-6 text-zinc-600 mb-4">
+        <li>Información de contacto, como nombre, dirección de correo electrónico y número de teléfono.</li>
+        <li>Información demográfica, como tu edad, género, ubicación y preferencias.</li>
+        <li>Datos de inicio de sesión, como nombre de usuario y contraseña.</li>
+        <li>Información sobre tu dispositivo y navegación, como la dirección IP, tipo de navegador, sistema operativo y páginas visitadas.</li>
+      </ul>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">3. Uso de tus Datos Personales</h2>
+      <p className="text-zinc-600 mb-4">
+        Utilizamos tus datos personales para los siguientes fines:
+      </p>
+      <ul className="list-disc pl-6 text-zinc-600 mb-4">
+        <li>Para proporcionarte los servicios y contenidos solicitados.</li>
+        <li>Para mejorar y personalizar tu experiencia en nuestro sitio web.</li>
+        <li>Para enviarte información relevante sobre nuestros productos, servicios y promociones, siempre que hayas dado tu consentimiento.</li>
+        <li>Para responder a tus preguntas y proporcionarte asistencia al cliente.</li>
+        <li>Para cumplir con las obligaciones legales y regulaciones aplicables.</li>
+      </ul>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">4. Compartir tus Datos Personales</h2>
+      <p className="text-zinc-600 mb-4">
+        Podemos compartir tus datos personales con terceros en las siguientes circunstancias:
+      </p>
+      <ul className="list-disc pl-6 text-zinc-600 mb-4">
+        <li>Con proveedores de servicios que nos ayudan a operar y mantener nuestro sitio web.</li>
+        <li>Con autoridades competentes cuando sea necesario para cumplir con la ley o proteger nuestros derechos, privacidad, seguridad u otros intereses legítimos.</li>
+        <li>Con tu consentimiento expreso.</li>
+      </ul>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">5. Seguridad de tus Datos Personales</h2>
+      <p className="text-zinc-600 mb-4">
+        Tomamos medidas de seguridad razonables para proteger tus datos personales contra el acceso no autorizado, la divulgación, la alteración o la destrucción. Sin embargo, ten en cuenta que ninguna transmisión por internet o sistema de almacenamiento de datos es completamente seguro.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">6. Tus Derechos de Privacidad</h2>
+      <p className="text-zinc-600 mb-4">
+        Tienes ciertos derechos en relación con tus datos personales, que incluyen el derecho de acceder, corregir, eliminar, limitar el procesamiento y oponerte al procesamiento. Si deseas ejercer alguno de estos derechos, ponte en contacto con nosotros a través de info@pxs.es
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">7. Contacto</h2>
+      <p className="text-zinc-600 mb-4">
+        Si tienes alguna pregunta o comentario sobre nuestra Política de Privacidad, no dudes en ponerte en contacto con nosotros a través de info@pxs.es.
+      </p>
+    </LegalPage>
+  );
+};
+
+// Política de Cookies Page
+const PoliticaCookiesPage = () => {
+  return (
+    <LegalPage title="POLÍTICA DE COOKIES">
+      <h2 className="text-xl font-bold mt-8 mb-4">1. Introducción</h2>
+      <p className="text-zinc-600 mb-4">
+        Esta Política de Cookies tiene como objetivo informarte sobre el uso de cookies y tecnologías similares en el sitio web de PXS Comunicación. Al utilizar nuestro sitio web, aceptas el uso de cookies de acuerdo con esta política.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">2. ¿Qué son las Cookies?</h2>
+      <p className="text-zinc-600 mb-4">
+        Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas un sitio web. Estos archivos contienen información que se utiliza para mejorar la experiencia de navegación, como recordar tus preferencias y realizar un seguimiento de tu actividad en el sitio.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">3. Tipos de Cookies que Utilizamos</h2>
+      <p className="text-zinc-600 mb-4">
+        Utilizamos los siguientes tipos de cookies en nuestro sitio web:
+      </p>
+      <ul className="list-disc pl-6 text-zinc-600 mb-4">
+        <li><strong>Cookies esenciales:</strong> Estas cookies son necesarias para el funcionamiento básico del sitio web y te permiten navegar por él y utilizar sus funciones. No se pueden desactivar.</li>
+        <li><strong>Cookies de rendimiento:</strong> Estas cookies recopilan información anónima sobre cómo los usuarios utilizan nuestro sitio web, como las páginas que visitan con más frecuencia y cualquier error que puedan experimentar. Utilizamos esta información para mejorar la funcionalidad y el rendimiento del sitio.</li>
+        <li><strong>Cookies de funcionalidad:</strong> Estas cookies permiten que el sitio web recuerde tus preferencias (como el idioma o la región) y te ofrecen una experiencia más personalizada.</li>
+        <li><strong>Cookies de seguimiento y publicidad:</strong> Estas cookies se utilizan para rastrear tus actividades de navegación en nuestro sitio web y en otros sitios web para proporcionarte publicidad personalizada. No compartimos información personal identificable con terceros anunciantes.</li>
+      </ul>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">4. Control de Cookies</h2>
+      <p className="text-zinc-600 mb-4">
+        Puedes gestionar tus preferencias de cookies y configurar tu navegador para que acepte, rechace o elimine cookies según tus preferencias. Ten en cuenta que desactivar ciertas cookies puede afectar la funcionalidad de nuestro sitio web.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">5. Cambios en esta Política de Cookies</h2>
+      <p className="text-zinc-600 mb-4">
+        Nos reservamos el derecho de actualizar y modificar esta Política de Cookies en cualquier momento. Cualquier cambio significativo será notificado a través de nuestro sitio web. Te recomendamos que revises periódicamente esta política para estar informado sobre cómo utilizamos las cookies.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">6. Contacto</h2>
+      <p className="text-zinc-600 mb-4">
+        Si tienes alguna pregunta o comentario sobre nuestra Política de Cookies, no dudes en ponerte en contacto con nosotros a través de info@pxs.es
+      </p>
+    </LegalPage>
+  );
+};
+
+// Términos y Condiciones Page
+const TerminosCondicionesPage = () => {
+  return (
+    <LegalPage title="TÉRMINOS Y CONDICIONES">
+      <h2 className="text-xl font-bold mt-8 mb-4">1. Introducción</h2>
+      <p className="text-zinc-600 mb-4">
+        Estos Términos y Condiciones regulan el uso del sitio web de PXS Comunicación. Al acceder y utilizar este sitio web, aceptas cumplir con estos términos.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">2. Servicios</h2>
+      <p className="text-zinc-600 mb-4">
+        PXS Comunicación ofrece servicios de diseño web, marketing online, diseño gráfico, artes gráficas, rotulación, merchandising y uniformidad. Los detalles específicos de cada servicio se acordarán individualmente con cada cliente.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">3. Propiedad Intelectual</h2>
+      <p className="text-zinc-600 mb-4">
+        Todo el contenido de este sitio web, incluyendo textos, imágenes, logotipos y diseños, son propiedad de PXS Comunicación o de sus respectivos propietarios y están protegidos por las leyes de propiedad intelectual.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">4. Limitación de Responsabilidad</h2>
+      <p className="text-zinc-600 mb-4">
+        PXS Comunicación no será responsable de ningún daño directo, indirecto, incidental o consecuente que resulte del uso o la imposibilidad de usar este sitio web o los servicios ofrecidos.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">5. Modificaciones</h2>
+      <p className="text-zinc-600 mb-4">
+        Nos reservamos el derecho de modificar estos Términos y Condiciones en cualquier momento. Las modificaciones entrarán en vigor inmediatamente después de su publicación en el sitio web.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">6. Ley Aplicable</h2>
+      <p className="text-zinc-600 mb-4">
+        Estos Términos y Condiciones se rigen por las leyes de España. Cualquier disputa será sometida a los tribunales de Palma de Mallorca.
+      </p>
+
+      <h2 className="text-xl font-bold mt-8 mb-4">7. Contacto</h2>
+      <p className="text-zinc-600 mb-4">
+        Para cualquier consulta sobre estos Términos y Condiciones, puedes contactarnos en info@pxs.es o llamando al +34 600 682 858.
+      </p>
+    </LegalPage>
+  );
+};
+
 // Testimonials Section
 const TestimonialsSection = () => {
   const testimonials = [
@@ -728,13 +964,13 @@ const Footer = () => {
 
           <div>
             <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              Enlaces
+              Compañía
             </h4>
             <ul className="space-y-2">
-              <li><a href="/#inicio" className="footer-link">Inicio</a></li>
-              <li><a href="/#nosotros" className="footer-link">Quiénes Somos</a></li>
-              <li><a href="/#servicios" className="footer-link">Qué Hacemos</a></li>
-              <li><a href="/#contacto" className="footer-link">Contacto</a></li>
+              <li><Link to="/aviso-legal" className="footer-link">Aviso Legal</Link></li>
+              <li><Link to="/terminos-condiciones" className="footer-link">Términos y Condiciones</Link></li>
+              <li><Link to="/politica-privacidad" className="footer-link">Política de Privacidad</Link></li>
+              <li><Link to="/politica-cookies" className="footer-link">Política de Cookies</Link></li>
             </ul>
           </div>
 
@@ -763,10 +999,6 @@ const Footer = () => {
           <p className="text-zinc-500 text-sm">
             © {currentYear} PXS Comunicación. Todos los derechos reservados.
           </p>
-          <div className="flex gap-6">
-            <a href="#" className="footer-link text-sm">Política de Privacidad</a>
-            <a href="#" className="footer-link text-sm">Aviso Legal</a>
-          </div>
         </div>
       </div>
     </footer>
@@ -813,6 +1045,10 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/servicio/:id" element={<ServicePage />} />
+          <Route path="/aviso-legal" element={<AvisoLegalPage />} />
+          <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
+          <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
+          <Route path="/terminos-condiciones" element={<TerminosCondicionesPage />} />
         </Routes>
       </BrowserRouter>
     </div>
