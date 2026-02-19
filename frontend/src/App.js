@@ -129,7 +129,7 @@ const HeroSection = () => {
       data-testid="hero-section"
       className="hero-section min-h-screen flex items-center relative"
       style={{
-        backgroundImage: `url('https://images.pexels.com/photos/6476256/pexels-photo-6476256.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')`,
+        backgroundImage: `url('https://customer-assets.emergentagent.com/job_marketing-agencia/artifacts/vieg3yjq_portrait-young-designer-sitting-graphic-studio-front-laptop-computer-while-working-online.jpg')`,
       }}
     >
       <div className="hero-overlay" />
