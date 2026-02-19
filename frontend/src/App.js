@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import "@/App.css";
 import axios from "axios";
+import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
 import { 
   Globe, 
   BarChart, 
@@ -8,12 +9,14 @@ import {
   Printer, 
   Layout, 
   ShoppingBag,
+  Shirt,
   Phone,
   Mail,
   MapPin,
   Menu,
   X,
   ChevronRight,
+  ChevronLeft,
   Send,
   MessageCircle,
   Star
@@ -22,9 +25,69 @@ import {
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Service Data with pages info
+const servicesData = [
+  {
+    id: 'desarrollo-web',
+    icon: Globe,
+    title: 'Diseño y Desarrollo Web',
+    description: 'Webs corporativas, e-commerce y soluciones a medida que impulsan tu presencia digital.',
+    image: 'https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    fullDescription: 'En PXS Comunicación desarrollamos páginas web profesionales que no solo destacan visualmente, sino que están optimizadas para convertir visitantes en clientes. Desde webs corporativas hasta tiendas online completas, creamos soluciones digitales a medida que reflejan la identidad de tu marca y cumplen tus objetivos comerciales. Utilizamos las últimas tecnologías y mejores prácticas de SEO para garantizar que tu sitio web sea rápido, seguro y fácil de encontrar.',
+  },
+  {
+    id: 'marketing-online',
+    icon: BarChart,
+    title: 'Marketing Online',
+    description: 'SEO, SEM y estrategias de crecimiento digital para maximizar tu alcance.',
+    image: 'https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    fullDescription: 'Impulsa tu negocio con estrategias de marketing digital efectivas. Gestionamos tus redes sociales, campañas de publicidad en Google y Facebook, email marketing y mucho más. Nuestro equipo de expertos analiza tu mercado y competencia para crear estrategias personalizadas que generen resultados medibles. Desde el posicionamiento SEO hasta las campañas de pago por clic, te ayudamos a alcanzar a tu público objetivo donde esté.',
+  },
+  {
+    id: 'diseno-grafico',
+    icon: PenTool,
+    title: 'Diseño Gráfico',
+    description: 'Identidad corporativa, branding y creatividad visual que conecta con tu público.',
+    image: 'https://images.pexels.com/photos/6224/hands-people-woman-working.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    fullDescription: 'Tu imagen corporativa es tu carta de presentación. Diseñamos logotipos, tarjetas de visita, papelería corporativa y todo el material gráfico que necesitas para transmitir profesionalidad y confianza. Nuestro equipo creativo trabaja contigo para entender la esencia de tu marca y plasmarla en diseños únicos que te diferencien de la competencia. Desde el concepto inicial hasta la entrega final, cuidamos cada detalle.',
+  },
+  {
+    id: 'artes-graficas',
+    icon: Printer,
+    title: 'Artes Gráficas',
+    description: 'Impresión de alta calidad para todos los formatos y necesidades.',
+    image: 'https://images.pexels.com/photos/6565759/pexels-photo-6565759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    fullDescription: 'Ofrecemos servicios de impresión de alta calidad para todo tipo de materiales: folletos, catálogos, trípticos, flyers, carteles, packaging y mucho más. Trabajamos con las mejores técnicas de impresión offset y digital para garantizar resultados impecables en cada proyecto. Nuestro control de calidad exhaustivo asegura que cada pieza impresa cumpla con los más altos estándares, con colores vibrantes y acabados profesionales.',
+  },
+  {
+    id: 'rotulacion',
+    icon: Layout,
+    title: 'Rotulación',
+    description: 'Visibilidad física para tu negocio, vehículos y espacios comerciales.',
+    image: 'https://images.pexels.com/photos/1108715/pexels-photo-1108715.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    fullDescription: 'Dale visibilidad a tu negocio con rotulación profesional. Fabricamos e instalamos todo tipo de rótulos: letras corpóreas, vinilos, lonas, banderolas, señalética y rotulación de vehículos. Utilizamos materiales de primera calidad y técnicas avanzadas como el fresado de letras en PVC, metacrilato o aluminio. Cada proyecto se diseña a medida para adaptarse a tu espacio y maximizar el impacto visual de tu marca.',
+  },
+  {
+    id: 'merchandising',
+    icon: ShoppingBag,
+    title: 'Merchandising',
+    description: 'Regalos corporativos y artículos promocionales que refuerzan tu marca.',
+    image: 'https://images.pexels.com/photos/5632397/pexels-photo-5632397.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    fullDescription: 'Los artículos promocionales son una herramienta poderosa para mantener tu marca presente en la mente de tus clientes. Ofrecemos una amplia gama de productos personalizables: bolígrafos, tazas, bolsas, USB, libretas, llaveros y mucho más. Todos los artículos se personalizan con tu logo mediante técnicas de serigrafía, bordado, grabado láser o impresión digital, según el material y tus preferencias.',
+  },
+  {
+    id: 'uniformidad',
+    icon: Shirt,
+    title: 'Uniformidad',
+    description: 'Ropa laboral y uniformes corporativos que proyectan profesionalismo.',
+    image: 'https://images.pexels.com/photos/5698851/pexels-photo-5698851.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    fullDescription: 'Unifica la imagen de tu equipo con uniformes corporativos de calidad. Diseñamos y confeccionamos camisetas, polos, chaquetas, chalecos y todo tipo de ropa laboral personalizada con tu marca. La uniformidad proyecta profesionalismo, refuerza la identidad visual de tu empresa y genera confianza en tus clientes. Trabajamos con tejidos de alta calidad y técnicas de personalización duraderas como el bordado y la serigrafía.',
+  },
+];
+
 // Navigation Component
-const Navigation = ({ activeSection }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
+const Navigation = ({ isScrolled: propIsScrolled }) => {
+  const [isScrolled, setIsScrolled] = useState(propIsScrolled || false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -36,10 +99,10 @@ const Navigation = ({ activeSection }) => {
   }, []);
 
   const navLinks = [
-    { href: '#inicio', label: 'Inicio' },
-    { href: '#nosotros', label: 'Quiénes Somos' },
-    { href: '#servicios', label: 'Qué Hacemos' },
-    { href: '#contacto', label: 'Contacto' },
+    { href: '/#inicio', label: 'Inicio' },
+    { href: '/#nosotros', label: 'Quiénes Somos' },
+    { href: '/#servicios', label: 'Qué Hacemos' },
+    { href: '/#contacto', label: 'Contacto' },
   ];
 
   return (
@@ -47,17 +110,17 @@ const Navigation = ({ activeSection }) => {
       <nav 
         data-testid="main-navigation"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'bg-white shadow-lg py-3' : 'bg-transparent py-6'
+          isScrolled || propIsScrolled ? 'bg-white shadow-lg py-3' : 'bg-transparent py-6'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          <a href="#inicio" className="flex items-center gap-2" data-testid="logo-link">
+          <Link to="/" className="flex items-center gap-2" data-testid="logo-link">
             <img 
               src="https://customer-assets.emergentagent.com/job_marketing-agencia/artifacts/zj4qerrt_PXS-ON.svg" 
               alt="PXS Comunicación" 
               className="h-10"
             />
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
@@ -66,7 +129,7 @@ const Navigation = ({ activeSection }) => {
                 key={link.href}
                 href={link.href}
                 className={`nav-link font-medium ${
-                  isScrolled ? 'text-zinc-700 hover:text-[#FF6600]' : 'text-white hover:text-[#FF6600]'
+                  isScrolled || propIsScrolled ? 'text-zinc-700 hover:text-[#FF6600]' : 'text-white hover:text-[#FF6600]'
                 }`}
                 data-testid={`nav-${link.label.toLowerCase().replace(' ', '-')}`}
               >
@@ -81,7 +144,7 @@ const Navigation = ({ activeSection }) => {
             className="md:hidden p-2"
             onClick={() => setMobileMenuOpen(true)}
           >
-            <Menu className={isScrolled ? 'text-zinc-900' : 'text-white'} size={28} />
+            <Menu className={isScrolled || propIsScrolled ? 'text-zinc-900' : 'text-white'} size={28} />
           </button>
         </div>
       </nav>
@@ -171,7 +234,7 @@ const AboutSection = () => {
     { number: '+30', label: 'Años de Experiencia' },
     { number: '+3500', label: 'Proyectos Completados' },
     { number: '+700', label: 'Clientes Satisfechos' },
-    { number: '6', label: 'Servicios Especializados' },
+    { number: '7', label: 'Servicios Especializados' },
   ];
 
   return (
@@ -221,39 +284,6 @@ const AboutSection = () => {
 
 // Services Section
 const ServicesSection = () => {
-  const services = [
-    {
-      icon: Globe,
-      title: 'Diseño y Desarrollo Web',
-      description: 'Webs corporativas, e-commerce y soluciones a medida que impulsan tu presencia digital.',
-    },
-    {
-      icon: BarChart,
-      title: 'Marketing Online',
-      description: 'SEO, SEM y estrategias de crecimiento digital para maximizar tu alcance.',
-    },
-    {
-      icon: PenTool,
-      title: 'Diseño Gráfico',
-      description: 'Identidad corporativa, branding y creatividad visual que conecta con tu público.',
-    },
-    {
-      icon: Printer,
-      title: 'Artes Gráficas',
-      description: 'Impresión de alta calidad para todos los formatos y necesidades.',
-    },
-    {
-      icon: Layout,
-      title: 'Rotulación',
-      description: 'Visibilidad física para tu negocio, vehículos y espacios comerciales.',
-    },
-    {
-      icon: ShoppingBag,
-      title: 'Merchandising',
-      description: 'Regalos corporativos y uniformidad laboral que refuerzan tu marca.',
-    },
-  ];
-
   return (
     <section id="servicios" data-testid="services-section" className="py-24 md:py-32 bg-zinc-50">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -268,21 +298,25 @@ const ServicesSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <div
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {servicesData.map((service, index) => (
+            <Link
+              to={`/servicio/${service.id}`}
               key={index}
-              className="service-card bg-white border border-zinc-100 hover:border-orange-500/50 p-8 rounded-2xl h-full flex flex-col"
+              className="service-card bg-white border border-zinc-100 hover:border-orange-500/50 p-6 rounded-2xl h-full flex flex-col cursor-pointer"
               data-testid={`service-card-${index}`}
             >
-              <div className="service-icon w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center mb-6">
+              <div className="service-icon w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center mb-5">
                 <service.icon className="text-[#FF6600]" size={28} />
               </div>
-              <h3 className="text-xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              <h3 className="text-lg font-bold mb-3" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                 {service.title}
               </h3>
-              <p className="text-zinc-600 flex-grow">{service.description}</p>
-            </div>
+              <p className="text-zinc-600 text-sm flex-grow mb-4">{service.description}</p>
+              <span className="text-[#FF6600] font-semibold text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                Ver más <ChevronRight size={16} />
+              </span>
+            </Link>
           ))}
         </div>
       </div>
@@ -290,7 +324,117 @@ const ServicesSection = () => {
   );
 };
 
-// Portfolio Section removed as per user request
+// Service Detail Page
+const ServicePage = () => {
+  const navigate = useNavigate();
+  const path = window.location.pathname;
+  const serviceId = path.split('/').pop();
+  const service = servicesData.find(s => s.id === serviceId);
+  
+  if (!service) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p>Servicio no encontrado</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Navigation isScrolled={true} />
+      
+      {/* Hero del servicio */}
+      <div className="pt-24 pb-16 bg-zinc-900 relative overflow-hidden">
+        <div 
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: `url('${service.image}')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-zinc-900 via-zinc-900/90 to-transparent" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-16">
+          <button 
+            onClick={() => navigate('/#servicios')}
+            className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-8 transition-colors"
+          >
+            <ChevronLeft size={20} />
+            Volver a servicios
+          </button>
+          <div className="flex items-center gap-4 mb-6">
+            <div className="w-16 h-16 bg-[#FF6600] rounded-2xl flex items-center justify-center">
+              <service.icon className="text-white" size={32} />
+            </div>
+          </div>
+          <h1 
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          >
+            {service.title.toUpperCase()}
+          </h1>
+          <p className="text-xl text-gray-300 max-w-2xl">
+            {service.description}
+          </p>
+        </div>
+      </div>
+
+      {/* Contenido */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-16">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <img 
+              src={service.image} 
+              alt={service.title}
+              className="w-full h-[400px] object-cover rounded-2xl shadow-xl"
+            />
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              ¿QUÉ OFRECEMOS?
+            </h2>
+            <p className="text-zinc-600 text-lg leading-relaxed mb-8">
+              {service.fullDescription}
+            </p>
+            <a 
+              href="/#contacto" 
+              className="btn-primary inline-flex items-center gap-2"
+            >
+              Solicitar Presupuesto
+              <ChevronRight size={20} />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Otros servicios */}
+      <div className="bg-zinc-50 py-16">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <h3 className="text-2xl font-bold mb-8 text-center" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            OTROS SERVICIOS
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {servicesData.filter(s => s.id !== serviceId).map((s) => (
+              <Link
+                key={s.id}
+                to={`/servicio/${s.id}`}
+                className="bg-white p-4 rounded-xl text-center hover:shadow-lg transition-shadow group"
+              >
+                <div className="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:bg-[#FF6600] transition-colors">
+                  <s.icon className="text-[#FF6600] group-hover:text-white transition-colors" size={24} />
+                </div>
+                <p className="text-sm font-medium text-zinc-700">{s.title}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
+};
 
 // Testimonials Section
 const TestimonialsSection = () => {
@@ -325,7 +469,7 @@ const TestimonialsSection = () => {
           Testimonios
         </p>
         <h2 className="text-3xl sm:text-4xl font-bold text-white mb-12" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-          Lo que dicen nuestros clientes
+          LO QUE DICEN NUESTROS CLIENTES
         </h2>
 
         <div className="testimonial-card" data-testid="testimonial-card">
@@ -572,12 +716,13 @@ const Footer = () => {
               Servicios
             </h4>
             <ul className="space-y-2">
-              <li><a href="#servicios" className="footer-link">Diseño Web</a></li>
-              <li><a href="#servicios" className="footer-link">Marketing Online</a></li>
-              <li><a href="#servicios" className="footer-link">Diseño Gráfico</a></li>
-              <li><a href="#servicios" className="footer-link">Artes Gráficas</a></li>
-              <li><a href="#servicios" className="footer-link">Rotulación</a></li>
-              <li><a href="#servicios" className="footer-link">Merchandising</a></li>
+              <li><Link to="/servicio/desarrollo-web" className="footer-link">Diseño Web</Link></li>
+              <li><Link to="/servicio/marketing-online" className="footer-link">Marketing Online</Link></li>
+              <li><Link to="/servicio/diseno-grafico" className="footer-link">Diseño Gráfico</Link></li>
+              <li><Link to="/servicio/artes-graficas" className="footer-link">Artes Gráficas</Link></li>
+              <li><Link to="/servicio/rotulacion" className="footer-link">Rotulación</Link></li>
+              <li><Link to="/servicio/merchandising" className="footer-link">Merchandising</Link></li>
+              <li><Link to="/servicio/uniformidad" className="footer-link">Uniformidad</Link></li>
             </ul>
           </div>
 
@@ -586,10 +731,10 @@ const Footer = () => {
               Enlaces
             </h4>
             <ul className="space-y-2">
-              <li><a href="#inicio" className="footer-link">Inicio</a></li>
-              <li><a href="#nosotros" className="footer-link">Quiénes Somos</a></li>
-              <li><a href="#servicios" className="footer-link">Qué Hacemos</a></li>
-              <li><a href="#contacto" className="footer-link">Contacto</a></li>
+              <li><a href="/#inicio" className="footer-link">Inicio</a></li>
+              <li><a href="/#nosotros" className="footer-link">Quiénes Somos</a></li>
+              <li><a href="/#servicios" className="footer-link">Qué Hacemos</a></li>
+              <li><a href="/#contacto" className="footer-link">Contacto</a></li>
             </ul>
           </div>
 
@@ -644,10 +789,10 @@ const WhatsAppButton = () => {
   );
 };
 
-// Main App Component
-function App() {
+// Home Page
+const HomePage = () => {
   return (
-    <div className="App">
+    <>
       <Navigation />
       <HeroSection />
       <AboutSection />
@@ -656,6 +801,20 @@ function App() {
       <ContactSection />
       <Footer />
       <WhatsAppButton />
+    </>
+  );
+};
+
+// Main App Component
+function App() {
+  return (
+    <div className="App">
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/servicio/:id" element={<ServicePage />} />
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 }
