@@ -181,8 +181,8 @@ const AboutSection = () => {
           <div>
             <p className="section-subtitle mb-4">Quiénes Somos</p>
             <h2 className="section-title text-3xl sm:text-4xl lg:text-5xl mb-6">
-              Experiencia y creatividad{' '}
-              <span className="text-[#FF6600]">nos avalan</span>
+              EXPERIENCIA Y CREATIVIDAD{' '}
+              <span className="text-[#FF6600]">NOS AVALAN</span>
             </h2>
             <p className="text-zinc-600 text-lg mb-6 leading-relaxed">
               Desde 1992, PXS Comunicación ha estado a la vanguardia del desarrollo comercial 
