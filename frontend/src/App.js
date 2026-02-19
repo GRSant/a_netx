@@ -52,10 +52,11 @@ const Navigation = ({ activeSection }) => {
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           <a href="#inicio" className="flex items-center gap-2" data-testid="logo-link">
-            <span className="font-bold text-2xl" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              <span className="text-[#FF6600]">PXS</span>
-              <span className={isScrolled ? 'text-zinc-900' : 'text-white'}> Comunicación</span>
-            </span>
+            <img 
+              src="https://customer-assets.emergentagent.com/job_marketing-agencia/artifacts/zj4qerrt_PXS-ON.svg" 
+              alt="PXS Comunicación" 
+              className="h-10"
+            />
           </a>
 
           {/* Desktop Navigation */}
@@ -95,9 +96,11 @@ const Navigation = ({ activeSection }) => {
       <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`} data-testid="mobile-menu">
         <div className="p-6">
           <div className="flex justify-between items-center mb-8">
-            <span className="font-bold text-xl" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              <span className="text-[#FF6600]">PXS</span> Comunicación
-            </span>
+            <img 
+              src="https://customer-assets.emergentagent.com/job_marketing-agencia/artifacts/zj4qerrt_PXS-ON.svg" 
+              alt="PXS Comunicación" 
+              className="h-8"
+            />
             <button onClick={() => setMobileMenuOpen(false)} data-testid="close-mobile-menu">
               <X size={24} />
             </button>
@@ -257,7 +260,7 @@ const ServicesSection = () => {
         <div className="text-center mb-16">
           <p className="section-subtitle mb-4">Qué Hacemos</p>
           <h2 className="section-title text-3xl sm:text-4xl lg:text-5xl mb-6">
-            Nuestros <span className="text-[#FF6600]">Servicios</span>
+            Nuestros <span className="text-[#FF6600]">SERVICIOS</span>
           </h2>
           <p className="text-zinc-600 text-lg max-w-2xl mx-auto">
             Ofrecemos soluciones integrales de comunicación y marketing 
@@ -551,9 +554,11 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div>
-            <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              <span className="text-[#FF6600]">PXS</span> Comunicación
-            </h3>
+            <img 
+              src="https://customer-assets.emergentagent.com/job_marketing-agencia/artifacts/zj4qerrt_PXS-ON.svg" 
+              alt="PXS Comunicación" 
+              className="h-10"
+            />
             <p className="text-zinc-400 mb-4">
               Desde 1992 apoyando al desarrollo del comercio y empresas de Baleares.
             </p>
