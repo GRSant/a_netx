@@ -1,0 +1,148 @@
+{
+  "brand_identity": {
+    "name": "PXS Comunicación",
+    "slogan": "Ideas que hacen crecer las empresas",
+    "mission": "Desde 1992 apoyando al desarrollo del comercio y empresas de Baleares.",
+    "emotional_archetype": "TRUST & ENERGY",
+    "tone": "Professional, Creative, Established, Growth-Oriented",
+    "design_style": "Minimalist Agency with Bold Accents"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Syne, sans-serif",
+      "weights": ["700", "800"],
+      "usage": "Use for all section titles and hero text. Tight tracking (-0.02em)."
+    },
+    "body": {
+      "font_family": "Manrope, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Use for all paragraph text and UI elements."
+    },
+    "mono": {
+      "font_family": "JetBrains Mono, monospace",
+      "usage": "Use for technical details or decorative 'code' elements in the Web Design section."
+    }
+  },
+  "colors": {
+    "primary": {
+      "DEFAULT": "#FF6600",
+      "foreground": "#FFFFFF",
+      "hover": "#e0561f",
+      "active": "#cc4e1c"
+    },
+    "secondary": {
+      "DEFAULT": "#808080",
+      "foreground": "#FFFFFF",
+      "light": "#A1A1AA"
+    },
+    "background": {
+      "DEFAULT": "#FFFFFF",
+      "subtle": "#FAFAFA",
+      "paper": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#18181B",
+      "secondary": "#52525B",
+      "muted": "#A1A1AA"
+    },
+    "border": {
+      "DEFAULT": "#E4E4E7",
+      "focus": "#FF6600"
+    }
+  },
+  "layout_strategy": {
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "spacing": {
+      "section_padding": "py-24 md:py-32",
+      "element_gap": "gap-8"
+    },
+    "grid": {
+      "services": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+      "portfolio": "columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#FF6600] hover:bg-[#e0561f] text-white rounded-full px-8 py-4 font-bold transition-all hover:shadow-lg hover:shadow-orange-500/30",
+      "secondary": "bg-white border border-[#E4E4E7] text-[#18181B] hover:border-[#FF6600] hover:text-[#FF6600] rounded-full px-8 py-4 font-medium transition-colors"
+    },
+    "cards": {
+      "service_card": "bg-white border border-zinc-100 hover:border-orange-500/50 p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/10 group h-full flex flex-col justify-between"
+    },
+    "inputs": {
+      "default": "bg-zinc-50 border-zinc-200 focus:border-orange-500 focus:ring-orange-500/20 rounded-xl px-4 py-3"
+    }
+  },
+  "assets": {
+    "hero_image": "https://images.pexels.com/photos/6476256/pexels-photo-6476256.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "images": {
+      "team_collab": "https://images.pexels.com/photos/8837598/pexels-photo-8837598.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "web_design": "https://images.pexels.com/photos/139387/pexels-photo-139387.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "marketing": "https://images.pexels.com/photos/106344/pexels-photo-106344.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "graphic_design": "https://images.pexels.com/photos/1440504/pexels-photo-1440504.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "printing": "https://images.pexels.com/photos/6620985/pexels-photo-6620985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "signage": "https://images.pexels.com/photos/29200640/pexels-photo-29200640.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "merchandising": "https://images.pexels.com/photos/10757834/pexels-photo-10757834.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "sections": [
+    {
+      "name": "Hero",
+      "content": {
+        "title": "Ideas que hacen <span class='text-[#FF6600]'>crecer</span> las empresas",
+        "description": "Tu socio estratégico en comunicación, diseño y marketing desde 1992.",
+        "cta": "Empezar Proyecto"
+      },
+      "style": "Full screen, minimal white background, massive typography, floating abstract orange shapes or team image on right."
+    },
+    {
+      "name": "About",
+      "content": {
+        "title": "Quiénes Somos",
+        "text": "Desde 1992, PXS Comunicación ha estado a la vanguardia del desarrollo comercial en Baleares. Somos un equipo apasionado que combina experiencia y creatividad."
+      }
+    },
+    {
+      "name": "Services",
+      "content": [
+        { "title": "Diseño y Desarrollo Web", "desc": "Webs corporativas, e-commerce y soluciones a medida.", "icon": "Globe" },
+        { "title": "Marketing Online", "desc": "SEO, SEM, y estrategias de crecimiento digital.", "icon": "BarChart" },
+        { "title": "Diseño Gráfico", "desc": "Identidad corporativa, branding y creatividad visual.", "icon": "PenTool" },
+        { "title": "Artes Gráficas", "desc": "Impresión de alta calidad para todos los formatos.", "icon": "Printer" },
+        { "title": "Rotulación", "desc": "Visibilidad física para tu negocio y vehículos.", "icon": "Layout" },
+        { "title": "Merchandising", "desc": "Regalos corporativos y uniformidad laboral.", "icon": "ShoppingBag" }
+      ]
+    },
+    {
+      "name": "Portfolio",
+      "style": "Masonry grid of high-quality project images with hover reveal details."
+    },
+    {
+      "name": "Contact",
+      "style": "Clean form layout next to contact info. WhatsApp floating button."
+    },
+    {
+      "name": "Footer",
+      "content": {
+        "phone": "+34 600682858",
+        "whatsapp": true,
+        "style": "Clean, light grey background (zinc-50) or dark (zinc-900) for contrast. 4 columns."
+      }
+    }
+  ],
+  "technical_instructions": {
+    "framework": "React + Tailwind CSS",
+    "icons": "Lucide React (default)",
+    "animations": "Framer Motion for scroll reveals (fade-up)",
+    "fonts": "Import Syne and Manrope from Google Fonts in index.css",
+    "responsiveness": "Mobile-first, ensure padding is generous on mobile (py-16)"
+  },
+  "universal_guidelines": [
+    "Do not use gradients for backgrounds, keep it WHITE as requested.",
+    "Use Orange (#FF6600) strictly for accents, buttons, and interaction states.",
+    "Ensure text contrast: Use Zinc-900 for body text, not #808080.",
+    "Add a 'WhatsApp' floating button fixed at bottom-right.",
+    "Footer must emulate a professional agency structure.",
+    "Use 'Syne' font for all Headings to give it character."
+  ]
+}
