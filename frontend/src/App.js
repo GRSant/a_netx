@@ -831,6 +831,7 @@ const ServicePortfolio = ({ serviceId }) => {
                 work={work} 
                 isAdmin={isAdmin}
                 onDelete={handleDelete}
+                onEdit={handleEdit}
               />
             ))}
           </div>
@@ -849,6 +850,17 @@ const ServicePortfolio = ({ serviceId }) => {
           serviceId={serviceId}
           onSuccess={handleAddSuccess}
           onClose={() => setShowAddModal(false)}
+        />
+      )}
+
+      {showEditModal && editingWork && (
+        <EditWorkModal
+          work={editingWork}
+          onSuccess={handleEditSuccess}
+          onClose={() => {
+            setShowEditModal(false);
+            setEditingWork(null);
+          }}
         />
       )}
     </div>
