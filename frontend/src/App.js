@@ -91,6 +91,15 @@ const servicesData = [
     image: 'https://images.pexels.com/photos/5698851/pexels-photo-5698851.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
     fullDescription: 'Unifica la imagen de tu equipo con uniformes corporativos de calidad. Diseñamos y confeccionamos camisetas, polos, chaquetas, chalecos y todo tipo de ropa laboral personalizada con tu marca. La uniformidad proyecta profesionalismo, refuerza la identidad visual de tu empresa y genera confianza en tus clientes. Trabajamos con tejidos de alta calidad y técnicas de personalización duraderas como el bordado y la serigrafía.',
   },
+  {
+    id: 'catalogos',
+    icon: BookOpen,
+    title: 'Catálogos',
+    description: 'Accede a nuestros catálogos de productos textiles, banderas y merchandising.',
+    image: 'https://images.pexels.com/photos/6956352/pexels-photo-6956352.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    fullDescription: 'Explora nuestros catálogos digitales con toda nuestra oferta de productos. Disponemos de catálogos especializados en textil, banderas y expositores, y artículos de merchandising promocional. Cada catálogo te permite ver todas las opciones disponibles con precios, colores y especificaciones técnicas.',
+    isCatalog: true,
+  },
 ];
 
 // Navigation Component
