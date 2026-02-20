@@ -1136,6 +1136,275 @@ const ServicePage = () => {
   );
 };
 
+// Catalogs Page Component
+const CatalogsPage = () => {
+  const navigate = useNavigate();
+  const [catalogs, setCatalogs] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [showCodeModal, setShowCodeModal] = useState(false);
+  const [editingCategory, setEditingCategory] = useState(null);
+  const [editUrl, setEditUrl] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  const categories = [
+    { id: 'TEXTIL', name: 'Textil', description: 'Catálogo de productos textiles: camisetas, polos, chaquetas y más.', icon: Shirt },
+    { id: 'FLAG_BANNERS', name: 'Flag / Banners', description: 'Banderas, roll-ups, expositores y sistemas de señalización.', icon: Layout },
+    { id: 'MERCHANDISING', name: 'Merchandising', description: 'Artículos promocionales y regalos de empresa personalizados.', icon: ShoppingBag },
+  ];
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    fetchCatalogs();
+  }, []);
+
+  const fetchCatalogs = async () => {
+    try {
+      const response = await axios.get(`${API}/catalogs`);
+      const catalogsMap = {};
+      response.data.forEach(cat => {
+        catalogsMap[cat.category] = cat.url;
+      });
+      setCatalogs(catalogsMap);
+    } catch (error) {
+      console.error('Error fetching catalogs:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAdminAccess = () => {
+    setIsAdmin(true);
+    setShowCodeModal(false);
+  };
+
+  const openEditModal = (categoryId) => {
+    setEditingCategory(categoryId);
+    setEditUrl(catalogs[categoryId] || '');
+  };
+
+  const handleSave = async () => {
+    if (!editingCategory || !editUrl.trim()) return;
+    
+    setSaving(true);
+    try {
+      await axios.put(`${API}/catalogs/${editingCategory}`, { url: editUrl });
+      setCatalogs(prev => ({ ...prev, [editingCategory]: editUrl }));
+      setEditingCategory(null);
+      setEditUrl('');
+    } catch (error) {
+      console.error('Error saving catalog:', error);
+      alert('Error al guardar el catálogo');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Navigation isScrolled={true} />
+      
+      {/* Hero */}
+      <div className="pt-24 pb-16 bg-zinc-900 relative overflow-hidden">
+        <div 
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: `url('https://images.pexels.com/photos/6956352/pexels-photo-6956352.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-zinc-900 via-zinc-900/90 to-transparent" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-16">
+          <button 
+            onClick={() => navigate('/')}
+            className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-8 transition-colors"
+          >
+            <ChevronLeft size={20} />
+            Volver a inicio
+          </button>
+          <div className="flex items-center gap-4 mb-6">
+            <div className="w-16 h-16 bg-[#FF6600] rounded-2xl flex items-center justify-center">
+              <BookOpen className="text-white" size={32} />
+            </div>
+          </div>
+          <h1 
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          >
+            CATÁLOGOS
+          </h1>
+          <p className="text-xl text-gray-300 max-w-2xl">
+            Explora nuestros catálogos de productos y encuentra todo lo que necesitas para tu empresa.
+          </p>
+        </div>
+      </div>
+
+      {/* Admin Button */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-8">
+        <div className="flex justify-end">
+          <button
+            onClick={() => isAdmin ? null : setShowCodeModal(true)}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
+              isAdmin 
+                ? 'bg-green-100 text-green-700 cursor-default' 
+                : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700'
+            }`}
+          >
+            {isAdmin ? <Settings size={18} /> : <Lock size={18} />}
+            {isAdmin ? 'Modo Administrador Activo' : 'Gestionar Catálogos'}
+          </button>
+        </div>
+      </div>
+
+      {/* Catalogs Grid */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-16">
+        {loading ? (
+          <div className="flex justify-center py-12">
+            <div className="loading-spinner" />
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-3 gap-8">
+            {categories.map((category) => {
+              const hasUrl = !!catalogs[category.id];
+              const IconComponent = category.icon;
+              
+              return (
+                <div 
+                  key={category.id}
+                  className="bg-white border border-zinc-200 rounded-2xl p-8 hover:shadow-xl transition-shadow"
+                  data-testid={`catalog-${category.id.toLowerCase()}`}
+                >
+                  <div className="w-16 h-16 bg-orange-50 rounded-2xl flex items-center justify-center mb-6">
+                    <IconComponent className="text-[#FF6600]" size={32} />
+                  </div>
+                  <h2 
+                    className="text-2xl font-bold mb-3"
+                    style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  >
+                    {category.name.toUpperCase()}
+                  </h2>
+                  <p className="text-zinc-600 mb-6">{category.description}</p>
+                  
+                  {hasUrl ? (
+                    <a
+                      href={catalogs[category.id]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary inline-flex items-center gap-2"
+                      data-testid={`view-catalog-${category.id.toLowerCase()}`}
+                    >
+                      <ExternalLink size={18} />
+                      Ver Catálogo
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-2 text-zinc-400 bg-zinc-100 px-4 py-2 rounded-lg">
+                      <BookOpen size={18} />
+                      Próximamente
+                    </span>
+                  )}
+
+                  {isAdmin && (
+                    <button
+                      onClick={() => openEditModal(category.id)}
+                      className="mt-4 w-full flex items-center justify-center gap-2 text-[#FF6600] border border-[#FF6600] px-4 py-2 rounded-lg hover:bg-orange-50 transition-colors"
+                      data-testid={`edit-catalog-${category.id.toLowerCase()}`}
+                    >
+                      <PenTool size={16} />
+                      {hasUrl ? 'Editar Enlace' : 'Añadir Enlace'}
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Other Services */}
+      <div className="bg-zinc-50 py-16">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <h3 className="text-2xl font-bold mb-8 text-center" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            OTROS SERVICIOS
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4">
+            {servicesData.filter(s => s.id !== 'catalogos').map((s) => (
+              <Link
+                key={s.id}
+                to={`/servicio/${s.id}`}
+                className="bg-white p-4 rounded-xl text-center hover:shadow-lg transition-shadow group"
+              >
+                <div className="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:bg-[#FF6600] transition-colors">
+                  <s.icon className="text-[#FF6600] group-hover:text-white transition-colors" size={24} />
+                </div>
+                <p className="text-sm font-medium text-zinc-700">{s.title}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Admin Code Modal */}
+      {showCodeModal && (
+        <AdminCodeModal 
+          onSuccess={handleAdminAccess}
+          onClose={() => setShowCodeModal(false)}
+        />
+      )}
+
+      {/* Edit URL Modal */}
+      {editingCategory && (
+        <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl">
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                EDITAR ENLACE - {categories.find(c => c.id === editingCategory)?.name.toUpperCase()}
+              </h3>
+              <button onClick={() => setEditingCategory(null)} className="text-zinc-400 hover:text-zinc-600">
+                <X size={24} />
+              </button>
+            </div>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-zinc-700 mb-2">
+                  URL del catálogo
+                </label>
+                <input
+                  type="url"
+                  value={editUrl}
+                  onChange={(e) => setEditUrl(e.target.value)}
+                  className="form-input"
+                  placeholder="https://ejemplo.com/catalogo.pdf"
+                  data-testid="catalog-url-input"
+                />
+              </div>
+              <div className="flex gap-4">
+                <button
+                  onClick={() => setEditingCategory(null)}
+                  className="btn-secondary flex-1"
+                >
+                  Cancelar
+                </button>
+                <button
+                  onClick={handleSave}
+                  disabled={saving || !editUrl.trim()}
+                  className="btn-primary flex-1 flex items-center justify-center gap-2 disabled:opacity-50"
+                  data-testid="save-catalog-btn"
+                >
+                  {saving ? <div className="loading-spinner" /> : 'Guardar'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
+};
+
 // Legal Page Component
 const LegalPage = ({ title, children }) => {
   return (
