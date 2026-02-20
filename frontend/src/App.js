@@ -270,7 +270,7 @@ const EnlargedImageModal = ({ image, onClose }) => {
 };
 
 // Portfolio Work Card
-const PortfolioWorkCard = ({ work, isAdmin, onDelete }) => {
+const PortfolioWorkCard = ({ work, isAdmin, onDelete, onEdit }) => {
   const [enlargedImage, setEnlargedImage] = useState(null);
 
   return (
@@ -285,13 +285,22 @@ const PortfolioWorkCard = ({ work, isAdmin, onDelete }) => {
         </h3>
         <p className="text-zinc-600 text-xs line-clamp-2">{work.description}</p>
         {isAdmin && (
-          <button
-            onClick={() => onDelete(work.id)}
-            className="mt-2 text-red-500 hover:text-red-700 flex items-center gap-1 text-xs"
-          >
-            <Trash2 size={12} />
-            Eliminar
-          </button>
+          <div className="flex gap-2 mt-2">
+            <button
+              onClick={() => onEdit(work)}
+              className="text-[#FF6600] hover:text-orange-700 flex items-center gap-1 text-xs"
+            >
+              <PenTool size={12} />
+              Editar
+            </button>
+            <button
+              onClick={() => onDelete(work.id)}
+              className="text-red-500 hover:text-red-700 flex items-center gap-1 text-xs"
+            >
+              <Trash2 size={12} />
+              Eliminar
+            </button>
+          </div>
         )}
       </div>
 
