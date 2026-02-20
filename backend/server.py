@@ -265,6 +265,51 @@ async def upload_image(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail="Error al subir la imagen")
 
 
+// Catalog Models
+class CatalogLink(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    category: str  # TEXTIL, FLAG_BANNERS, MERCHANDISING
+    url: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class CatalogLinkUpdate(BaseModel):
+    url: str = Field(..., min_length=1)
+
+
+# Catalog Endpoints
+@api_router.get("/catalogs")
+async def get_catalogs():
+    """Get all catalog links"""
+    catalogs = await db.catalog_links.find({}, {"_id": 0}).to_list(10)
+    return catalogs
+
+
+@api_router.put("/catalogs/{category}")
+async def update_catalog(category: str, input: CatalogLinkUpdate):
+    """Update or create a catalog link"""
+    try:
+        existing = await db.catalog_links.find_one({"category": category})
+        
+        if existing:
+            await db.catalog_links.update_one(
+                {"category": category},
+                {"$set": {"url": input.url}}
+            )
+        else:
+            catalog = CatalogLink(category=category, url=input.url)
+            doc = catalog.model_dump()
+            doc['created_at'] = doc['created_at'].isoformat()
+            await db.catalog_links.insert_one(doc)
+        
+        return {"message": "Catálogo actualizado correctamente"}
+    except Exception as e:
+        logger.error(f"Error updating catalog: {e}")
+        raise HTTPException(status_code=500, detail="Error al actualizar el catálogo")
+
+
 # Services Endpoints
 @api_router.get("/services", response_model=List[Service])
 async def get_services():
