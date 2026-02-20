@@ -194,6 +194,49 @@ async def delete_portfolio_work(work_id: str):
     return {"message": "Trabajo eliminado correctamente"}
 
 
+class PortfolioWorkUpdate(BaseModel):
+    title: str = Field(..., min_length=1, max_length=200)
+    description: str = Field(..., min_length=1, max_length=2000)
+    images: List[str] = Field(default=[], max_length=4)
+
+
+@api_router.put("/portfolio-works/{work_id}", response_model=PortfolioWork)
+async def update_portfolio_work(work_id: str, input: PortfolioWorkUpdate):
+    """Update an existing portfolio work item"""
+    try:
+        # Check if work exists
+        existing = await db.portfolio_works.find_one({"id": work_id})
+        if not existing:
+            raise HTTPException(status_code=404, detail="Trabajo no encontrado")
+        
+        # Limit to 4 images
+        images = input.images[:4] if len(input.images) > 4 else input.images
+        
+        # Update the work
+        await db.portfolio_works.update_one(
+            {"id": work_id},
+            {"$set": {
+                "title": input.title,
+                "description": input.description,
+                "images": images
+            }}
+        )
+        
+        # Fetch updated work
+        updated = await db.portfolio_works.find_one({"id": work_id}, {"_id": 0})
+        if isinstance(updated.get('created_at'), str):
+            updated['created_at'] = datetime.fromisoformat(updated['created_at'])
+        
+        logger.info(f"Portfolio work updated: {input.title}")
+        
+        return updated
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error updating portfolio work: {e}")
+        raise HTTPException(status_code=500, detail="Error al actualizar el trabajo")
+
+
 @api_router.post("/upload-image")
 async def upload_image(file: UploadFile = File(...)):
     """Upload an image and return base64 data URL"""
