@@ -185,46 +185,60 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
   );
 };
 
-// Image Carousel Component
+// Image Carousel Component - Manual navigation with arrows
 const ImageCarousel = ({ images, onImageClick }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  useEffect(() => {
-    if (images.length <= 1) return;
-    
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % images.length);
-    }, 1500);
+  const goNext = (e) => {
+    e.stopPropagation();
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  };
 
-    return () => clearInterval(interval);
-  }, [images.length]);
+  const goPrev = (e) => {
+    e.stopPropagation();
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
 
   if (images.length === 0) return null;
 
   return (
-    <div className="relative w-full aspect-square overflow-hidden rounded-xl">
+    <div className="relative w-full aspect-square overflow-hidden group">
       {images.map((img, idx) => (
         <img
           key={idx}
           src={img}
           alt={`Imagen ${idx + 1}`}
-          className={`absolute inset-0 w-full h-full object-cover cursor-pointer transition-opacity duration-500 ${
+          className={`absolute inset-0 w-full h-full object-cover cursor-pointer transition-opacity duration-300 ${
             idx === currentIndex ? 'opacity-100' : 'opacity-0'
           }`}
           onClick={() => onImageClick(img)}
         />
       ))}
       {images.length > 1 && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
-          {images.map((_, idx) => (
-            <span
-              key={idx}
-              className={`w-2 h-2 rounded-full transition-colors ${
-                idx === currentIndex ? 'bg-[#FF6600]' : 'bg-white/50'
-              }`}
-            />
-          ))}
-        </div>
+        <>
+          <button
+            onClick={goPrev}
+            className="absolute left-1 top-1/2 -translate-y-1/2 w-6 h-6 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            <ChevronLeft size={14} />
+          </button>
+          <button
+            onClick={goNext}
+            className="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            <ChevronRight size={14} />
+          </button>
+          <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex gap-1">
+            {images.map((_, idx) => (
+              <span
+                key={idx}
+                className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                  idx === currentIndex ? 'bg-[#FF6600]' : 'bg-white/50'
+                }`}
+              />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );
