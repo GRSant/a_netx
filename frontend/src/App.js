@@ -562,12 +562,193 @@ const AddWorkModal = ({ serviceId, onSuccess, onClose }) => {
   );
 };
 
+// Edit Portfolio Work Modal
+const EditWorkModal = ({ work, onSuccess, onClose }) => {
+  const [title, setTitle] = useState(work.title);
+  const [description, setDescription] = useState(work.description);
+  const [images, setImages] = useState(work.images || []);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [uploadingIndex, setUploadingIndex] = useState(null);
+  const fileInputRef = useRef(null);
+
+  const handleFileSelect = async (e) => {
+    const files = Array.from(e.target.files);
+    if (images.length + files.length > 4) {
+      alert('Máximo 4 imágenes permitidas');
+      return;
+    }
+
+    for (let i = 0; i < files.length && images.length + i < 4; i++) {
+      const file = files[i];
+      setUploadingIndex(images.length + i);
+      
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        const response = await axios.post(`${API}/upload-image`, formData, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
+        
+        setImages(prev => [...prev, response.data.url]);
+      } catch (error) {
+        console.error('Error uploading image:', error);
+        alert('Error al subir la imagen');
+      }
+    }
+    setUploadingIndex(null);
+    e.target.value = '';
+  };
+
+  const removeImage = (index) => {
+    setImages(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (images.length === 0) {
+      alert('Añade al menos una imagen');
+      return;
+    }
+    setIsSubmitting(true);
+
+    try {
+      await axios.put(`${API}/portfolio-works/${work.id}`, {
+        title,
+        description,
+        images
+      });
+      onSuccess();
+    } catch (error) {
+      console.error('Error updating work:', error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl p-8 max-w-2xl w-full shadow-2xl my-8">
+        <div className="flex justify-between items-center mb-6">
+          <h3 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            EDITAR TRABAJO
+          </h3>
+          <button onClick={onClose} className="text-zinc-400 hover:text-zinc-600">
+            <X size={24} />
+          </button>
+        </div>
+        
+        <form onSubmit={handleSubmit}>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-zinc-700 mb-2">
+                Título del trabajo
+              </label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="form-input"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-zinc-700 mb-2">
+                Descripción
+              </label>
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="form-input resize-none"
+                rows={3}
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-zinc-700 mb-2">
+                Imágenes (máx. 4)
+              </label>
+              
+              <div className="grid grid-cols-4 gap-3 mb-3">
+                {images.map((img, index) => (
+                  <div key={index} className="relative aspect-square rounded-lg overflow-hidden bg-zinc-100">
+                    <img src={img} alt={`Imagen ${index + 1}`} className="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => removeImage(index)}
+                      className="absolute top-1 right-1 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                ))}
+                {uploadingIndex !== null && (
+                  <div className="aspect-square rounded-lg bg-zinc-100 flex items-center justify-center">
+                    <div className="loading-spinner" />
+                  </div>
+                )}
+                {images.length < 4 && uploadingIndex === null && (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="aspect-square rounded-lg border-2 border-dashed border-zinc-300 flex flex-col items-center justify-center gap-1 hover:border-[#FF6600] hover:bg-orange-50 transition-colors"
+                  >
+                    <Plus size={24} className="text-zinc-400" />
+                    <span className="text-xs text-zinc-500">Añadir</span>
+                  </button>
+                )}
+              </div>
+              
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleFileSelect}
+                className="hidden"
+              />
+            </div>
+
+            <div className="flex gap-4 pt-4">
+              <button
+                type="button"
+                onClick={onClose}
+                className="btn-secondary flex-1"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                disabled={isSubmitting || images.length === 0}
+                className="btn-primary flex-1 flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                {isSubmitting ? (
+                  <div className="loading-spinner" />
+                ) : (
+                  <>
+                    <PenTool size={20} />
+                    Guardar Cambios
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
 // Service Portfolio Section
 const ServicePortfolio = ({ serviceId }) => {
   const [works, setWorks] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
   const [showCodeModal, setShowCodeModal] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [editingWork, setEditingWork] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const fetchWorks = async () => {
@@ -593,6 +774,17 @@ const ServicePortfolio = ({ serviceId }) => {
   const handleAddSuccess = () => {
     setShowAddModal(false);
     fetchWorks();
+  };
+
+  const handleEditSuccess = () => {
+    setShowEditModal(false);
+    setEditingWork(null);
+    fetchWorks();
+  };
+
+  const handleEdit = (work) => {
+    setEditingWork(work);
+    setShowEditModal(true);
   };
 
   const handleDelete = async (workId) => {
