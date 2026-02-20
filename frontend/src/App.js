@@ -1851,6 +1851,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/servicio/:id" element={<ServicePage />} />
+          <Route path="/catalogos" element={<CatalogsPage />} />
           <Route path="/aviso-legal" element={<AvisoLegalPage />} />
           <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
           <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
