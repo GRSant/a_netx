@@ -992,9 +992,10 @@ const ServicesSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {servicesData.map((service, index) => (
             <Link
-              to={`/servicio/${service.id}`}
+              to={service.isCatalog ? '/catalogos' : `/servicio/${service.id}`}
               key={index}
               className="service-card bg-white border border-zinc-100 hover:border-orange-500/50 p-6 rounded-2xl h-full flex flex-col cursor-pointer"
+              data-testid={`service-${service.id}`}
             >
               <div className="service-icon w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center mb-5">
                 <service.icon className="text-[#FF6600]" size={28} />
