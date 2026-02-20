@@ -6,7 +6,7 @@ from datetime import datetime
 class PXSAPITester:
     def __init__(self):
         # Use the public endpoint from REACT_APP_BACKEND_URL
-        self.base_url = "https://marketing-agencia.preview.emergentagent.com/api"
+        self.base_url = "https://pxs-catalogs.preview.emergentagent.com/api"
         self.tests_run = 0
         self.tests_passed = 0
         self.test_results = []
@@ -189,7 +189,7 @@ class PXSAPITester:
 
 def main():
     print("🚀 Starting PXS Comunicación API Testing...")
-    print(f"Testing backend API at: https://marketing-agencia.preview.emergentagent.com/api")
+    print(f"Testing backend API at: https://pxs-catalogs.preview.emergentagent.com/api")
     
     tester = PXSAPITester()
     

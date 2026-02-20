@@ -9,7 +9,7 @@
     {
       "test_name": "Root API Endpoint",
       "method": "GET",
-      "url": "https://marketing-agencia.preview.emergentagent.com/api/",
+      "url": "https://pxs-catalogs.preview.emergentagent.com/api/",
       "expected_status": 200,
       "actual_status": 200,
       "success": true,
@@ -21,7 +21,7 @@
     {
       "test_name": "Contact Form Submission",
       "method": "POST",
-      "url": "https://marketing-agencia.preview.emergentagent.com/api/contact",
+      "url": "https://pxs-catalogs.preview.emergentagent.com/api/contact",
       "expected_status": 200,
       "actual_status": 200,
       "success": true,
@@ -39,7 +39,7 @@
     {
       "test_name": "Get Contact Messages",
       "method": "GET",
-      "url": "https://marketing-agencia.preview.emergentagent.com/api/contact",
+      "url": "https://pxs-catalogs.preview.emergentagent.com/api/contact",
       "expected_status": 200,
       "actual_status": 200,
       "success": true,
@@ -68,7 +68,7 @@
     {
       "test_name": "Invalid Contact Form Submission",
       "method": "POST",
-      "url": "https://marketing-agencia.preview.emergentagent.com/api/contact",
+      "url": "https://pxs-catalogs.preview.emergentagent.com/api/contact",
       "expected_status": 422,
       "actual_status": 422,
       "success": true,
@@ -107,7 +107,7 @@
     {
       "test_name": "Create Status Check",
       "method": "POST",
-      "url": "https://marketing-agencia.preview.emergentagent.com/api/status",
+      "url": "https://pxs-catalogs.preview.emergentagent.com/api/status",
       "expected_status": 200,
       "actual_status": 200,
       "success": true,
@@ -121,7 +121,7 @@
     {
       "test_name": "Get Status Checks",
       "method": "GET",
-      "url": "https://marketing-agencia.preview.emergentagent.com/api/status",
+      "url": "https://pxs-catalogs.preview.emergentagent.com/api/status",
       "expected_status": 200,
       "actual_status": 200,
       "success": true,
@@ -137,7 +137,7 @@
     {
       "test_name": "Get Services",
       "method": "GET",
-      "url": "https://marketing-agencia.preview.emergentagent.com/api/services",
+      "url": "https://pxs-catalogs.preview.emergentagent.com/api/services",
       "expected_status": 200,
       "actual_status": 200,
       "success": true,
@@ -184,7 +184,7 @@
     {
       "test_name": "Get Portfolio Items",
       "method": "GET",
-      "url": "https://marketing-agencia.preview.emergentagent.com/api/portfolio",
+      "url": "https://pxs-catalogs.preview.emergentagent.com/api/portfolio",
       "expected_status": 200,
       "actual_status": 200,
       "success": true,
@@ -194,7 +194,7 @@
     {
       "test_name": "Create Portfolio Item",
       "method": "POST",
-      "url": "https://marketing-agencia.preview.emergentagent.com/api/portfolio?title=Test Project 180402&category=Test Category&image_url=https://via.placeholder.com/400x300&description=This is a test portfolio item",
+      "url": "https://pxs-catalogs.preview.emergentagent.com/api/portfolio?title=Test Project 180402&category=Test Category&image_url=https://via.placeholder.com/400x300&description=This is a test portfolio item",
       "expected_status": 200,
       "actual_status": 200,
       "success": true,
