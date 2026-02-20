@@ -265,7 +265,7 @@ async def upload_image(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail="Error al subir la imagen")
 
 
-// Catalog Models
+# Catalog Models
 class CatalogLink(BaseModel):
     model_config = ConfigDict(extra="ignore")
     
