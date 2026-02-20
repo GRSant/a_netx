@@ -5,7 +5,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict, EmailStr
+from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
@@ -57,15 +57,23 @@ class ContactMessageCreate(BaseModel):
     message: str = Field(..., min_length=1, max_length=2000)
 
 
-class PortfolioItem(BaseModel):
+# Portfolio Work Model - for service portfolio items
+class PortfolioWork(BaseModel):
     model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    service_id: str
     title: str
-    category: str
-    image_url: str
-    description: Optional[str] = None
+    description: str
+    images: List[str] = []  # URLs of images (up to 4)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class PortfolioWorkCreate(BaseModel):
+    service_id: str = Field(..., min_length=1)
+    title: str = Field(..., min_length=1, max_length=200)
+    description: str = Field(..., min_length=1, max_length=2000)
+    images: List[str] = Field(default=[], max_length=4)
 
 
 class Service(BaseModel):
@@ -139,48 +147,64 @@ async def get_contact_messages():
     return messages
 
 
-# Portfolio Endpoints
-@api_router.get("/portfolio", response_model=List[PortfolioItem])
-async def get_portfolio_items():
-    """Get all portfolio items"""
-    items = await db.portfolio_items.find({}, {"_id": 0}).sort("created_at", -1).to_list(50)
+# Portfolio Work Endpoints
+@api_router.get("/portfolio-works/{service_id}", response_model=List[PortfolioWork])
+async def get_portfolio_works(service_id: str):
+    """Get all portfolio works for a specific service"""
+    works = await db.portfolio_works.find({"service_id": service_id}, {"_id": 0}).sort("created_at", -1).to_list(50)
     
-    for item in items:
-        if isinstance(item.get('created_at'), str):
-            item['created_at'] = datetime.fromisoformat(item['created_at'])
+    for work in works:
+        if isinstance(work.get('created_at'), str):
+            work['created_at'] = datetime.fromisoformat(work['created_at'])
     
-    return items
+    return works
 
 
-@api_router.post("/portfolio", response_model=PortfolioItem)
-async def create_portfolio_item(title: str, category: str, image_url: str, description: str = None):
-    """Create a new portfolio item"""
-    item = PortfolioItem(
-        title=title,
-        category=category,
-        image_url=image_url,
-        description=description
-    )
-    
-    doc = item.model_dump()
-    doc['created_at'] = doc['created_at'].isoformat()
-    
-    await db.portfolio_items.insert_one(doc)
-    return item
+@api_router.post("/portfolio-works", response_model=PortfolioWork)
+async def create_portfolio_work(input: PortfolioWorkCreate):
+    """Create a new portfolio work item"""
+    try:
+        work_dict = input.model_dump()
+        # Limit to 4 images
+        if len(work_dict['images']) > 4:
+            work_dict['images'] = work_dict['images'][:4]
+        
+        work_obj = PortfolioWork(**work_dict)
+        
+        doc = work_obj.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        
+        await db.portfolio_works.insert_one(doc)
+        
+        logger.info(f"New portfolio work created: {input.title} for service {input.service_id}")
+        
+        return work_obj
+    except Exception as e:
+        logger.error(f"Error creating portfolio work: {e}")
+        raise HTTPException(status_code=500, detail="Error al crear el trabajo")
+
+
+@api_router.delete("/portfolio-works/{work_id}")
+async def delete_portfolio_work(work_id: str):
+    """Delete a portfolio work item"""
+    result = await db.portfolio_works.delete_one({"id": work_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Trabajo no encontrado")
+    return {"message": "Trabajo eliminado correctamente"}
 
 
 # Services Endpoints
 @api_router.get("/services", response_model=List[Service])
 async def get_services():
     """Get all services"""
-    # Return default services
     return [
-        Service(id="1", title="Diseño y Desarrollo Web", description="Webs corporativas, e-commerce y soluciones a medida.", icon="Globe"),
-        Service(id="2", title="Marketing Online", description="SEO, SEM y estrategias de crecimiento digital.", icon="BarChart"),
-        Service(id="3", title="Diseño Gráfico", description="Identidad corporativa, branding y creatividad visual.", icon="PenTool"),
-        Service(id="4", title="Artes Gráficas", description="Impresión de alta calidad para todos los formatos.", icon="Printer"),
-        Service(id="5", title="Rotulación", description="Visibilidad física para tu negocio y vehículos.", icon="Layout"),
-        Service(id="6", title="Merchandising", description="Regalos corporativos y uniformidad laboral.", icon="ShoppingBag"),
+        Service(id="desarrollo-web", title="Diseño y Desarrollo Web", description="Webs corporativas, e-commerce y soluciones a medida.", icon="Globe"),
+        Service(id="marketing-online", title="Marketing Online", description="SEO, SEM y estrategias de crecimiento digital.", icon="BarChart"),
+        Service(id="diseno-grafico", title="Diseño Gráfico", description="Identidad corporativa, branding y creatividad visual.", icon="PenTool"),
+        Service(id="artes-graficas", title="Artes Gráficas", description="Impresión de alta calidad para todos los formatos.", icon="Printer"),
+        Service(id="rotulacion", title="Rotulación", description="Visibilidad física para tu negocio y vehículos.", icon="Layout"),
+        Service(id="merchandising", title="Merchandising", description="Regalos corporativos y uniformidad laboral.", icon="ShoppingBag"),
+        Service(id="uniformidad", title="Uniformidad", description="Ropa laboral y uniformes corporativos.", icon="Shirt"),
     ]
 
 
