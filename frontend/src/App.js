@@ -1774,6 +1774,7 @@ const Footer = () => {
               <li><Link to="/servicio/rotulacion" className="footer-link">Rotulación</Link></li>
               <li><Link to="/servicio/merchandising" className="footer-link">Merchandising</Link></li>
               <li><Link to="/servicio/uniformidad" className="footer-link">Uniformidad</Link></li>
+              <li><Link to="/catalogos" className="footer-link">Catálogos</Link></li>
             </ul>
           </div>
 
