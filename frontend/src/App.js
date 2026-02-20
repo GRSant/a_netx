@@ -356,21 +356,53 @@ const AdminCodeModal = ({ onSuccess, onClose }) => {
 const AddWorkModal = ({ serviceId, onSuccess, onClose }) => {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [imageUrls, setImageUrls] = useState(['', '', '', '']);
+  const [images, setImages] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [uploadingIndex, setUploadingIndex] = useState(null);
+  const fileInputRef = useRef(null);
 
-  const handleImageUrlChange = (index, value) => {
-    const newUrls = [...imageUrls];
-    newUrls[index] = value;
-    setImageUrls(newUrls);
+  const handleFileSelect = async (e) => {
+    const files = Array.from(e.target.files);
+    if (images.length + files.length > 4) {
+      alert('Máximo 4 imágenes permitidas');
+      return;
+    }
+
+    for (let i = 0; i < files.length && images.length + i < 4; i++) {
+      const file = files[i];
+      setUploadingIndex(images.length + i);
+      
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        const response = await axios.post(`${API}/upload-image`, formData, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
+        
+        setImages(prev => [...prev, response.data.url]);
+      } catch (error) {
+        console.error('Error uploading image:', error);
+        alert('Error al subir la imagen');
+      }
+    }
+    setUploadingIndex(null);
+    e.target.value = '';
+  };
+
+  const removeImage = (index) => {
+    setImages(prev => prev.filter((_, i) => i !== index));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (images.length === 0) {
+      alert('Añade al menos una imagen');
+      return;
+    }
     setIsSubmitting(true);
 
     try {
-      const images = imageUrls.filter(url => url.trim() !== '');
       await axios.post(`${API}/portfolio-works`, {
         service_id: serviceId,
         title,
@@ -429,22 +461,51 @@ const AddWorkModal = ({ serviceId, onSuccess, onClose }) => {
 
             <div>
               <label className="block text-sm font-medium text-zinc-700 mb-2">
-                URLs de imágenes (máx. 4, formato cuadrado recomendado)
+                Imágenes (máx. 4, formato cuadrado recomendado)
               </label>
-              {imageUrls.map((url, index) => (
-                <div key={index} className="flex items-center gap-2 mb-2">
-                  <Image size={20} className="text-zinc-400" />
-                  <input
-                    type="url"
-                    value={url}
-                    onChange={(e) => handleImageUrlChange(index, e.target.value)}
-                    className="form-input"
-                    placeholder={`URL de imagen ${index + 1}`}
-                  />
-                </div>
-              ))}
-              <p className="text-xs text-zinc-500 mt-1">
-                Pega las URLs de las imágenes. Puedes usar servicios como Imgur o similar.
+              
+              {/* Image previews */}
+              <div className="grid grid-cols-4 gap-3 mb-3">
+                {images.map((img, index) => (
+                  <div key={index} className="relative aspect-square rounded-lg overflow-hidden bg-zinc-100">
+                    <img src={img} alt={`Imagen ${index + 1}`} className="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => removeImage(index)}
+                      className="absolute top-1 right-1 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                ))}
+                {uploadingIndex !== null && (
+                  <div className="aspect-square rounded-lg bg-zinc-100 flex items-center justify-center">
+                    <div className="loading-spinner" />
+                  </div>
+                )}
+                {images.length < 4 && uploadingIndex === null && (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="aspect-square rounded-lg border-2 border-dashed border-zinc-300 flex flex-col items-center justify-center gap-1 hover:border-[#FF6600] hover:bg-orange-50 transition-colors"
+                  >
+                    <Plus size={24} className="text-zinc-400" />
+                    <span className="text-xs text-zinc-500">Añadir</span>
+                  </button>
+                )}
+              </div>
+              
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleFileSelect}
+                className="hidden"
+              />
+              
+              <p className="text-xs text-zinc-500">
+                Selecciona imágenes desde tu dispositivo (máx. 5MB cada una)
               </p>
             </div>
 
@@ -458,8 +519,8 @@ const AddWorkModal = ({ serviceId, onSuccess, onClose }) => {
               </button>
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="btn-primary flex-1 flex items-center justify-center gap-2"
+                disabled={isSubmitting || images.length === 0}
+                className="btn-primary flex-1 flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <div className="loading-spinner" />
