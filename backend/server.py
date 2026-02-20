@@ -194,6 +194,34 @@ async def delete_portfolio_work(work_id: str):
     return {"message": "Trabajo eliminado correctamente"}
 
 
+@api_router.post("/upload-image")
+async def upload_image(file: UploadFile = File(...)):
+    """Upload an image and return base64 data URL"""
+    try:
+        # Read file content
+        content = await file.read()
+        
+        # Check file size (max 5MB)
+        if len(content) > 5 * 1024 * 1024:
+            raise HTTPException(status_code=400, detail="La imagen es demasiado grande (máx. 5MB)")
+        
+        # Check file type
+        allowed_types = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+        if file.content_type not in allowed_types:
+            raise HTTPException(status_code=400, detail="Tipo de archivo no permitido")
+        
+        # Convert to base64
+        base64_content = base64.b64encode(content).decode('utf-8')
+        data_url = f"data:{file.content_type};base64,{base64_content}"
+        
+        return {"url": data_url}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error uploading image: {e}")
+        raise HTTPException(status_code=500, detail="Error al subir la imagen")
+
+
 # Services Endpoints
 @api_router.get("/services", response_model=List[Service])
 async def get_services():
