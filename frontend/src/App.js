@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import "@/App.css";
 import axios from "axios";
 import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
@@ -19,11 +19,16 @@ import {
   ChevronLeft,
   Send,
   MessageCircle,
-  Star
+  Star,
+  Image,
+  Plus,
+  Lock,
+  Trash2
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
+const ADMIN_CODE = "2852";
 
 // Service Data with pages info
 const servicesData = [
@@ -122,7 +127,6 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
             />
           </Link>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
@@ -131,16 +135,13 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
                 className={`nav-link font-medium ${
                   isScrolled || propIsScrolled ? 'text-zinc-700 hover:text-[#FF6600]' : 'text-white hover:text-[#FF6600]'
                 }`}
-                data-testid={`nav-${link.label.toLowerCase().replace(' ', '-')}`}
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          {/* Mobile Menu Button */}
           <button
-            data-testid="mobile-menu-button"
             className="md:hidden p-2"
             onClick={() => setMobileMenuOpen(true)}
           >
@@ -149,14 +150,12 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay */}
       <div 
         className={`mobile-menu-overlay ${mobileMenuOpen ? 'open' : ''}`}
         onClick={() => setMobileMenuOpen(false)}
       />
 
-      {/* Mobile Menu */}
-      <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`} data-testid="mobile-menu">
+      <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
         <div className="p-6">
           <div className="flex justify-between items-center mb-8">
             <img 
@@ -164,7 +163,7 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
               alt="PXS Comunicación" 
               className="h-8"
             />
-            <button onClick={() => setMobileMenuOpen(false)} data-testid="close-mobile-menu">
+            <button onClick={() => setMobileMenuOpen(false)}>
               <X size={24} />
             </button>
           </div>
@@ -186,12 +185,405 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
   );
 };
 
+// Image Carousel Component
+const ImageCarousel = ({ images, onImageClick }) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+    
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % images.length);
+    }, 1500);
+
+    return () => clearInterval(interval);
+  }, [images.length]);
+
+  if (images.length === 0) return null;
+
+  return (
+    <div className="relative w-full aspect-square overflow-hidden rounded-xl">
+      {images.map((img, idx) => (
+        <img
+          key={idx}
+          src={img}
+          alt={`Imagen ${idx + 1}`}
+          className={`absolute inset-0 w-full h-full object-cover cursor-pointer transition-opacity duration-500 ${
+            idx === currentIndex ? 'opacity-100' : 'opacity-0'
+          }`}
+          onClick={() => onImageClick(img)}
+        />
+      ))}
+      {images.length > 1 && (
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
+          {images.map((_, idx) => (
+            <span
+              key={idx}
+              className={`w-2 h-2 rounded-full transition-colors ${
+                idx === currentIndex ? 'bg-[#FF6600]' : 'bg-white/50'
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+// Enlarged Image Modal
+const EnlargedImageModal = ({ image, onClose }) => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      onClose();
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, [onClose]);
+
+  return (
+    <div 
+      className="fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <img
+        src={image}
+        alt="Imagen ampliada"
+        className="max-w-[80vw] max-h-[80vh] object-contain rounded-xl shadow-2xl animate-fade-in"
+        style={{ transform: 'scale(1)' }}
+      />
+    </div>
+  );
+};
+
+// Portfolio Work Card
+const PortfolioWorkCard = ({ work, isAdmin, onDelete }) => {
+  const [enlargedImage, setEnlargedImage] = useState(null);
+
+  return (
+    <div className="bg-white rounded-2xl overflow-hidden shadow-lg">
+      <ImageCarousel 
+        images={work.images} 
+        onImageClick={(img) => setEnlargedImage(img)}
+      />
+      <div className="p-6">
+        <h3 className="text-xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          {work.title}
+        </h3>
+        <p className="text-zinc-600 text-sm">{work.description}</p>
+        {isAdmin && (
+          <button
+            onClick={() => onDelete(work.id)}
+            className="mt-4 text-red-500 hover:text-red-700 flex items-center gap-2 text-sm"
+          >
+            <Trash2 size={16} />
+            Eliminar
+          </button>
+        )}
+      </div>
+
+      {enlargedImage && (
+        <EnlargedImageModal 
+          image={enlargedImage} 
+          onClose={() => setEnlargedImage(null)}
+        />
+      )}
+    </div>
+  );
+};
+
+// Admin Code Modal
+const AdminCodeModal = ({ onSuccess, onClose }) => {
+  const [code, setCode] = useState('');
+  const [error, setError] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (code === ADMIN_CODE) {
+      onSuccess();
+    } else {
+      setError(true);
+      setTimeout(() => setError(false), 2000);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl">
+        <div className="flex items-center justify-center w-16 h-16 bg-orange-50 rounded-full mx-auto mb-6">
+          <Lock className="text-[#FF6600]" size={32} />
+        </div>
+        <h3 className="text-2xl font-bold text-center mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          ACCESO ADMINISTRADOR
+        </h3>
+        <p className="text-zinc-600 text-center mb-6">
+          Introduce el código para gestionar el portfolio
+        </p>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="password"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            className={`form-input text-center text-2xl tracking-widest mb-4 ${error ? 'border-red-500' : ''}`}
+            placeholder="••••"
+            maxLength={4}
+            autoFocus
+          />
+          {error && (
+            <p className="text-red-500 text-center text-sm mb-4">Código incorrecto</p>
+          )}
+          <div className="flex gap-4">
+            <button
+              type="button"
+              onClick={onClose}
+              className="btn-secondary flex-1"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              className="btn-primary flex-1"
+            >
+              Acceder
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+// Add Portfolio Work Modal
+const AddWorkModal = ({ serviceId, onSuccess, onClose }) => {
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [imageUrls, setImageUrls] = useState(['', '', '', '']);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleImageUrlChange = (index, value) => {
+    const newUrls = [...imageUrls];
+    newUrls[index] = value;
+    setImageUrls(newUrls);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      const images = imageUrls.filter(url => url.trim() !== '');
+      await axios.post(`${API}/portfolio-works`, {
+        service_id: serviceId,
+        title,
+        description,
+        images
+      });
+      onSuccess();
+    } catch (error) {
+      console.error('Error creating work:', error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl p-8 max-w-2xl w-full shadow-2xl my-8">
+        <div className="flex justify-between items-center mb-6">
+          <h3 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            AÑADIR TRABAJO
+          </h3>
+          <button onClick={onClose} className="text-zinc-400 hover:text-zinc-600">
+            <X size={24} />
+          </button>
+        </div>
+        
+        <form onSubmit={handleSubmit}>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-zinc-700 mb-2">
+                Título del trabajo
+              </label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="form-input"
+                placeholder="Ej: Diseño web para Restaurante El Sol"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-zinc-700 mb-2">
+                Descripción
+              </label>
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="form-input resize-none"
+                rows={3}
+                placeholder="Describe brevemente el trabajo realizado..."
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-zinc-700 mb-2">
+                URLs de imágenes (máx. 4, formato cuadrado recomendado)
+              </label>
+              {imageUrls.map((url, index) => (
+                <div key={index} className="flex items-center gap-2 mb-2">
+                  <Image size={20} className="text-zinc-400" />
+                  <input
+                    type="url"
+                    value={url}
+                    onChange={(e) => handleImageUrlChange(index, e.target.value)}
+                    className="form-input"
+                    placeholder={`URL de imagen ${index + 1}`}
+                  />
+                </div>
+              ))}
+              <p className="text-xs text-zinc-500 mt-1">
+                Pega las URLs de las imágenes. Puedes usar servicios como Imgur o similar.
+              </p>
+            </div>
+
+            <div className="flex gap-4 pt-4">
+              <button
+                type="button"
+                onClick={onClose}
+                className="btn-secondary flex-1"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-primary flex-1 flex items-center justify-center gap-2"
+              >
+                {isSubmitting ? (
+                  <div className="loading-spinner" />
+                ) : (
+                  <>
+                    <Plus size={20} />
+                    Añadir Trabajo
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+// Service Portfolio Section
+const ServicePortfolio = ({ serviceId }) => {
+  const [works, setWorks] = useState([]);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [showCodeModal, setShowCodeModal] = useState(false);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  const fetchWorks = async () => {
+    try {
+      const response = await axios.get(`${API}/portfolio-works/${serviceId}`);
+      setWorks(response.data);
+    } catch (error) {
+      console.error('Error fetching works:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchWorks();
+  }, [serviceId]);
+
+  const handleAdminAccess = () => {
+    setIsAdmin(true);
+    setShowCodeModal(false);
+  };
+
+  const handleAddSuccess = () => {
+    setShowAddModal(false);
+    fetchWorks();
+  };
+
+  const handleDelete = async (workId) => {
+    if (window.confirm('¿Estás seguro de eliminar este trabajo?')) {
+      try {
+        await axios.delete(`${API}/portfolio-works/${workId}`);
+        fetchWorks();
+      } catch (error) {
+        console.error('Error deleting work:', error);
+      }
+    }
+  };
+
+  return (
+    <div className="bg-zinc-50 py-16">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="flex justify-between items-center mb-8">
+          <h3 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            TRABAJOS REALIZADOS
+          </h3>
+          <button
+            onClick={() => isAdmin ? setShowAddModal(true) : setShowCodeModal(true)}
+            className="btn-primary flex items-center gap-2"
+          >
+            {isAdmin ? <Plus size={20} /> : <Lock size={20} />}
+            {isAdmin ? 'Añadir Trabajo' : 'Gestionar Portfolio'}
+          </button>
+        </div>
+
+        {loading ? (
+          <div className="flex justify-center py-12">
+            <div className="loading-spinner" />
+          </div>
+        ) : works.length === 0 ? (
+          <div className="text-center py-12 bg-white rounded-2xl">
+            <Image size={48} className="mx-auto text-zinc-300 mb-4" />
+            <p className="text-zinc-500">Aún no hay trabajos en este portfolio</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {works.map((work) => (
+              <PortfolioWorkCard 
+                key={work.id} 
+                work={work} 
+                isAdmin={isAdmin}
+                onDelete={handleDelete}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {showCodeModal && (
+        <AdminCodeModal 
+          onSuccess={handleAdminAccess}
+          onClose={() => setShowCodeModal(false)}
+        />
+      )}
+
+      {showAddModal && (
+        <AddWorkModal
+          serviceId={serviceId}
+          onSuccess={handleAddSuccess}
+          onClose={() => setShowAddModal(false)}
+        />
+      )}
+    </div>
+  );
+};
+
 // Hero Section
 const HeroSection = () => {
   return (
     <section 
       id="inicio"
-      data-testid="hero-section"
       className="hero-section min-h-screen flex items-center relative"
       style={{
         backgroundImage: `url('https://customer-assets.emergentagent.com/job_marketing-agencia/artifacts/vieg3yjq_portrait-young-designer-sitting-graphic-studio-front-laptop-computer-while-working-online.jpg')`,
@@ -214,11 +606,11 @@ const HeroSection = () => {
             Transformamos tu visión en resultados tangibles.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up stagger-3">
-            <a href="#contacto" className="btn-primary inline-flex items-center justify-center gap-2" data-testid="hero-cta">
+            <a href="#contacto" className="btn-primary inline-flex items-center justify-center gap-2">
               Empezar Proyecto
               <ChevronRight size={20} />
             </a>
-            <a href="#servicios" className="btn-secondary inline-flex items-center justify-center gap-2" data-testid="hero-secondary-cta">
+            <a href="#servicios" className="btn-secondary inline-flex items-center justify-center gap-2">
               Ver Servicios
             </a>
           </div>
@@ -238,7 +630,7 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="nosotros" data-testid="about-section" className="py-24 md:py-32 bg-white">
+    <section id="nosotros" className="py-24 md:py-32 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
@@ -257,7 +649,7 @@ const AboutSection = () => {
               para que tu negocio se destaque. Estamos comprometidos a mantener los más 
               altos estándares para que tu marca resista la prueba del tiempo.
             </p>
-            <a href="#servicios" className="btn-primary inline-flex items-center gap-2" data-testid="about-cta">
+            <a href="#servicios" className="btn-primary inline-flex items-center gap-2">
               Ver Servicios
               <ChevronRight size={20} />
             </a>
@@ -267,7 +659,6 @@ const AboutSection = () => {
               <div 
                 key={index}
                 className="bg-zinc-50 rounded-2xl p-8 text-center hover:shadow-lg transition-shadow"
-                data-testid={`stat-${index}`}
               >
                 <div className="text-4xl font-extrabold text-[#FF6600] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                   {stat.number}
@@ -285,7 +676,7 @@ const AboutSection = () => {
 // Services Section
 const ServicesSection = () => {
   return (
-    <section id="servicios" data-testid="services-section" className="py-24 md:py-32 bg-zinc-50">
+    <section id="servicios" className="py-24 md:py-32 bg-zinc-50">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="text-center mb-16">
           <p className="section-subtitle mb-4">Qué Hacemos</p>
@@ -304,7 +695,6 @@ const ServicesSection = () => {
               to={`/servicio/${service.id}`}
               key={index}
               className="service-card bg-white border border-zinc-100 hover:border-orange-500/50 p-6 rounded-2xl h-full flex flex-col cursor-pointer"
-              data-testid={`service-card-${index}`}
             >
               <div className="service-icon w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center mb-5">
                 <service.icon className="text-[#FF6600]" size={28} />
@@ -313,7 +703,7 @@ const ServicesSection = () => {
                 {service.title}
               </h3>
               <p className="text-zinc-600 text-sm flex-grow mb-4">{service.description}</p>
-              <span className="text-[#FF6600] font-semibold text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+              <span className="text-[#FF6600] font-semibold text-sm inline-flex items-center gap-1">
                 Ver más <ChevronRight size={16} />
               </span>
             </Link>
@@ -339,11 +729,14 @@ const ServicePage = () => {
     );
   }
 
+  const scrollToContact = () => {
+    window.location.href = '/#contacto';
+  };
+
   return (
     <div className="min-h-screen bg-white">
       <Navigation isScrolled={true} />
       
-      {/* Hero del servicio */}
       <div className="pt-24 pb-16 bg-zinc-900 relative overflow-hidden">
         <div 
           className="absolute inset-0 opacity-30"
@@ -356,7 +749,7 @@ const ServicePage = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-zinc-900 via-zinc-900/90 to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-16">
           <button 
-            onClick={() => navigate('/#servicios')}
+            onClick={() => navigate('/')}
             className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-8 transition-colors"
           >
             <ChevronLeft size={20} />
@@ -379,7 +772,6 @@ const ServicePage = () => {
         </div>
       </div>
 
-      {/* Contenido */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-16">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
@@ -396,19 +788,22 @@ const ServicePage = () => {
             <p className="text-zinc-600 text-lg leading-relaxed mb-8">
               {service.fullDescription}
             </p>
-            <a 
-              href="/#contacto" 
+            <button 
+              onClick={scrollToContact}
               className="btn-primary inline-flex items-center gap-2"
             >
               Solicitar Presupuesto
               <ChevronRight size={20} />
-            </a>
+            </button>
           </div>
         </div>
       </div>
 
+      {/* Portfolio Section */}
+      <ServicePortfolio serviceId={serviceId} />
+
       {/* Otros servicios */}
-      <div className="bg-zinc-50 py-16">
+      <div className="bg-white py-16">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <h3 className="text-2xl font-bold mb-8 text-center" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
             OTROS SERVICIOS
@@ -418,7 +813,7 @@ const ServicePage = () => {
               <Link
                 key={s.id}
                 to={`/servicio/${s.id}`}
-                className="bg-white p-4 rounded-xl text-center hover:shadow-lg transition-shadow group"
+                className="bg-zinc-50 p-4 rounded-xl text-center hover:shadow-lg transition-shadow group"
               >
                 <div className="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:bg-[#FF6600] transition-colors">
                   <s.icon className="text-[#FF6600] group-hover:text-white transition-colors" size={24} />
@@ -490,38 +885,17 @@ const AvisoLegalPage = () => {
 
       <h2 className="text-xl font-bold mt-8 mb-4">2. Acceso al Sitio Web</h2>
       <p className="text-zinc-600 mb-4">
-        El acceso y/o uso de este sitio web atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, los presentes términos de uso. El acceso y/o uso de ciertos contenidos y servicios puede estar sujeto a condiciones particulares que, según el caso, sustituyen, completan y/o modifican este aviso legal.
+        El acceso y/o uso de este sitio web atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, los presentes términos de uso.
       </p>
 
       <h2 className="text-xl font-bold mt-8 mb-4">3. Uso del Sitio Web</h2>
       <p className="text-zinc-600 mb-4">
-        El USUARIO se compromete a utilizar el sitio web y sus servicios y contenidos de forma conforme a la ley, la moral, el orden público y los presentes términos de uso. Asimismo, se compromete a hacer un uso adecuado de los servicios y/o contenidos del sitio web y a no emplearlos para realizar actividades ilícitas o constitutivas de delito, que atenten contra los derechos de terceros y/o que infrinjan la regulación sobre propiedad intelectual e industrial, o cualesquiera otras normas del ordenamiento jurídico aplicable.
+        El USUARIO se compromete a utilizar el sitio web y sus servicios y contenidos de forma conforme a la ley, la moral, el orden público y los presentes términos de uso.
       </p>
 
-      <h2 className="text-xl font-bold mt-8 mb-4">4. Responsabilidad</h2>
+      <h2 className="text-xl font-bold mt-8 mb-4">4. Propiedad Intelectual e Industrial</h2>
       <p className="text-zinc-600 mb-4">
-        El titular del sitio web no se hace responsable de los daños y perjuicios de cualquier naturaleza que pudieran derivarse de:
-      </p>
-      <ul className="list-disc pl-6 text-zinc-600 mb-4">
-        <li>La falta de disponibilidad, mantenimiento y efectivo funcionamiento del sitio web y/o de sus servicios o contenidos.</li>
-        <li>La existencia de virus, programas maliciosos o lesivos en los contenidos.</li>
-        <li>El uso ilícito, negligente, fraudulento o contrario a este aviso legal.</li>
-        <li>La falta de licitud, calidad, fiabilidad, utilidad y disponibilidad de los servicios prestados por terceros y puestos a disposición de los usuarios en el sitio web.</li>
-      </ul>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">5. Propiedad Intelectual e Industrial</h2>
-      <p className="text-zinc-600 mb-4">
-        Todos los derechos de propiedad intelectual e industrial sobre los contenidos de este sitio web están reservados y, por tanto, queda prohibida su reproducción, distribución, comunicación pública y transformación, salvo autorización expresa del titular.
-      </p>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">6. Política de Privacidad</h2>
-      <p className="text-zinc-600 mb-4">
-        La recogida y tratamiento de datos personales se realizará de conformidad con nuestra <Link to="/politica-privacidad" className="text-[#FF6600] hover:underline">Política de Privacidad</Link>.
-      </p>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">7. Ley Aplicable y Jurisdicción</h2>
-      <p className="text-zinc-600 mb-4">
-        Las presentes condiciones se rigen por la legislación española. Para cualquier controversia que pudiera surgir, las partes se someten a los Juzgados y Tribunales de Palma de Mallorca.
+        Todos los derechos de propiedad intelectual e industrial sobre los contenidos de este sitio web están reservados.
       </p>
     </LegalPage>
   );
@@ -533,55 +907,22 @@ const PoliticaPrivacidadPage = () => {
     <LegalPage title="POLÍTICA DE PRIVACIDAD">
       <h2 className="text-xl font-bold mt-8 mb-4">1. Introducción</h2>
       <p className="text-zinc-600 mb-4">
-        Esta Política de Privacidad tiene como objetivo informarte sobre cómo PXS Comunicación recopila, utiliza y protege tus datos personales cuando visitas nuestro sitio web. Queremos que te sientas seguro y protegido al proporcionarnos tus datos personales, y nos comprometemos a utilizarlos de manera responsable y conforme a la normativa vigente en materia de protección de datos.
+        Esta Política de Privacidad tiene como objetivo informarte sobre cómo PXS Comunicación recopila, utiliza y protege tus datos personales cuando visitas nuestro sitio web.
       </p>
 
       <h2 className="text-xl font-bold mt-8 mb-4">2. Datos Personales que Recopilamos</h2>
       <p className="text-zinc-600 mb-4">
-        Cuando visitas nuestro sitio web, es posible que recopilemos los siguientes datos personales:
+        Información de contacto, como nombre, dirección de correo electrónico y número de teléfono.
       </p>
-      <ul className="list-disc pl-6 text-zinc-600 mb-4">
-        <li>Información de contacto, como nombre, dirección de correo electrónico y número de teléfono.</li>
-        <li>Información demográfica, como tu edad, género, ubicación y preferencias.</li>
-        <li>Datos de inicio de sesión, como nombre de usuario y contraseña.</li>
-        <li>Información sobre tu dispositivo y navegación, como la dirección IP, tipo de navegador, sistema operativo y páginas visitadas.</li>
-      </ul>
 
       <h2 className="text-xl font-bold mt-8 mb-4">3. Uso de tus Datos Personales</h2>
       <p className="text-zinc-600 mb-4">
-        Utilizamos tus datos personales para los siguientes fines:
-      </p>
-      <ul className="list-disc pl-6 text-zinc-600 mb-4">
-        <li>Para proporcionarte los servicios y contenidos solicitados.</li>
-        <li>Para mejorar y personalizar tu experiencia en nuestro sitio web.</li>
-        <li>Para enviarte información relevante sobre nuestros productos, servicios y promociones, siempre que hayas dado tu consentimiento.</li>
-        <li>Para responder a tus preguntas y proporcionarte asistencia al cliente.</li>
-        <li>Para cumplir con las obligaciones legales y regulaciones aplicables.</li>
-      </ul>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">4. Compartir tus Datos Personales</h2>
-      <p className="text-zinc-600 mb-4">
-        Podemos compartir tus datos personales con terceros en las siguientes circunstancias:
-      </p>
-      <ul className="list-disc pl-6 text-zinc-600 mb-4">
-        <li>Con proveedores de servicios que nos ayudan a operar y mantener nuestro sitio web.</li>
-        <li>Con autoridades competentes cuando sea necesario para cumplir con la ley o proteger nuestros derechos, privacidad, seguridad u otros intereses legítimos.</li>
-        <li>Con tu consentimiento expreso.</li>
-      </ul>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">5. Seguridad de tus Datos Personales</h2>
-      <p className="text-zinc-600 mb-4">
-        Tomamos medidas de seguridad razonables para proteger tus datos personales contra el acceso no autorizado, la divulgación, la alteración o la destrucción. Sin embargo, ten en cuenta que ninguna transmisión por internet o sistema de almacenamiento de datos es completamente seguro.
+        Utilizamos tus datos personales para proporcionarte los servicios y contenidos solicitados.
       </p>
 
-      <h2 className="text-xl font-bold mt-8 mb-4">6. Tus Derechos de Privacidad</h2>
+      <h2 className="text-xl font-bold mt-8 mb-4">4. Contacto</h2>
       <p className="text-zinc-600 mb-4">
-        Tienes ciertos derechos en relación con tus datos personales, que incluyen el derecho de acceder, corregir, eliminar, limitar el procesamiento y oponerte al procesamiento. Si deseas ejercer alguno de estos derechos, ponte en contacto con nosotros a través de info@pxs.es
-      </p>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">7. Contacto</h2>
-      <p className="text-zinc-600 mb-4">
-        Si tienes alguna pregunta o comentario sobre nuestra Política de Privacidad, no dudes en ponerte en contacto con nosotros a través de info@pxs.es.
+        Si tienes alguna pregunta sobre nuestra Política de Privacidad, contacta en info@pxs.es
       </p>
     </LegalPage>
   );
@@ -591,40 +932,19 @@ const PoliticaPrivacidadPage = () => {
 const PoliticaCookiesPage = () => {
   return (
     <LegalPage title="POLÍTICA DE COOKIES">
-      <h2 className="text-xl font-bold mt-8 mb-4">1. Introducción</h2>
+      <h2 className="text-xl font-bold mt-8 mb-4">1. ¿Qué son las Cookies?</h2>
       <p className="text-zinc-600 mb-4">
-        Esta Política de Cookies tiene como objetivo informarte sobre el uso de cookies y tecnologías similares en el sitio web de PXS Comunicación. Al utilizar nuestro sitio web, aceptas el uso de cookies de acuerdo con esta política.
+        Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas un sitio web.
       </p>
 
-      <h2 className="text-xl font-bold mt-8 mb-4">2. ¿Qué son las Cookies?</h2>
+      <h2 className="text-xl font-bold mt-8 mb-4">2. Tipos de Cookies que Utilizamos</h2>
       <p className="text-zinc-600 mb-4">
-        Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas un sitio web. Estos archivos contienen información que se utiliza para mejorar la experiencia de navegación, como recordar tus preferencias y realizar un seguimiento de tu actividad en el sitio.
+        Cookies esenciales, de rendimiento, de funcionalidad y de seguimiento.
       </p>
 
-      <h2 className="text-xl font-bold mt-8 mb-4">3. Tipos de Cookies que Utilizamos</h2>
+      <h2 className="text-xl font-bold mt-8 mb-4">3. Contacto</h2>
       <p className="text-zinc-600 mb-4">
-        Utilizamos los siguientes tipos de cookies en nuestro sitio web:
-      </p>
-      <ul className="list-disc pl-6 text-zinc-600 mb-4">
-        <li><strong>Cookies esenciales:</strong> Estas cookies son necesarias para el funcionamiento básico del sitio web y te permiten navegar por él y utilizar sus funciones. No se pueden desactivar.</li>
-        <li><strong>Cookies de rendimiento:</strong> Estas cookies recopilan información anónima sobre cómo los usuarios utilizan nuestro sitio web, como las páginas que visitan con más frecuencia y cualquier error que puedan experimentar. Utilizamos esta información para mejorar la funcionalidad y el rendimiento del sitio.</li>
-        <li><strong>Cookies de funcionalidad:</strong> Estas cookies permiten que el sitio web recuerde tus preferencias (como el idioma o la región) y te ofrecen una experiencia más personalizada.</li>
-        <li><strong>Cookies de seguimiento y publicidad:</strong> Estas cookies se utilizan para rastrear tus actividades de navegación en nuestro sitio web y en otros sitios web para proporcionarte publicidad personalizada. No compartimos información personal identificable con terceros anunciantes.</li>
-      </ul>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">4. Control de Cookies</h2>
-      <p className="text-zinc-600 mb-4">
-        Puedes gestionar tus preferencias de cookies y configurar tu navegador para que acepte, rechace o elimine cookies según tus preferencias. Ten en cuenta que desactivar ciertas cookies puede afectar la funcionalidad de nuestro sitio web.
-      </p>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">5. Cambios en esta Política de Cookies</h2>
-      <p className="text-zinc-600 mb-4">
-        Nos reservamos el derecho de actualizar y modificar esta Política de Cookies en cualquier momento. Cualquier cambio significativo será notificado a través de nuestro sitio web. Te recomendamos que revises periódicamente esta política para estar informado sobre cómo utilizamos las cookies.
-      </p>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">6. Contacto</h2>
-      <p className="text-zinc-600 mb-4">
-        Si tienes alguna pregunta o comentario sobre nuestra Política de Cookies, no dudes en ponerte en contacto con nosotros a través de info@pxs.es
+        Si tienes alguna pregunta sobre nuestra Política de Cookies, contacta en info@pxs.es
       </p>
     </LegalPage>
   );
@@ -636,37 +956,17 @@ const TerminosCondicionesPage = () => {
     <LegalPage title="TÉRMINOS Y CONDICIONES">
       <h2 className="text-xl font-bold mt-8 mb-4">1. Introducción</h2>
       <p className="text-zinc-600 mb-4">
-        Estos Términos y Condiciones regulan el uso del sitio web de PXS Comunicación. Al acceder y utilizar este sitio web, aceptas cumplir con estos términos.
+        Estos Términos y Condiciones regulan el uso del sitio web de PXS Comunicación.
       </p>
 
       <h2 className="text-xl font-bold mt-8 mb-4">2. Servicios</h2>
       <p className="text-zinc-600 mb-4">
-        PXS Comunicación ofrece servicios de diseño web, marketing online, diseño gráfico, artes gráficas, rotulación, merchandising y uniformidad. Los detalles específicos de cada servicio se acordarán individualmente con cada cliente.
+        PXS Comunicación ofrece servicios de diseño web, marketing online, diseño gráfico, artes gráficas, rotulación, merchandising y uniformidad.
       </p>
 
-      <h2 className="text-xl font-bold mt-8 mb-4">3. Propiedad Intelectual</h2>
+      <h2 className="text-xl font-bold mt-8 mb-4">3. Contacto</h2>
       <p className="text-zinc-600 mb-4">
-        Todo el contenido de este sitio web, incluyendo textos, imágenes, logotipos y diseños, son propiedad de PXS Comunicación o de sus respectivos propietarios y están protegidos por las leyes de propiedad intelectual.
-      </p>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">4. Limitación de Responsabilidad</h2>
-      <p className="text-zinc-600 mb-4">
-        PXS Comunicación no será responsable de ningún daño directo, indirecto, incidental o consecuente que resulte del uso o la imposibilidad de usar este sitio web o los servicios ofrecidos.
-      </p>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">5. Modificaciones</h2>
-      <p className="text-zinc-600 mb-4">
-        Nos reservamos el derecho de modificar estos Términos y Condiciones en cualquier momento. Las modificaciones entrarán en vigor inmediatamente después de su publicación en el sitio web.
-      </p>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">6. Ley Aplicable</h2>
-      <p className="text-zinc-600 mb-4">
-        Estos Términos y Condiciones se rigen por las leyes de España. Cualquier disputa será sometida a los tribunales de Palma de Mallorca.
-      </p>
-
-      <h2 className="text-xl font-bold mt-8 mb-4">7. Contacto</h2>
-      <p className="text-zinc-600 mb-4">
-        Para cualquier consulta sobre estos Términos y Condiciones, puedes contactarnos en info@pxs.es o llamando al +34 600 682 858.
+        Para cualquier consulta, contacta en info@pxs.es o llama al +34 600 682 858.
       </p>
     </LegalPage>
   );
@@ -675,18 +975,9 @@ const TerminosCondicionesPage = () => {
 // Testimonials Section
 const TestimonialsSection = () => {
   const testimonials = [
-    {
-      name: 'Katherine M.',
-      text: 'Pedimos un sitio web de esta agencia y lo entregaron en solo una semana. El sitio web es hermoso, receptivo y funcional. ¡Lo amamos!',
-    },
-    {
-      name: 'Sara C.',
-      text: 'Muchas gracias por el buen trabajo que habéis hecho. El equipo es muy profesional y atento a los detalles.',
-    },
-    {
-      name: 'Sebastian T.',
-      text: 'Diseño Web impecable, habéis conseguido que mi tienda funcione y atraiga más clientes. Muy recomendable.',
-    },
+    { name: 'Katherine M.', text: 'Pedimos un sitio web de esta agencia y lo entregaron en solo una semana. El sitio web es hermoso, receptivo y funcional. ¡Lo amamos!' },
+    { name: 'Sara C.', text: 'Muchas gracias por el buen trabajo que habéis hecho. El equipo es muy profesional y atento a los detalles.' },
+    { name: 'Sebastian T.', text: 'Diseño Web impecable, habéis conseguido que mi tienda funcione y atraiga más clientes. Muy recomendable.' },
   ];
 
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
@@ -699,16 +990,14 @@ const TestimonialsSection = () => {
   }, [testimonials.length]);
 
   return (
-    <section data-testid="testimonials-section" className="py-24 md:py-32 bg-zinc-900">
+    <section className="py-24 md:py-32 bg-zinc-900">
       <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
-        <p className="text-[#FF6600] font-semibold uppercase tracking-wider text-sm mb-4">
-          Testimonios
-        </p>
+        <p className="text-[#FF6600] font-semibold uppercase tracking-wider text-sm mb-4">Testimonios</p>
         <h2 className="text-3xl sm:text-4xl font-bold text-white mb-12" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
           LO QUE DICEN NUESTROS CLIENTES
         </h2>
 
-        <div className="testimonial-card" data-testid="testimonial-card">
+        <div className="testimonial-card">
           <div className="flex justify-center gap-1 mb-6">
             {[...Array(5)].map((_, i) => (
               <Star key={i} className="text-[#FF6600] fill-[#FF6600]" size={24} />
@@ -730,7 +1019,6 @@ const TestimonialsSection = () => {
               className={`w-3 h-3 rounded-full transition-all ${
                 currentTestimonial === index ? 'bg-[#FF6600] w-8' : 'bg-zinc-600'
               }`}
-              data-testid={`testimonial-dot-${index}`}
             />
           ))}
         </div>
@@ -741,12 +1029,7 @@ const TestimonialsSection = () => {
 
 // Contact Section
 const ContactSection = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
@@ -760,19 +1043,14 @@ const ContactSection = () => {
       setSubmitStatus('success');
       setFormData({ name: '', email: '', phone: '', message: '' });
     } catch (error) {
-      console.error('Error submitting form:', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
   return (
-    <section id="contacto" data-testid="contact-section" className="py-24 md:py-32 bg-zinc-50">
+    <section id="contacto" className="py-24 md:py-32 bg-zinc-50">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid lg:grid-cols-2 gap-16">
           <div>
@@ -782,8 +1060,7 @@ const ContactSection = () => {
               <span className="text-[#FF6600]">EN MENTE</span>?
             </h2>
             <p className="text-zinc-600 text-lg mb-8">
-              ¡Vamos a trabajar juntos! Completa el formulario y nos pondremos 
-              en contacto contigo lo antes posible.
+              ¡Vamos a trabajar juntos! Completa el formulario y nos pondremos en contacto contigo lo antes posible.
             </p>
 
             <div className="space-y-6">
@@ -793,9 +1070,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <p className="text-zinc-500 text-sm">Teléfono</p>
-                  <a href="tel:+34600682858" className="font-semibold text-zinc-900 hover:text-[#FF6600]">
-                    +34 600 682 858
-                  </a>
+                  <a href="tel:+34600682858" className="font-semibold text-zinc-900 hover:text-[#FF6600]">+34 600 682 858</a>
                 </div>
               </div>
 
@@ -805,9 +1080,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <p className="text-zinc-500 text-sm">Email</p>
-                  <a href="mailto:info@pxs.es" className="font-semibold text-zinc-900 hover:text-[#FF6600]">
-                    info@pxs.es
-                  </a>
+                  <a href="mailto:info@pxs.es" className="font-semibold text-zinc-900 hover:text-[#FF6600]">info@pxs.es</a>
                 </div>
               </div>
 
@@ -824,68 +1097,52 @@ const ContactSection = () => {
           </div>
 
           <div className="bg-white rounded-2xl p-8 shadow-lg">
-            <form onSubmit={handleSubmit} data-testid="contact-form">
+            <form onSubmit={handleSubmit}>
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium text-zinc-700 mb-2">
-                    Nombre completo
-                  </label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Nombre completo</label>
                   <input
                     type="text"
-                    name="name"
                     value={formData.name}
-                    onChange={handleChange}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
                     required
                     className="form-input"
                     placeholder="Tu nombre"
-                    data-testid="contact-name-input"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-zinc-700 mb-2">
-                    Email
-                  </label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Email</label>
                   <input
                     type="email"
-                    name="email"
                     value={formData.email}
-                    onChange={handleChange}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
                     required
                     className="form-input"
                     placeholder="tu@email.com"
-                    data-testid="contact-email-input"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-zinc-700 mb-2">
-                    Teléfono
-                  </label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Teléfono</label>
                   <input
                     type="tel"
-                    name="phone"
                     value={formData.phone}
-                    onChange={handleChange}
+                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
                     className="form-input"
                     placeholder="+34 600 000 000"
-                    data-testid="contact-phone-input"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-zinc-700 mb-2">
-                    Mensaje
-                  </label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Mensaje</label>
                   <textarea
-                    name="message"
                     value={formData.message}
-                    onChange={handleChange}
+                    onChange={(e) => setFormData({...formData, message: e.target.value})}
                     required
                     rows={4}
                     className="form-input resize-none"
                     placeholder="Cuéntanos sobre tu proyecto..."
-                    data-testid="contact-message-input"
                   />
                 </div>
 
@@ -893,28 +1150,15 @@ const ContactSection = () => {
                   type="submit"
                   disabled={isSubmitting}
                   className="btn-primary w-full flex items-center justify-center gap-2"
-                  data-testid="contact-submit-button"
                 >
-                  {isSubmitting ? (
-                    <div className="loading-spinner" />
-                  ) : (
-                    <>
-                      Enviar Mensaje
-                      <Send size={20} />
-                    </>
-                  )}
+                  {isSubmitting ? <div className="loading-spinner" /> : <><Send size={20} /> Enviar Mensaje</>}
                 </button>
 
                 {submitStatus === 'success' && (
-                  <p className="text-green-600 text-center font-medium" data-testid="contact-success-message">
-                    ¡Mensaje enviado correctamente! Nos pondremos en contacto pronto.
-                  </p>
+                  <p className="text-green-600 text-center font-medium">¡Mensaje enviado correctamente!</p>
                 )}
-
                 {submitStatus === 'error' && (
-                  <p className="text-red-600 text-center font-medium" data-testid="contact-error-message">
-                    Hubo un error al enviar el mensaje. Inténtalo de nuevo.
-                  </p>
+                  <p className="text-red-600 text-center font-medium">Hubo un error. Inténtalo de nuevo.</p>
                 )}
               </div>
             </form>
@@ -930,7 +1174,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer data-testid="footer" className="bg-zinc-900 text-white py-16">
+    <footer className="bg-zinc-900 text-white py-16">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div>
@@ -942,15 +1186,11 @@ const Footer = () => {
             <p className="text-zinc-400 mb-4">
               Desde 1992 apoyando al desarrollo del comercio y empresas de Baleares.
             </p>
-            <p className="text-zinc-400">
-              Ideas que hacen crecer las empresas.
-            </p>
+            <p className="text-zinc-400">Ideas que hacen crecer las empresas.</p>
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              Servicios
-            </h4>
+            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Servicios</h4>
             <ul className="space-y-2">
               <li><Link to="/servicio/desarrollo-web" className="footer-link">Diseño Web</Link></li>
               <li><Link to="/servicio/marketing-online" className="footer-link">Marketing Online</Link></li>
@@ -963,9 +1203,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              Compañía
-            </h4>
+            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Compañía</h4>
             <ul className="space-y-2">
               <li><Link to="/aviso-legal" className="footer-link">Aviso Legal</Link></li>
               <li><Link to="/terminos-condiciones" className="footer-link">Términos y Condiciones</Link></li>
@@ -975,9 +1213,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              Contacto
-            </h4>
+            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Contacto</h4>
             <ul className="space-y-3">
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-[#FF6600]" />
@@ -996,9 +1232,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-zinc-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-zinc-500 text-sm">
-            © {currentYear} PXS Comunicación. Todos los derechos reservados.
-          </p>
+          <p className="text-zinc-500 text-sm">© {currentYear} PXS Comunicación. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>
@@ -1013,8 +1247,6 @@ const WhatsAppButton = () => {
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-btn"
-      data-testid="whatsapp-button"
-      aria-label="Contactar por WhatsApp"
     >
       <MessageCircle size={28} className="text-white" />
     </a>
