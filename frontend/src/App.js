@@ -260,13 +260,13 @@ const PortfolioWorkCard = ({ work, isAdmin, onDelete }) => {
   const [enlargedImage, setEnlargedImage] = useState(null);
 
   return (
-    <div className="bg-white rounded-xl overflow-hidden shadow-md">
+    <div className="bg-white rounded-lg overflow-hidden shadow-md">
       <ImageCarousel 
         images={work.images} 
         onImageClick={(img) => setEnlargedImage(img)}
       />
-      <div className="p-4">
-        <h3 className="text-base font-bold mb-1" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+      <div className="p-3">
+        <h3 className="text-sm font-bold mb-1 truncate" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
           {work.title}
         </h3>
         <p className="text-zinc-600 text-xs line-clamp-2">{work.description}</p>
@@ -275,7 +275,7 @@ const PortfolioWorkCard = ({ work, isAdmin, onDelete }) => {
             onClick={() => onDelete(work.id)}
             className="mt-2 text-red-500 hover:text-red-700 flex items-center gap-1 text-xs"
           >
-            <Trash2 size={14} />
+            <Trash2 size={12} />
             Eliminar
           </button>
         )}
