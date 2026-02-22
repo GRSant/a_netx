@@ -133,7 +133,7 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2" data-testid="logo-link">
             <img 
-              src="https://customer-assets.emergentagent.com/job_marketing-agencia/artifacts/zj4qerrt_PXS-ON.svg" 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/wkgiq1wb_logo%20222%20PXS.png" 
               alt="PXS Comunicación" 
               className="h-10"
             />
@@ -171,7 +171,7 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
         <div className="p-6">
           <div className="flex justify-between items-center mb-8">
             <img 
-              src="https://customer-assets.emergentagent.com/job_marketing-agencia/artifacts/zj4qerrt_PXS-ON.svg" 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/wkgiq1wb_logo%20222%20PXS.png" 
               alt="PXS Comunicación" 
               className="h-8"
             />
