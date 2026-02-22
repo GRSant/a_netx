@@ -1754,7 +1754,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div>
             <img 
-              src="https://customer-assets.emergentagent.com/job_marketing-agencia/artifacts/a82ga1fi_PXS%20EN%20BLANCO.svg" 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c9rtaphd_logo%20PXS%20blanco.png" 
               alt="PXS Comunicación" 
               className="h-10 mb-4"
             />
