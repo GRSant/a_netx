@@ -1138,13 +1138,16 @@ const WorkModal = ({ work, onClose, onSuccess }) => {
 
 // Works Section
 const WorksSection = () => {
-  const { t } = useLanguage();
-  const { isAuthenticated, token, logout } = useAuth();
+  const { t, language } = useLanguage();
   const [works, setWorks] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [showLoginModal, setShowLoginModal] = useState(false);
-  const [showWorkModal, setShowWorkModal] = useState(false);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [showCodeModal, setShowCodeModal] = useState(false);
+  const [codeAction, setCodeAction] = useState(null); // 'add', 'delete', 'edit'
+  const [pendingWorkId, setPendingWorkId] = useState(null);
   const [editingWork, setEditingWork] = useState(null);
+
+  const ADMIN_CODE = "6792";
 
   const fetchWorks = async () => {
     try {
@@ -1161,11 +1164,24 @@ const WorksSection = () => {
     fetchWorks();
   }, []);
 
-  const handleDelete = async (workId) => {
-    if (!window.confirm('¿Eliminar este trabajo?')) return;
+  const handleCodeSuccess = () => {
+    setShowCodeModal(false);
+    if (codeAction === 'add') {
+      setShowAddModal(true);
+    } else if (codeAction === 'delete' && pendingWorkId) {
+      performDelete(pendingWorkId);
+    } else if (codeAction === 'edit' && editingWork) {
+      setShowAddModal(true);
+    }
+    setCodeAction(null);
+    setPendingWorkId(null);
+  };
+
+  const performDelete = async (workId) => {
     try {
+      const token = localStorage.getItem('mextwave_token');
       await axios.delete(`${API}/works/${workId}`, {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
       });
       fetchWorks();
     } catch (error) {
@@ -1173,49 +1189,39 @@ const WorksSection = () => {
     }
   };
 
-  const handleEdit = (work) => {
+  const requestAdd = () => {
+    setCodeAction('add');
+    setShowCodeModal(true);
+  };
+
+  const requestDelete = (workId) => {
+    setPendingWorkId(workId);
+    setCodeAction('delete');
+    setShowCodeModal(true);
+  };
+
+  const requestEdit = (work) => {
     setEditingWork(work);
-    setShowWorkModal(true);
+    setCodeAction('edit');
+    setShowCodeModal(true);
   };
 
   const handleWorkSuccess = () => {
-    setShowWorkModal(false);
+    setShowAddModal(false);
     setEditingWork(null);
     fetchWorks();
   };
 
   return (
     <section id="works" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex justify-between items-start mb-16">
-          <div>
-            <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.works.subtitle}</p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              {t.works.title}{' '}
-              <span className="text-[#003399]">{t.works.highlight}</span>
-            </h2>
-            <p className="text-gray-600 text-lg max-w-xl">{t.works.description}</p>
-          </div>
-          
-          <div className="flex gap-3">
-            {isAuthenticated ? (
-              <>
-                <button onClick={() => setShowWorkModal(true)} className="btn-primary-marine flex items-center gap-2">
-                  <Plus size={20} />
-                  {t.works.addWork}
-                </button>
-                <button onClick={logout} className="btn-secondary-marine flex items-center gap-2">
-                  <LogOut size={20} />
-                  {t.works.logout}
-                </button>
-              </>
-            ) : (
-              <button onClick={() => setShowLoginModal(true)} className="btn-secondary-marine flex items-center gap-2">
-                <LogIn size={20} />
-                {t.works.login}
-              </button>
-            )}
-          </div>
+      <div className="max-w-6xl mx-auto px-6 md:px-12">
+        <div className="text-center mb-12">
+          <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.works.subtitle}</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.works.title}{' '}
+            <span className="text-[#003399]">{t.works.highlight}</span>
+          </h2>
+          <p className="text-gray-600 text-lg max-w-xl mx-auto">{t.works.description}</p>
         </div>
 
         {loading ? (
@@ -1223,67 +1229,381 @@ const WorksSection = () => {
             <div className="loading-spinner" />
           </div>
         ) : works.length === 0 ? (
-          <div className="text-center py-12 bg-gray-50 rounded-2xl">
+          <div className="text-center py-16 bg-gray-50 rounded-2xl">
             <Image size={48} className="mx-auto text-gray-300 mb-4" />
-            <p className="text-gray-500">{t.works.empty}</p>
+            <p className="text-gray-500 mb-6">{t.works.empty}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {works.map((work) => (
-              <div key={work.id} className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
-                <WorkImageCarousel images={work.images} />
-                <div className="p-6">
-                  <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
-                    <Calendar size={14} />
-                    {work.date}
-                  </div>
-                  <h3 className="text-xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                    {work.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm line-clamp-3">{work.description}</p>
-                  
-                  {isAuthenticated && (
-                    <div className="flex gap-3 mt-4 pt-4 border-t">
-                      <button
-                        onClick={() => handleEdit(work)}
-                        className="text-[#003399] hover:text-blue-700 flex items-center gap-1 text-sm"
-                      >
-                        {t.works.edit}
-                      </button>
-                      <button
-                        onClick={() => handleDelete(work.id)}
-                        className="text-red-500 hover:text-red-700 flex items-center gap-1 text-sm"
-                      >
-                        <Trash2 size={14} />
-                        {t.works.delete}
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
+              <WorkCard 
+                key={work.id} 
+                work={work} 
+                onDelete={() => requestDelete(work.id)}
+                onEdit={() => requestEdit(work)}
+              />
             ))}
           </div>
         )}
+
+        {/* Discreet Add Button */}
+        <div className="flex justify-center mt-12">
+          <button 
+            onClick={requestAdd}
+            className="text-gray-400 hover:text-[#003399] text-sm flex items-center gap-2 transition-colors"
+          >
+            <Plus size={16} />
+            {t.works.addWork}
+          </button>
+        </div>
       </div>
 
-      {showLoginModal && (
-        <LoginModal 
-          onClose={() => setShowLoginModal(false)}
-          onSuccess={() => setShowLoginModal(false)}
+      {/* Code Modal */}
+      {showCodeModal && (
+        <CodeModal 
+          onSuccess={handleCodeSuccess}
+          onClose={() => {
+            setShowCodeModal(false);
+            setCodeAction(null);
+            setPendingWorkId(null);
+            setEditingWork(null);
+          }}
+          adminCode={ADMIN_CODE}
         />
       )}
 
-      {showWorkModal && (
-        <WorkModal
+      {/* Add/Edit Work Modal */}
+      {showAddModal && (
+        <SimpleWorkModal
           work={editingWork}
           onClose={() => {
-            setShowWorkModal(false);
+            setShowAddModal(false);
             setEditingWork(null);
           }}
           onSuccess={handleWorkSuccess}
         />
       )}
     </section>
+  );
+};
+
+// Code Modal Component
+const CodeModal = ({ onSuccess, onClose, adminCode }) => {
+  const { language } = useLanguage();
+  const [code, setCode] = useState('');
+  const [error, setError] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (code === adminCode) {
+      onSuccess();
+    } else {
+      setError(true);
+      setTimeout(() => setError(false), 2000);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl">
+        <h3 className="text-xl font-bold text-center mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          {language === 'es' ? 'CÓDIGO DE ACCESO' : language === 'de' ? 'ZUGANGSCODE' : language === 'it' ? 'CODICE DI ACCESSO' : 'ACCESS CODE'}
+        </h3>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="password"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            placeholder="****"
+            className={`form-input-marine text-center text-2xl tracking-widest ${error ? 'border-red-500' : ''}`}
+            maxLength={4}
+            autoFocus
+          />
+          {error && (
+            <p className="text-red-500 text-center text-sm mt-2">
+              {language === 'es' ? 'Código incorrecto' : language === 'de' ? 'Falscher Code' : language === 'it' ? 'Codice errato' : 'Wrong code'}
+            </p>
+          )}
+          <div className="flex gap-4 mt-6">
+            <button type="button" onClick={onClose} className="btn-secondary-marine flex-1 !border-gray-300 !text-gray-600">
+              {language === 'es' ? 'Cancelar' : language === 'de' ? 'Abbrechen' : language === 'it' ? 'Annulla' : 'Cancel'}
+            </button>
+            <button type="submit" className="btn-primary-marine flex-1">
+              {language === 'es' ? 'Acceder' : language === 'de' ? 'Zugang' : language === 'it' ? 'Accedi' : 'Enter'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+// Work Card Component
+const WorkCard = ({ work, onDelete, onEdit }) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const images = work.images || [];
+
+  return (
+    <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+      {/* Square Image Container */}
+      <div className="relative aspect-square bg-gray-100 overflow-hidden">
+        {images.length > 0 ? (
+          <>
+            {images.map((img, idx) => (
+              <img
+                key={idx}
+                src={img}
+                alt={`${work.title} - ${idx + 1}`}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+                  idx === currentIndex ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+            {/* Navigation Arrows */}
+            {images.length > 1 && (
+              <>
+                <button
+                  onClick={() => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-[#003399] rounded-full flex items-center justify-center shadow-lg transition-all"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  onClick={() => setCurrentIndex((prev) => (prev + 1) % images.length)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-[#003399] rounded-full flex items-center justify-center shadow-lg transition-all"
+                >
+                  <ChevronRight size={20} />
+                </button>
+                {/* Dots indicator */}
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+                  {images.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setCurrentIndex(idx)}
+                      className={`w-2 h-2 rounded-full transition-colors ${
+                        idx === currentIndex ? 'bg-[#15BABD]' : 'bg-white/60'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <Image size={48} className="text-gray-300" />
+          </div>
+        )}
+        
+        {/* Delete button */}
+        <button
+          onClick={onDelete}
+          className="absolute top-3 right-3 w-10 h-10 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center shadow-lg transition-all opacity-70 hover:opacity-100"
+        >
+          <Trash2 size={18} />
+        </button>
+      </div>
+
+      {/* Info Section */}
+      <div className="p-5">
+        {/* Date */}
+        <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <Calendar size={14} />
+          {work.date}
+        </div>
+        
+        {/* Description Box */}
+        <div className="bg-gray-50 rounded-lg p-4 min-h-[80px]">
+          <p className="text-gray-700 text-sm leading-relaxed">{work.description}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Simple Work Modal (Add/Edit)
+const SimpleWorkModal = ({ work, onClose, onSuccess }) => {
+  const { language } = useLanguage();
+  const [description, setDescription] = useState(work?.description || '');
+  const [date, setDate] = useState(work?.date || new Date().toISOString().split('T')[0]);
+  const [images, setImages] = useState(work?.images || []);
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const fileInputRef = useRef(null);
+
+  const handleFileSelect = async (e) => {
+    const files = Array.from(e.target.files);
+    if (images.length + files.length > 5) {
+      alert(language === 'es' ? 'Máximo 5 imágenes' : 'Maximum 5 images');
+      return;
+    }
+
+    for (const file of files) {
+      if (images.length >= 5) break;
+      setUploading(true);
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        const response = await axios.post(`${API}/upload-image`, formData);
+        setImages(prev => [...prev, response.data.url]);
+      } catch (error) {
+        console.error('Error uploading:', error);
+      }
+    }
+    setUploading(false);
+    e.target.value = '';
+  };
+
+  const removeImage = (index) => {
+    setImages(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (images.length === 0) {
+      alert(language === 'es' ? 'Añade al menos una imagen' : 'Add at least one image');
+      return;
+    }
+    setSaving(true);
+
+    try {
+      const token = localStorage.getItem('mextwave_token');
+      const payload = { 
+        title: description.substring(0, 50) || 'Trabajo', 
+        description, 
+        date, 
+        images 
+      };
+      
+      if (work) {
+        await axios.put(`${API}/works/${work.id}`, payload, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {}
+        });
+      } else {
+        await axios.post(`${API}/works`, payload, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {}
+        });
+      }
+      onSuccess();
+    } catch (error) {
+      console.error('Error saving work:', error);
+      // Try without auth header
+      try {
+        const payload = { 
+          title: description.substring(0, 50) || 'Trabajo', 
+          description, 
+          date, 
+          images 
+        };
+        if (work) {
+          await axios.put(`${API}/works/${work.id}`, payload);
+        } else {
+          await axios.post(`${API}/works`, payload);
+        }
+        onSuccess();
+      } catch (err) {
+        alert(language === 'es' ? 'Error al guardar' : 'Error saving');
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const labels = {
+    es: { title: work ? 'EDITAR TRABAJO' : 'AÑADIR TRABAJO', date: 'Fecha', desc: 'Detalle del trabajo', images: 'Imágenes (máx. 5, cuadradas)', cancel: 'Cancelar', save: 'Guardar' },
+    en: { title: work ? 'EDIT WORK' : 'ADD WORK', date: 'Date', desc: 'Work details', images: 'Images (max. 5, square)', cancel: 'Cancel', save: 'Save' },
+    de: { title: work ? 'ARBEIT BEARBEITEN' : 'ARBEIT HINZUFÜGEN', date: 'Datum', desc: 'Arbeitsdetails', images: 'Bilder (max. 5, quadratisch)', cancel: 'Abbrechen', save: 'Speichern' },
+    it: { title: work ? 'MODIFICA LAVORO' : 'AGGIUNGI LAVORO', date: 'Data', desc: 'Dettagli del lavoro', images: 'Immagini (max. 5, quadrate)', cancel: 'Annulla', save: 'Salva' }
+  };
+  const l = labels[language] || labels.en;
+
+  return (
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl p-8 max-w-lg w-full shadow-2xl my-8">
+        <h3 className="text-2xl font-bold mb-6 text-center" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          {l.title}
+        </h3>
+        
+        <form onSubmit={handleSubmit}>
+          <div className="space-y-5">
+            {/* Images */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{l.images}</label>
+              <div className="grid grid-cols-5 gap-2">
+                {images.map((img, index) => (
+                  <div key={index} className="relative aspect-square rounded-lg overflow-hidden bg-gray-100">
+                    <img src={img} alt="" className="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => removeImage(index)}
+                      className="absolute top-1 right-1 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center"
+                    >
+                      <X size={12} />
+                    </button>
+                  </div>
+                ))}
+                {uploading && (
+                  <div className="aspect-square rounded-lg bg-gray-100 flex items-center justify-center">
+                    <div className="loading-spinner !w-4 !h-4 !border-[#003399]" />
+                  </div>
+                )}
+                {images.length < 5 && !uploading && (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="aspect-square rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center hover:border-[#003399] hover:bg-blue-50 transition-colors"
+                  >
+                    <Plus size={20} className="text-gray-400" />
+                  </button>
+                )}
+              </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleFileSelect}
+                className="hidden"
+              />
+            </div>
+
+            {/* Date */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{l.date}</label>
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="form-input-marine"
+                required
+              />
+            </div>
+
+            {/* Description */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{l.desc}</label>
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="form-input-marine resize-none"
+                rows={3}
+                placeholder={language === 'es' ? 'Breve descripción del trabajo...' : 'Brief work description...'}
+                required
+              />
+            </div>
+
+            <div className="flex gap-4 pt-2">
+              <button type="button" onClick={onClose} className="btn-secondary-marine flex-1 !border-gray-300 !text-gray-600">
+                {l.cancel}
+              </button>
+              <button type="submit" disabled={saving} className="btn-primary-marine flex-1">
+                {saving ? '...' : l.save}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
   );
 };
 

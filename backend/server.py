@@ -167,7 +167,7 @@ async def get_works():
 
 
 @api_router.post("/works", response_model=Work)
-async def create_work(input: WorkCreate, payload: dict = Depends(verify_token)):
+async def create_work(input: WorkCreate):
     try:
         work_dict = input.model_dump()
         if len(work_dict['images']) > 5:
@@ -188,7 +188,7 @@ async def create_work(input: WorkCreate, payload: dict = Depends(verify_token)):
 
 
 @api_router.put("/works/{work_id}", response_model=Work)
-async def update_work(work_id: str, input: WorkUpdate, payload: dict = Depends(verify_token)):
+async def update_work(work_id: str, input: WorkUpdate):
     try:
         existing = await db.works.find_one({"id": work_id})
         if not existing:
@@ -219,7 +219,7 @@ async def update_work(work_id: str, input: WorkUpdate, payload: dict = Depends(v
 
 
 @api_router.delete("/works/{work_id}")
-async def delete_work(work_id: str, payload: dict = Depends(verify_token)):
+async def delete_work(work_id: str):
     result = await db.works.delete_one({"id": work_id})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Trabajo no encontrado")
