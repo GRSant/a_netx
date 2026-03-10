@@ -97,6 +97,7 @@ const translations = {
       description: "Algunos de los trabajos que hemos realizado para nuestros clientes.",
       empty: "Aún no hay trabajos publicados",
       addWork: "Añadir Trabajo",
+      viewAll: "Ver todos los trabajos",
       login: "Iniciar Sesión",
       logout: "Cerrar Sesión",
       delete: "Eliminar",
@@ -206,6 +207,7 @@ const translations = {
       description: "Some of the work we have done for our clients.",
       empty: "No works published yet",
       addWork: "Add Work",
+      viewAll: "View all works",
       login: "Login",
       logout: "Logout",
       delete: "Delete",
@@ -315,6 +317,7 @@ const translations = {
       description: "Einige der Arbeiten, die wir für unsere Kunden durchgeführt haben.",
       empty: "Noch keine Arbeiten veröffentlicht",
       addWork: "Arbeit Hinzufügen",
+      viewAll: "Alle Arbeiten anzeigen",
       login: "Anmelden",
       logout: "Abmelden",
       delete: "Löschen",
@@ -424,6 +427,7 @@ const translations = {
       description: "Alcuni dei lavori che abbiamo realizzato per i nostri clienti.",
       empty: "Nessun lavoro pubblicato ancora",
       addWork: "Aggiungi Lavoro",
+      viewAll: "Vedi tutti i lavori",
       login: "Accedi",
       logout: "Esci",
       delete: "Elimina",
@@ -618,7 +622,7 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
   const navLinks = [
     { href: '/#about', label: t.nav.about },
     { href: '/#services', label: t.nav.services },
-    { href: '/#works', label: t.nav.works },
+    { href: '/trabajos', label: t.nav.works, isRoute: true },
     { href: '/#contact', label: t.nav.contact },
   ];
 
@@ -644,15 +648,27 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
 
           <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`font-medium transition-colors ${
-                  isScrolled || propIsScrolled ? 'text-gray-700 hover:text-[#003399]' : 'text-white hover:text-[#15BABD]'
-                }`}
-              >
-                {link.label}
-              </a>
+              link.isRoute ? (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`font-medium transition-colors ${
+                    isScrolled || propIsScrolled ? 'text-gray-700 hover:text-[#003399]' : 'text-white hover:text-[#15BABD]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`font-medium transition-colors ${
+                    isScrolled || propIsScrolled ? 'text-gray-700 hover:text-[#003399]' : 'text-white hover:text-[#15BABD]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              )
             ))}
             <LanguageSelector />
           </div>
@@ -680,14 +696,25 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
           </div>
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-lg font-medium text-gray-700 hover:text-[#003399] py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {link.label}
-              </a>
+              link.isRoute ? (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className="text-lg font-medium text-gray-700 hover:text-[#003399] py-2"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-lg font-medium text-gray-700 hover:text-[#003399] py-2"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {link.label}
+                </a>
+              )
             ))}
             <div className="pt-4 border-t">
               <LanguageSelector />
@@ -1139,23 +1166,17 @@ const WorkModal = ({ work, onClose, onSuccess }) => {
   );
 };
 
-// Works Section
+// Works Section (Homepage - shows only last 2 works)
 const WorksSection = () => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
+  const navigate = useNavigate();
   const [works, setWorks] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [showAddModal, setShowAddModal] = useState(false);
-  const [showCodeModal, setShowCodeModal] = useState(false);
-  const [codeAction, setCodeAction] = useState(null); // 'add', 'delete', 'edit'
-  const [pendingWorkId, setPendingWorkId] = useState(null);
-  const [editingWork, setEditingWork] = useState(null);
-
-  const ADMIN_CODE = "6792";
 
   const fetchWorks = async () => {
     try {
       const response = await axios.get(`${API}/works`);
-      setWorks(response.data);
+      setWorks(response.data.slice(0, 2)); // Only show last 2
     } catch (error) {
       console.error('Error fetching works:', error);
     } finally {
@@ -1166,54 +1187,6 @@ const WorksSection = () => {
   useEffect(() => {
     fetchWorks();
   }, []);
-
-  const handleCodeSuccess = () => {
-    setShowCodeModal(false);
-    if (codeAction === 'add') {
-      setShowAddModal(true);
-    } else if (codeAction === 'delete' && pendingWorkId) {
-      performDelete(pendingWorkId);
-    } else if (codeAction === 'edit' && editingWork) {
-      setShowAddModal(true);
-    }
-    setCodeAction(null);
-    setPendingWorkId(null);
-  };
-
-  const performDelete = async (workId) => {
-    try {
-      const token = localStorage.getItem('mextwave_token');
-      await axios.delete(`${API}/works/${workId}`, {
-        headers: token ? { Authorization: `Bearer ${token}` } : {}
-      });
-      fetchWorks();
-    } catch (error) {
-      console.error('Error deleting work:', error);
-    }
-  };
-
-  const requestAdd = () => {
-    setCodeAction('add');
-    setShowCodeModal(true);
-  };
-
-  const requestDelete = (workId) => {
-    setPendingWorkId(workId);
-    setCodeAction('delete');
-    setShowCodeModal(true);
-  };
-
-  const requestEdit = (work) => {
-    setEditingWork(work);
-    setCodeAction('edit');
-    setShowCodeModal(true);
-  };
-
-  const handleWorkSuccess = () => {
-    setShowAddModal(false);
-    setEditingWork(null);
-    fetchWorks();
-  };
 
   return (
     <section id="works" className="py-24 bg-white">
@@ -1239,17 +1212,220 @@ const WorksSection = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {works.map((work) => (
+              <WorkCardSimple key={work.id} work={work} />
+            ))}
+          </div>
+        )}
+
+        {/* View All Works Button */}
+        <div className="flex justify-center mt-12">
+          <Link 
+            to="/trabajos"
+            className="btn-primary-marine inline-flex items-center gap-2"
+          >
+            {t.works.viewAll || 'Ver todos los trabajos'}
+            <ChevronRight size={20} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Simple Work Card (no delete/edit buttons - for homepage)
+const WorkCardSimple = ({ work }) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const images = work.images || [];
+
+  return (
+    <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+      <div className="relative aspect-square bg-gray-100 overflow-hidden">
+        {images.length > 0 ? (
+          <>
+            {images.map((img, idx) => (
+              <img
+                key={idx}
+                src={img}
+                alt={`${work.title} - ${idx + 1}`}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+                  idx === currentIndex ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+            {images.length > 1 && (
+              <>
+                <button
+                  onClick={() => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-[#003399] rounded-full flex items-center justify-center shadow-lg transition-all"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  onClick={() => setCurrentIndex((prev) => (prev + 1) % images.length)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-[#003399] rounded-full flex items-center justify-center shadow-lg transition-all"
+                >
+                  <ChevronRight size={20} />
+                </button>
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+                  {images.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setCurrentIndex(idx)}
+                      className={`w-2 h-2 rounded-full transition-colors ${
+                        idx === currentIndex ? 'bg-[#15BABD]' : 'bg-white/60'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <Image size={48} className="text-gray-300" />
+          </div>
+        )}
+      </div>
+      <div className="p-5">
+        <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <Calendar size={14} />
+          {work.date}
+        </div>
+        <div className="bg-gray-50 rounded-lg p-4 min-h-[80px]">
+          <p className="text-gray-700 text-sm leading-relaxed">{work.description}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Works Page (shows all works with admin functionality)
+const WorksPage = () => {
+  const { t, language } = useLanguage();
+  const navigate = useNavigate();
+  const [works, setWorks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [showCodeModal, setShowCodeModal] = useState(false);
+  const [codeAction, setCodeAction] = useState(null);
+  const [pendingWorkId, setPendingWorkId] = useState(null);
+  const [editingWork, setEditingWork] = useState(null);
+
+  const ADMIN_CODE = "6792";
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    fetchWorks();
+  }, []);
+
+  const fetchWorks = async () => {
+    try {
+      const response = await axios.get(`${API}/works`);
+      setWorks(response.data);
+    } catch (error) {
+      console.error('Error fetching works:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCodeSuccess = () => {
+    setShowCodeModal(false);
+    if (codeAction === 'add') {
+      setShowAddModal(true);
+    } else if (codeAction === 'delete' && pendingWorkId) {
+      performDelete(pendingWorkId);
+    } else if (codeAction === 'edit' && editingWork) {
+      setShowAddModal(true);
+    }
+    setCodeAction(null);
+    setPendingWorkId(null);
+  };
+
+  const performDelete = async (workId) => {
+    try {
+      await axios.delete(`${API}/works/${workId}`);
+      fetchWorks();
+    } catch (error) {
+      console.error('Error deleting work:', error);
+    }
+  };
+
+  const requestAdd = () => {
+    setCodeAction('add');
+    setShowCodeModal(true);
+  };
+
+  const requestDelete = (workId) => {
+    setPendingWorkId(workId);
+    setCodeAction('delete');
+    setShowCodeModal(true);
+  };
+
+  const handleWorkSuccess = () => {
+    setShowAddModal(false);
+    setEditingWork(null);
+    fetchWorks();
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Navigation isScrolled={true} />
+      
+      {/* Hero */}
+      <div className="pt-24 pb-16 bg-[#003399] relative overflow-hidden">
+        <div 
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: `url('https://images.pexels.com/photos/1295036/pexels-photo-1295036.jpeg?auto=compress&cs=tinysrgb&w=1920')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+        <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 py-16">
+          <button 
+            onClick={() => navigate('/')}
+            className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-8 transition-colors"
+          >
+            <ChevronLeft size={20} />
+            {t.nav.home}
+          </button>
+          <h1 
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          >
+            {t.works.title} <span className="text-[#15BABD]">{t.works.highlight}</span>
+          </h1>
+          <p className="text-xl text-gray-300 max-w-2xl">
+            {t.works.description}
+          </p>
+        </div>
+      </div>
+
+      {/* Works Grid */}
+      <div className="max-w-6xl mx-auto px-6 md:px-12 py-16">
+        {loading ? (
+          <div className="flex justify-center py-12">
+            <div className="loading-spinner" />
+          </div>
+        ) : works.length === 0 ? (
+          <div className="text-center py-16 bg-gray-50 rounded-2xl">
+            <Image size={48} className="mx-auto text-gray-300 mb-4" />
+            <p className="text-gray-500 mb-6">{t.works.empty}</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {works.map((work) => (
               <WorkCard 
                 key={work.id} 
                 work={work} 
                 onDelete={() => requestDelete(work.id)}
-                onEdit={() => requestEdit(work)}
               />
             ))}
           </div>
         )}
 
-        {/* Discreet Add Button */}
+        {/* Add Work Button */}
         <div className="flex justify-center mt-12">
           <button 
             onClick={requestAdd}
@@ -1286,7 +1462,10 @@ const WorksSection = () => {
           onSuccess={handleWorkSuccess}
         />
       )}
-    </section>
+
+      <Footer />
+      <WhatsAppButton />
+    </div>
   );
 };
 
@@ -1952,6 +2131,7 @@ function App() {
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/trabajos" element={<WorksPage />} />
               <Route path="/aviso-legal" element={<AvisoLegalPage />} />
               <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
               <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
