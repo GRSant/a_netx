@@ -1935,8 +1935,18 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#003399] text-white py-16">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <footer className="relative text-white py-16 overflow-hidden">
+      {/* Background image - rough sea */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage: `url('https://images.pexels.com/photos/1426718/pexels-photo-1426718.jpeg?auto=compress&cs=tinysrgb&w=1920')`,
+        }}
+      />
+      {/* Dark blue overlay */}
+      <div className="absolute inset-0 bg-[#001a4d]/90" />
+      
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div>
             <div className="mb-4">
