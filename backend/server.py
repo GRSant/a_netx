@@ -1,4 +1,5 @@
-from fastapi import FastAPI, APIRouter, HTTPException, UploadFile, File
+from fastapi import FastAPI, APIRouter, HTTPException, UploadFile, File, Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -10,7 +11,8 @@ from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
 import base64
-
+import hashlib
+import jwt
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -20,23 +22,33 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
-app = FastAPI(title="PXS Comunicación API")
+# Create the main app
+app = FastAPI(title="Mextwave Marine API")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# JWT Secret
+JWT_SECRET = "mextwave_marine_secret_key_2024"
+JWT_ALGORITHM = "HS256"
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+# Security
+security = HTTPBearer(auto_error=False)
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+# Admin credentials
+ADMIN_EMAIL = "web@mextwave-marine.com"
+ADMIN_PASSWORD = "26NWM-@"
+
+
+# Models
+class AdminLogin(BaseModel):
+    email: str
+    password: str
+
+
+class TokenResponse(BaseModel):
+    token: str
+    email: str
 
 
 class ContactMessage(BaseModel):
@@ -48,7 +60,6 @@ class ContactMessage(BaseModel):
     phone: Optional[str] = None
     message: str
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-    read: bool = False
 
 
 class ContactMessageCreate(BaseModel):
@@ -58,67 +69,75 @@ class ContactMessageCreate(BaseModel):
     message: str = Field(..., min_length=1, max_length=2000)
 
 
-# Portfolio Work Model - for service portfolio items
-class PortfolioWork(BaseModel):
+class Work(BaseModel):
     model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    service_id: str
     title: str
     description: str
-    images: List[str] = []  # URLs of images (up to 4)
+    images: List[str] = []
+    date: str
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
-class PortfolioWorkCreate(BaseModel):
-    service_id: str = Field(..., min_length=1)
+class WorkCreate(BaseModel):
     title: str = Field(..., min_length=1, max_length=200)
     description: str = Field(..., min_length=1, max_length=2000)
-    images: List[str] = Field(default=[], max_length=4)
+    images: List[str] = Field(default=[], max_length=5)
+    date: str
 
 
-class Service(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    title: str
-    description: str
-    icon: str
+class WorkUpdate(BaseModel):
+    title: str = Field(..., min_length=1, max_length=200)
+    description: str = Field(..., min_length=1, max_length=2000)
+    images: List[str] = Field(default=[], max_length=5)
+    date: str
+
+
+# Helper functions
+def create_token(email: str) -> str:
+    payload = {
+        "email": email,
+        "exp": datetime.now(timezone.utc).timestamp() + 86400  # 24 hours
+    }
+    return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
+
+
+def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    if not credentials:
+        raise HTTPException(status_code=401, detail="No autorizado")
+    try:
+        payload = jwt.decode(credentials.credentials, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+        return payload
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Token expirado")
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Token inválido")
 
 
 # Routes
 @api_router.get("/")
 async def root():
-    return {"message": "PXS Comunicación API - Bienvenido"}
+    return {"message": "Mextwave Marine API - Bienvenido"}
 
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+# Auth endpoints
+@api_router.post("/auth/login", response_model=TokenResponse)
+async def login(credentials: AdminLogin):
+    if credentials.email == ADMIN_EMAIL and credentials.password == ADMIN_PASSWORD:
+        token = create_token(credentials.email)
+        return TokenResponse(token=token, email=credentials.email)
+    raise HTTPException(status_code=401, detail="Credenciales incorrectas")
 
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api_router.get("/auth/verify")
+async def verify_auth(payload: dict = Depends(verify_token)):
+    return {"valid": True, "email": payload.get("email")}
 
 
-# Contact Form Endpoints
+# Contact endpoints
 @api_router.post("/contact", response_model=ContactMessage)
 async def create_contact_message(input: ContactMessageCreate):
-    """Submit a contact form message"""
     try:
         contact_dict = input.model_dump()
         contact_obj = ContactMessage(**contact_dict)
@@ -127,7 +146,6 @@ async def create_contact_message(input: ContactMessageCreate):
         doc['created_at'] = doc['created_at'].isoformat()
         
         await db.contact_messages.insert_one(doc)
-        
         logger.info(f"New contact message from {input.name} ({input.email})")
         
         return contact_obj
@@ -136,23 +154,10 @@ async def create_contact_message(input: ContactMessageCreate):
         raise HTTPException(status_code=500, detail="Error al enviar el mensaje")
 
 
-@api_router.get("/contact", response_model=List[ContactMessage])
-async def get_contact_messages():
-    """Get all contact messages (admin use)"""
-    messages = await db.contact_messages.find({}, {"_id": 0}).sort("created_at", -1).to_list(100)
-    
-    for msg in messages:
-        if isinstance(msg['created_at'], str):
-            msg['created_at'] = datetime.fromisoformat(msg['created_at'])
-    
-    return messages
-
-
-# Portfolio Work Endpoints
-@api_router.get("/portfolio-works/{service_id}", response_model=List[PortfolioWork])
-async def get_portfolio_works(service_id: str):
-    """Get all portfolio works for a specific service"""
-    works = await db.portfolio_works.find({"service_id": service_id}, {"_id": 0}).sort("created_at", -1).to_list(50)
+# Works endpoints
+@api_router.get("/works", response_model=List[Work])
+async def get_works():
+    works = await db.works.find({}, {"_id": 0}).sort("created_at", -1).to_list(100)
     
     for work in works:
         if isinstance(work.get('created_at'), str):
@@ -161,99 +166,79 @@ async def get_portfolio_works(service_id: str):
     return works
 
 
-@api_router.post("/portfolio-works", response_model=PortfolioWork)
-async def create_portfolio_work(input: PortfolioWorkCreate):
-    """Create a new portfolio work item"""
+@api_router.post("/works", response_model=Work)
+async def create_work(input: WorkCreate, payload: dict = Depends(verify_token)):
     try:
         work_dict = input.model_dump()
-        # Limit to 4 images
-        if len(work_dict['images']) > 4:
-            work_dict['images'] = work_dict['images'][:4]
+        if len(work_dict['images']) > 5:
+            work_dict['images'] = work_dict['images'][:5]
         
-        work_obj = PortfolioWork(**work_dict)
+        work_obj = Work(**work_dict)
         
         doc = work_obj.model_dump()
         doc['created_at'] = doc['created_at'].isoformat()
         
-        await db.portfolio_works.insert_one(doc)
-        
-        logger.info(f"New portfolio work created: {input.title} for service {input.service_id}")
+        await db.works.insert_one(doc)
+        logger.info(f"New work created: {input.title}")
         
         return work_obj
     except Exception as e:
-        logger.error(f"Error creating portfolio work: {e}")
+        logger.error(f"Error creating work: {e}")
         raise HTTPException(status_code=500, detail="Error al crear el trabajo")
 
 
-@api_router.delete("/portfolio-works/{work_id}")
-async def delete_portfolio_work(work_id: str):
-    """Delete a portfolio work item"""
-    result = await db.portfolio_works.delete_one({"id": work_id})
-    if result.deleted_count == 0:
-        raise HTTPException(status_code=404, detail="Trabajo no encontrado")
-    return {"message": "Trabajo eliminado correctamente"}
-
-
-class PortfolioWorkUpdate(BaseModel):
-    title: str = Field(..., min_length=1, max_length=200)
-    description: str = Field(..., min_length=1, max_length=2000)
-    images: List[str] = Field(default=[], max_length=4)
-
-
-@api_router.put("/portfolio-works/{work_id}", response_model=PortfolioWork)
-async def update_portfolio_work(work_id: str, input: PortfolioWorkUpdate):
-    """Update an existing portfolio work item"""
+@api_router.put("/works/{work_id}", response_model=Work)
+async def update_work(work_id: str, input: WorkUpdate, payload: dict = Depends(verify_token)):
     try:
-        # Check if work exists
-        existing = await db.portfolio_works.find_one({"id": work_id})
+        existing = await db.works.find_one({"id": work_id})
         if not existing:
             raise HTTPException(status_code=404, detail="Trabajo no encontrado")
         
-        # Limit to 4 images
-        images = input.images[:4] if len(input.images) > 4 else input.images
+        images = input.images[:5] if len(input.images) > 5 else input.images
         
-        # Update the work
-        await db.portfolio_works.update_one(
+        await db.works.update_one(
             {"id": work_id},
             {"$set": {
                 "title": input.title,
                 "description": input.description,
-                "images": images
+                "images": images,
+                "date": input.date
             }}
         )
         
-        # Fetch updated work
-        updated = await db.portfolio_works.find_one({"id": work_id}, {"_id": 0})
+        updated = await db.works.find_one({"id": work_id}, {"_id": 0})
         if isinstance(updated.get('created_at'), str):
             updated['created_at'] = datetime.fromisoformat(updated['created_at'])
-        
-        logger.info(f"Portfolio work updated: {input.title}")
         
         return updated
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Error updating portfolio work: {e}")
+        logger.error(f"Error updating work: {e}")
         raise HTTPException(status_code=500, detail="Error al actualizar el trabajo")
 
 
+@api_router.delete("/works/{work_id}")
+async def delete_work(work_id: str, payload: dict = Depends(verify_token)):
+    result = await db.works.delete_one({"id": work_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Trabajo no encontrado")
+    return {"message": "Trabajo eliminado correctamente"}
+
+
+# Image upload
 @api_router.post("/upload-image")
 async def upload_image(file: UploadFile = File(...)):
-    """Upload an image and return base64 data URL"""
     try:
-        # Read file content
         content = await file.read()
         
-        # Check file size (max 5MB)
         if len(content) > 5 * 1024 * 1024:
             raise HTTPException(status_code=400, detail="La imagen es demasiado grande (máx. 5MB)")
         
-        # Check file type
         allowed_types = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
         if file.content_type not in allowed_types:
             raise HTTPException(status_code=400, detail="Tipo de archivo no permitido")
         
-        # Convert to base64
         base64_content = base64.b64encode(content).decode('utf-8')
         data_url = f"data:{file.content_type};base64,{base64_content}"
         
@@ -265,67 +250,7 @@ async def upload_image(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail="Error al subir la imagen")
 
 
-# Catalog Models
-class CatalogLink(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    category: str  # TEXTIL, FLAG_BANNERS, MERCHANDISING
-    url: str
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-
-
-class CatalogLinkUpdate(BaseModel):
-    url: str = Field(..., min_length=1)
-
-
-# Catalog Endpoints
-@api_router.get("/catalogs")
-async def get_catalogs():
-    """Get all catalog links"""
-    catalogs = await db.catalog_links.find({}, {"_id": 0}).to_list(10)
-    return catalogs
-
-
-@api_router.put("/catalogs/{category}")
-async def update_catalog(category: str, input: CatalogLinkUpdate):
-    """Update or create a catalog link"""
-    try:
-        existing = await db.catalog_links.find_one({"category": category})
-        
-        if existing:
-            await db.catalog_links.update_one(
-                {"category": category},
-                {"$set": {"url": input.url}}
-            )
-        else:
-            catalog = CatalogLink(category=category, url=input.url)
-            doc = catalog.model_dump()
-            doc['created_at'] = doc['created_at'].isoformat()
-            await db.catalog_links.insert_one(doc)
-        
-        return {"message": "Catálogo actualizado correctamente"}
-    except Exception as e:
-        logger.error(f"Error updating catalog: {e}")
-        raise HTTPException(status_code=500, detail="Error al actualizar el catálogo")
-
-
-# Services Endpoints
-@api_router.get("/services", response_model=List[Service])
-async def get_services():
-    """Get all services"""
-    return [
-        Service(id="desarrollo-web", title="Diseño y Desarrollo Web", description="Webs corporativas, e-commerce y soluciones a medida.", icon="Globe"),
-        Service(id="marketing-online", title="Marketing Online", description="SEO, SEM y estrategias de crecimiento digital.", icon="BarChart"),
-        Service(id="diseno-grafico", title="Diseño Gráfico", description="Identidad corporativa, branding y creatividad visual.", icon="PenTool"),
-        Service(id="artes-graficas", title="Artes Gráficas", description="Impresión de alta calidad para todos los formatos.", icon="Printer"),
-        Service(id="rotulacion", title="Rotulación", description="Visibilidad física para tu negocio y vehículos.", icon="Layout"),
-        Service(id="merchandising", title="Merchandising", description="Regalos corporativos y uniformidad laboral.", icon="ShoppingBag"),
-        Service(id="uniformidad", title="Uniformidad", description="Ropa laboral y uniformes corporativos.", icon="Shirt"),
-    ]
-
-
-# Include the router in the main app
+# Include the router
 app.include_router(api_router)
 
 app.add_middleware(

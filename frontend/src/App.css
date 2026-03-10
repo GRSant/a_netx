@@ -1,249 +1,116 @@
-/* Hero Section */
-.hero-section {
-  min-height: 100vh;
-  background-size: cover;
-  background-position: center;
-  position: relative;
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-/* Service Cards */
-.service-card {
-  transition: all 0.3s ease;
+/* Buttons */
+.btn-primary-marine {
+  @apply px-6 py-3 bg-[#15BABD] text-white font-semibold rounded-lg transition-all duration-300;
 }
 
-.service-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(255, 102, 0, 0.15);
+.btn-primary-marine:hover {
+  @apply bg-[#0ea5a8] transform scale-105;
 }
 
-.service-card:hover .service-icon {
-  background-color: #FF6600;
-  color: white;
+.btn-secondary-marine {
+  @apply px-6 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-lg transition-all duration-300;
 }
 
-.service-icon {
-  transition: all 0.3s ease;
+.btn-secondary-marine:hover {
+  @apply bg-white text-[#003399];
 }
 
-/* Portfolio Grid */
-.portfolio-item {
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
+/* Form inputs */
+.form-input-marine {
+  @apply w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-[#003399] focus:ring-2 focus:ring-[#003399]/20 outline-none transition-all duration-300;
 }
 
-.portfolio-item img {
-  transition: transform 0.5s ease;
-}
-
-.portfolio-item:hover img {
-  transform: scale(1.1);
-}
-
-.portfolio-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.portfolio-item:hover .portfolio-overlay {
-  opacity: 1;
-}
-
-/* WhatsApp Button */
-.whatsapp-btn {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 60px;
-  height: 60px;
-  background-color: #25D366;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-  z-index: 1000;
-  transition: all 0.3s ease;
-}
-
-.whatsapp-btn:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
-}
-
-/* Form Inputs */
-.form-input {
-  background-color: #FAFAFA;
-  border: 1px solid #E4E4E7;
-  border-radius: 12px;
-  padding: 14px 18px;
-  transition: all 0.3s ease;
-  width: 100%;
-}
-
-.form-input:focus {
-  outline: none;
-  border-color: #FF6600;
-  box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
-}
-
-/* Navigation */
-.nav-link {
-  position: relative;
-  transition: color 0.3s ease;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: #FF6600;
-  transition: width 0.3s ease;
-}
-
-.nav-link:hover::after {
-  width: 100%;
-}
-
-/* Button Styles */
-.btn-primary {
-  background-color: #FF6600;
-  color: white;
-  padding: 16px 32px;
-  border-radius: 50px;
-  font-weight: 700;
-  transition: all 0.3s ease;
-  border: none;
-  cursor: pointer;
-}
-
-.btn-primary:hover {
-  background-color: #e0561f;
-  box-shadow: 0 10px 30px rgba(255, 102, 0, 0.3);
-  transform: translateY(-2px);
-}
-
-.btn-secondary {
-  background-color: white;
-  color: #18181B;
-  padding: 16px 32px;
-  border-radius: 50px;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  border: 1px solid #E4E4E7;
-  cursor: pointer;
-}
-
-.btn-secondary:hover {
-  border-color: #FF6600;
-  color: #FF6600;
-}
-
-/* Section Styles */
-.section-title {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  color: #18181B;
-}
-
-.section-subtitle {
-  color: #FF6600;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 14px;
-}
-
-/* Counter Animation */
-.counter-bar {
-  height: 8px;
-  background-color: #E4E4E7;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.counter-fill {
-  height: 100%;
-  background-color: #FF6600;
-  border-radius: 4px;
-  transition: width 1s ease-out;
-}
-
-/* Footer */
-.footer-link {
-  color: #A1A1AA;
-  transition: color 0.3s ease;
-}
-
-.footer-link:hover {
-  color: #FF6600;
-}
-
-/* Mobile Menu */
-.mobile-menu {
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: 80%;
-  max-width: 320px;
-  height: 100vh;
-  background: white;
-  z-index: 1001;
-  transition: right 0.3s ease;
-  box-shadow: -10px 0 40px rgba(0,0,0,0.1);
-}
-
-.mobile-menu.open {
-  right: 0;
-}
-
-.mobile-menu-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  z-index: 1000;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s ease;
-}
-
-.mobile-menu-overlay.open {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* Testimonial Slider */
-.testimonial-card {
-  background: white;
-  border-radius: 20px;
-  padding: 32px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-}
-
-/* Loading State */
+/* Loading spinner */
 .loading-spinner {
-  width: 24px;
-  height: 24px;
-  border: 3px solid #E4E4E7;
-  border-top-color: #FF6600;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
+  @apply w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+/* Line clamp utility */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #003399;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #002266;
+}
+
+/* Prose styles for legal pages */
+.prose h2 {
+  color: #003399;
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+.prose p {
+  color: #4b5563;
+  line-height: 1.8;
+}
+
+.prose ul {
+  color: #4b5563;
+}
+
+/* Mobile menu */
+@media (max-width: 768px) {
+  .btn-primary-marine,
+  .btn-secondary-marine {
+    @apply px-4 py-2 text-sm;
+  }
+}
+
+/* Selection color */
+::selection {
+  background-color: #003399;
+  color: white;
 }
