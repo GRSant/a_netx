@@ -633,7 +633,10 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           <Link to="/" className="flex items-center" data-testid="logo-link">
             <img 
-              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png" 
+              src={isScrolled || propIsScrolled 
+                ? "https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png"
+                : "https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/jl3s23q0_Next_Wave_Marine_con%20blanco_logo_final.png"
+              }
               alt="Nextwave Marine" 
               className="h-12"
             />
