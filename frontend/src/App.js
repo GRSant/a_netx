@@ -561,7 +561,7 @@ const Flag = ({ country, size = 20 }) => {
 };
 
 // Language Selector
-const LanguageSelector = () => {
+const LanguageSelector = ({ isLight = false }) => {
   const { language, setLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   
@@ -576,15 +576,20 @@ const LanguageSelector = () => {
     <div className="relative">
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 transition-colors"
+        className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
+          isLight ? 'hover:bg-gray-100' : 'hover:bg-white/10'
+        }`}
         data-testid="language-selector"
       >
         <Flag country={language} />
-        <ChevronDown size={16} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <span className={`text-sm font-medium ${isLight ? 'text-gray-700' : 'text-white'}`}>
+          {language.toUpperCase()}
+        </span>
+        <ChevronDown size={16} className={`transition-transform ${isLight ? 'text-gray-700' : 'text-white'} ${isOpen ? 'rotate-180' : ''}`} />
       </button>
       
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 bg-white rounded-lg shadow-xl py-2 min-w-[140px] z-50">
+        <div className="absolute right-0 top-full mt-2 bg-white rounded-lg shadow-xl py-2 min-w-[160px] z-50">
           {languages.map((lang) => (
             <button
               key={lang.code}
@@ -670,7 +675,7 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
                 </a>
               )
             ))}
-            <LanguageSelector />
+            <LanguageSelector isLight={isScrolled || propIsScrolled} />
           </div>
 
           <button className="md:hidden p-2" onClick={() => setMobileMenuOpen(true)}>
@@ -717,7 +722,7 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
               )
             ))}
             <div className="pt-4 border-t">
-              <LanguageSelector />
+              <LanguageSelector isLight={true} />
             </div>
           </div>
         </div>
