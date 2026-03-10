@@ -1487,6 +1487,17 @@ const Footer = () => {
 
         <div className="border-t border-blue-400/30 pt-8 text-center">
           <p className="text-blue-200 text-sm">© {currentYear} Mextwave Marine. {t.footer.rights}</p>
+          <p className="text-blue-300/70 text-xs mt-2">
+            Web desarrollada por{' '}
+            <a 
+              href="https://www.pxs.es" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-[#15BABD] hover:text-white transition-colors"
+            >
+              PXS Comunicación
+            </a>
+          </p>
         </div>
       </div>
     </footer>
