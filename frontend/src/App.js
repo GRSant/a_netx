@@ -1652,7 +1652,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">{t.contact.form.phone}</p>
-                  <a href="tel:+34666123456" className="font-semibold text-gray-900 hover:text-[#003399]">+34 666 123 456</a>
+                  <a href="tel:+34600956792" className="font-semibold text-gray-900 hover:text-[#003399]">+34 600 95 67 92</a>
                 </div>
               </div>
 
@@ -1794,7 +1794,7 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-[#15BABD]" />
-                <a href="tel:+34666123456" className="text-blue-200 hover:text-white">+34 666 123 456</a>
+                <a href="tel:+34600956792" className="text-blue-200 hover:text-white">+34 600 95 67 92</a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-[#15BABD]" />
@@ -1831,7 +1831,7 @@ const Footer = () => {
 const WhatsAppButton = () => {
   return (
     <a
-      href="https://wa.me/34666123456?text=Hola%20Mextwave%20Marine.%20Necesito%20información"
+      href="https://wa.me/34600956792?text=Hola%20Mextwave%20Marine.%20Necesito%20información"
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-40"
@@ -1886,7 +1886,7 @@ const AvisoLegalPage = () => (
     </p>
     <ul className="list-disc pl-6 text-gray-600 mb-4">
       <li>Dirección: Puerto de Mallorca, Baleares, España</li>
-      <li>Teléfono: +34 666 123 456</li>
+      <li>Teléfono: +34 600 95 67 92</li>
       <li>Email: info@mextwave-marine.com</li>
     </ul>
     <h2 className="text-xl font-bold mt-8 mb-4">2. Propiedad Intelectual</h2>
