@@ -549,15 +549,21 @@ const AuthProvider = ({ children }) => {
   );
 };
 
-// Flag component
+// Flag component with actual images
 const Flag = ({ country, size = 20 }) => {
-  const flags = {
-    es: "🇪🇸",
-    en: "🇬🇧",
-    de: "🇩🇪",
-    it: "🇮🇹"
+  const flagUrls = {
+    es: "https://flagcdn.com/w40/es.png",
+    en: "https://flagcdn.com/w40/gb.png",
+    de: "https://flagcdn.com/w40/de.png",
+    it: "https://flagcdn.com/w40/it.png"
   };
-  return <span style={{ fontSize: size }}>{flags[country]}</span>;
+  return (
+    <img 
+      src={flagUrls[country]} 
+      alt={country} 
+      style={{ width: size, height: size * 0.67, objectFit: 'cover', borderRadius: 2 }}
+    />
+  );
 };
 
 // Language Selector
