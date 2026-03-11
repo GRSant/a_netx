@@ -86,3 +86,7 @@ android-sdk/ -e
 *.env
 *.env.*
 misitio.zip
+-e 
+# Environment files
+*.env
+*.env.*
