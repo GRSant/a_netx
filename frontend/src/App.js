@@ -800,12 +800,12 @@ const AboutSection = () => {
           
           {/* 2 Cuadros de marcas - centrados */}
           <div className="flex justify-center mb-8 w-full">
-            <div className="flex gap-8 justify-center">
-              <div className="bg-white border border-gray-200 rounded-xl p-8 flex items-center justify-center h-36 w-64 hover:shadow-lg transition-shadow">
-                <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 max-w-full object-contain" />
+            <div className="flex gap-12 justify-center items-center">
+              <div className="flex items-center justify-center h-44 w-80">
+                <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-32 max-w-full object-contain" />
               </div>
-              <div className="bg-white border border-gray-200 rounded-xl p-8 flex items-center justify-center h-36 w-64 hover:shadow-lg transition-shadow">
-                <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-20 max-w-full object-contain" />
+              <div className="flex items-center justify-center h-44 w-80">
+                <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-32 max-w-full object-contain" />
               </div>
             </div>
           </div>
