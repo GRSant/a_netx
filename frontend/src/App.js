@@ -801,16 +801,18 @@ const AboutSection = () => {
           </h2>
           <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4 mt-6">{t.about.title}</p>
           
-          {/* 3 Cuadros de marcas */}
-          <div className="grid grid-cols-3 gap-4 mb-8">
-            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
-              <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>YAMAHA</span>
-            </div>
-            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
-              <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>MERCURY</span>
-            </div>
-            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
-              <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>GARMIN</span>
+          {/* 3 Cuadros de marcas - centrados y más grandes */}
+          <div className="flex justify-center mb-8">
+            <div className="grid grid-cols-3 gap-6 max-w-3xl w-full">
+              <div className="bg-gray-900 rounded-xl p-6 flex items-center justify-center h-28 hover:shadow-lg transition-shadow">
+                <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-16 max-w-full object-contain" />
+              </div>
+              <div className="bg-gray-900 rounded-xl p-6 flex items-center justify-center h-28 hover:shadow-lg transition-shadow">
+                <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-16 max-w-full object-contain" />
+              </div>
+              <div className="bg-gray-900 rounded-xl p-6 flex items-center justify-center h-28 hover:shadow-lg transition-shadow">
+                <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1pa6l9i6_logo%20opacmare.png" alt="Opacmare" className="max-h-16 max-w-full object-contain" />
+              </div>
             </div>
           </div>
 
