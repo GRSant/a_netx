@@ -791,7 +791,7 @@ const AboutSection = () => {
   return (
     <section id="about" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="max-w-3xl">
+        <div className="text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
             {t.about.subtitle.toUpperCase()}
           </h2>
@@ -799,22 +799,22 @@ const AboutSection = () => {
             {t.about.title2}{' '}
             <span className="text-[#003399]">{t.about.highlight}</span>
           </h2>
-          <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4 mt-6">{t.about.title}</p>
+          <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-6 mt-6">{t.about.title}</p>
           
           {/* 2 Cuadros de marcas - centrados */}
-          <div className="flex justify-center mb-8">
-            <div className="grid grid-cols-2 gap-6 max-w-xl w-full">
-              <div className="bg-white border border-gray-200 rounded-xl p-6 flex items-center justify-center h-28 hover:shadow-lg transition-shadow">
-                <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-16 max-w-full object-contain" />
+          <div className="flex justify-center mb-8 w-full">
+            <div className="flex gap-8 justify-center">
+              <div className="bg-white border border-gray-200 rounded-xl p-8 flex items-center justify-center h-36 w-64 hover:shadow-lg transition-shadow">
+                <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 max-w-full object-contain" />
               </div>
-              <div className="bg-white border border-gray-200 rounded-xl p-6 flex items-center justify-center h-28 hover:shadow-lg transition-shadow">
-                <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-16 max-w-full object-contain" />
+              <div className="bg-white border border-gray-200 rounded-xl p-8 flex items-center justify-center h-36 w-64 hover:shadow-lg transition-shadow">
+                <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-20 max-w-full object-contain" />
               </div>
             </div>
           </div>
 
-          <p className="text-gray-600 text-lg mb-6 leading-relaxed">{t.about.description1}</p>
-          <p className="text-gray-600 text-lg mb-8 leading-relaxed">{t.about.description2}</p>
+          <p className="text-gray-600 text-lg mb-6 leading-relaxed max-w-3xl mx-auto">{t.about.description1}</p>
+          <p className="text-gray-600 text-lg mb-8 leading-relaxed max-w-3xl mx-auto">{t.about.description2}</p>
           <a href="#services" className="btn-primary-marine inline-flex items-center gap-2">
             {t.nav.services}
             <ChevronRight size={20} />
