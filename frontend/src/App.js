@@ -787,58 +787,39 @@ const HeroSection = () => {
 // About Section
 const AboutSection = () => {
   const { t } = useLanguage();
-  
-  const stats = [
-    { number: '+20', label: t.about.stats.years },
-    { number: '+500', label: t.about.stats.projects },
-    { number: '+300', label: t.about.stats.clients },
-    { number: '15', label: t.about.stats.brands },
-  ];
 
   return (
     <section id="about" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              {t.about.subtitle.toUpperCase()}
-            </h2>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              {t.about.title2}{' '}
-              <span className="text-[#003399]">{t.about.highlight}</span>
-            </h2>
-            <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4 mt-6">{t.about.title}</p>
-            
-            {/* 3 Cuadros de marcas */}
-            <div className="grid grid-cols-3 gap-4 mb-8">
-              <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
-                <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>YAMAHA</span>
-              </div>
-              <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
-                <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>MERCURY</span>
-              </div>
-              <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
-                <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>GARMIN</span>
-              </div>
+        <div className="max-w-3xl">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.about.subtitle.toUpperCase()}
+          </h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.about.title2}{' '}
+            <span className="text-[#003399]">{t.about.highlight}</span>
+          </h2>
+          <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4 mt-6">{t.about.title}</p>
+          
+          {/* 3 Cuadros de marcas */}
+          <div className="grid grid-cols-3 gap-4 mb-8">
+            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
+              <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>YAMAHA</span>
             </div>
+            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
+              <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>MERCURY</span>
+            </div>
+            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
+              <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>GARMIN</span>
+            </div>
+          </div>
 
-            <p className="text-gray-600 text-lg mb-6 leading-relaxed">{t.about.description1}</p>
-            <p className="text-gray-600 text-lg mb-8 leading-relaxed">{t.about.description2}</p>
-            <a href="#services" className="btn-primary-marine inline-flex items-center gap-2">
-              {t.nav.services}
-              <ChevronRight size={20} />
-            </a>
-          </div>
-          <div className="grid grid-cols-2 gap-6">
-            {stats.map((stat, index) => (
-              <div key={index} className="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-lg transition-shadow border border-gray-100">
-                <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                  {stat.number}
-                </div>
-                <div className="text-gray-600 font-medium">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+          <p className="text-gray-600 text-lg mb-6 leading-relaxed">{t.about.description1}</p>
+          <p className="text-gray-600 text-lg mb-8 leading-relaxed">{t.about.description2}</p>
+          <a href="#services" className="btn-primary-marine inline-flex items-center gap-2">
+            {t.nav.services}
+            <ChevronRight size={20} />
+          </a>
         </div>
       </div>
     </section>
