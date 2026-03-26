@@ -793,9 +793,6 @@ const AboutSection = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-            {t.about.subtitle.toUpperCase()}
-          </h2>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
             {t.about.title2}{' '}
             <span className="text-[#003399]">{t.about.highlight}</span>
           </h2>
