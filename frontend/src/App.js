@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, createContext, useContext } from "react";
+import { useState, useEffect, useRef, createContext, useContext, useCallback } from "react";
 import "@/App.css";
 import axios from "axios";
 import { BrowserRouter, Routes, Route, Link, useNavigate, useLocation } from "react-router-dom";
@@ -785,6 +785,61 @@ const HeroSection = () => {
 };
 
 // About Section
+// Animated Counter Component
+const AnimatedCounter = ({ end, duration = 2000, prefix = '', suffix = '' }) => {
+  const [count, setCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const counterRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isVisible) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    if (counterRef.current) {
+      observer.observe(counterRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isVisible]);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    let startTime;
+    const startValue = 0;
+    const endValue = end;
+
+    const animate = (currentTime) => {
+      if (!startTime) startTime = currentTime;
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      
+      // Easing function for smooth animation
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      const currentCount = Math.floor(startValue + (endValue - startValue) * easeOutQuart);
+      
+      setCount(currentCount);
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [isVisible, end, duration]);
+
+  return (
+    <span ref={counterRef}>
+      {prefix}{count}{suffix}
+    </span>
+  );
+};
+
 const AboutSection = () => {
   const { t } = useLanguage();
 
@@ -813,19 +868,27 @@ const AboutSection = () => {
           {/* Contador - 4 cuadros en línea */}
           <div className="grid grid-cols-4 gap-6 max-w-4xl mx-auto">
             <div className="bg-gray-50 rounded-2xl p-6 text-center">
-              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>+20</div>
+              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                <AnimatedCounter end={20} prefix="+" />
+              </div>
               <div className="text-gray-600 font-medium text-sm">Años de Experiencia</div>
             </div>
             <div className="bg-gray-50 rounded-2xl p-6 text-center">
-              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>+500</div>
+              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                <AnimatedCounter end={500} prefix="+" />
+              </div>
               <div className="text-gray-600 font-medium text-sm">Proyectos Completados</div>
             </div>
             <div className="bg-gray-50 rounded-2xl p-6 text-center">
-              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>+300</div>
+              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                <AnimatedCounter end={300} prefix="+" />
+              </div>
               <div className="text-gray-600 font-medium text-sm">Clientes Satisfechos</div>
             </div>
             <div className="bg-gray-50 rounded-2xl p-6 text-center">
-              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>15</div>
+              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                <AnimatedCounter end={15} />
+              </div>
               <div className="text-gray-600 font-medium text-sm">Marcas Asociadas</div>
             </div>
           </div>
