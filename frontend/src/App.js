@@ -635,8 +635,8 @@ const Navigation = ({ isScrolled: propIsScrolled }) => {
   }, []);
 
   const navLinks = [
-    { href: '/#about', label: t.nav.about },
     { href: '/#services', label: t.nav.services },
+    { href: '/#about', label: t.nav.about },
     { href: '/trabajos', label: t.nav.works, isRoute: true },
     { href: '/#contact', label: t.nav.contact },
   ];
@@ -2069,8 +2069,8 @@ const Footer = () => {
             <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.footer.services}</h4>
             <ul className="space-y-2">
               <li><a href="#home" className="text-blue-200 hover:text-white transition-colors">{t.nav.home}</a></li>
-              <li><a href="#about" className="text-blue-200 hover:text-white transition-colors">{t.nav.about}</a></li>
               <li><a href="#services" className="text-blue-200 hover:text-white transition-colors">{t.nav.services}</a></li>
+              <li><a href="#about" className="text-blue-200 hover:text-white transition-colors">{t.nav.about}</a></li>
               <li><a href="#brands" className="text-blue-200 hover:text-white transition-colors">{t.nav.brands}</a></li>
               <li><a href="#works" className="text-blue-200 hover:text-white transition-colors">{t.nav.works}</a></li>
               <li><a href="#contact" className="text-blue-200 hover:text-white transition-colors">{t.nav.contact}</a></li>
