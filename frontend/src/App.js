@@ -799,7 +799,7 @@ const AboutSection = () => {
             {t.about.title2}{' '}
             <span className="text-[#003399]">{t.about.highlight}</span>
           </h2>
-          <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-6 mt-6">{t.about.title}</p>
+          <p className="text-[#15BABD] font-bold uppercase tracking-wider text-xl mb-8 mt-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.about.title}</p>
           
           {/* 2 Cuadros de marcas - centrados */}
           <div className="flex justify-center mb-8 w-full">
@@ -812,13 +812,6 @@ const AboutSection = () => {
               </div>
             </div>
           </div>
-
-          <p className="text-gray-600 text-lg mb-6 leading-relaxed max-w-3xl mx-auto">{t.about.description1}</p>
-          <p className="text-gray-600 text-lg mb-8 leading-relaxed max-w-3xl mx-auto">{t.about.description2}</p>
-          <a href="#services" className="btn-primary-marine inline-flex items-center gap-2">
-            {t.nav.services}
-            <ChevronRight size={20} />
-          </a>
         </div>
       </div>
     </section>
