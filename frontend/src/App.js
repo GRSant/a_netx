@@ -58,7 +58,8 @@ const translations = {
     },
     about: {
       subtitle: "Quiénes Somos",
-      title: "EXPERTOS EN",
+      title: "DISTRIBUIDOR Y SERVICIO OFICIAL",
+      title2: "EXPERTOS EN",
       highlight: "NÁUTICA",
       description1: "Mextwave Marine es una empresa líder en el sector náutico, dedicada a proporcionar productos y servicios de la más alta calidad para embarcaciones de todo tipo.",
       description2: "Nuestro equipo de profesionales cuenta con amplia experiencia en el sector, garantizando soluciones efectivas y un servicio personalizado para cada cliente.",
@@ -168,7 +169,8 @@ const translations = {
     },
     about: {
       subtitle: "About Us",
-      title: "EXPERTS IN",
+      title: "OFFICIAL DISTRIBUTOR AND SERVICE",
+      title2: "EXPERTS IN",
       highlight: "NAUTICAL",
       description1: "Mextwave Marine is a leading company in the nautical sector, dedicated to providing the highest quality products and services for all types of vessels.",
       description2: "Our team of professionals has extensive experience in the sector, guaranteeing effective solutions and personalized service for each client.",
@@ -278,7 +280,8 @@ const translations = {
     },
     about: {
       subtitle: "Über Uns",
-      title: "EXPERTEN IN",
+      title: "OFFIZIELLER VERTRIEB UND SERVICE",
+      title2: "EXPERTEN IN",
       highlight: "NAUTIK",
       description1: "Mextwave Marine ist ein führendes Unternehmen im nautischen Sektor, das sich der Bereitstellung von Produkten und Dienstleistungen höchster Qualität für alle Arten von Schiffen widmet.",
       description2: "Unser Team von Fachleuten verfügt über umfangreiche Erfahrung in der Branche und garantiert effektive Lösungen und persönlichen Service für jeden Kunden.",
@@ -388,7 +391,8 @@ const translations = {
     },
     about: {
       subtitle: "Chi Siamo",
-      title: "ESPERTI IN",
+      title: "DISTRIBUTORE E SERVIZIO UFFICIALE",
+      title2: "ESPERTI IN",
       highlight: "NAUTICA",
       description1: "Mextwave Marine è un'azienda leader nel settore nautico, dedicata a fornire prodotti e servizi della massima qualità per tutti i tipi di imbarcazioni.",
       description2: "Il nostro team di professionisti ha una vasta esperienza nel settore, garantendo soluzioni efficaci e un servizio personalizzato per ogni cliente.",
@@ -797,8 +801,11 @@ const AboutSection = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
             <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.about.subtitle}</p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              {t.about.title}
+            </h2>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              {t.about.title}{' '}
+              {t.about.title2}{' '}
               <span className="text-[#003399]">{t.about.highlight}</span>
             </h2>
             <p className="text-gray-600 text-lg mb-6 leading-relaxed">{t.about.description1}</p>
