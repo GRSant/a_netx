@@ -148,6 +148,13 @@ const translations = {
       add: "Añadir",
       save: "Guardar Cambios",
       cancel: "Cancelar"
+    },
+    quienesSomos: {
+      title: "QUIÉNES",
+      highlight: "SOMOS",
+      description1: "Nextwave Marine es una empresa líder en el sector náutico, dedicada a proporcionar productos y servicios de la más alta calidad para embarcaciones de todo tipo.",
+      description2: "Nuestro equipo de profesionales cuenta con más de 20 años de experiencia en el sector, garantizando soluciones efectivas y un servicio personalizado para cada cliente.",
+      description3: "Somos distribuidores oficiales de las marcas más reconocidas del mercado náutico, ofreciendo garantía y servicio técnico especializado."
     }
   },
   en: {
@@ -259,6 +266,13 @@ const translations = {
       add: "Add",
       save: "Save Changes",
       cancel: "Cancel"
+    },
+    quienesSomos: {
+      title: "ABOUT",
+      highlight: "US",
+      description1: "Nextwave Marine is a leading company in the nautical sector, dedicated to providing the highest quality products and services for all types of vessels.",
+      description2: "Our team of professionals has more than 20 years of experience in the sector, guaranteeing effective solutions and personalized service for each client.",
+      description3: "We are official distributors of the most recognized brands in the nautical market, offering warranty and specialized technical service."
     }
   },
   de: {
@@ -370,6 +384,13 @@ const translations = {
       add: "Hinzufügen",
       save: "Änderungen Speichern",
       cancel: "Abbrechen"
+    },
+    quienesSomos: {
+      title: "ÜBER",
+      highlight: "UNS",
+      description1: "Nextwave Marine ist ein führendes Unternehmen im nautischen Sektor, das sich der Bereitstellung von Produkten und Dienstleistungen höchster Qualität für alle Arten von Schiffen widmet.",
+      description2: "Unser Team von Fachleuten verfügt über mehr als 20 Jahre Erfahrung in der Branche und garantiert effektive Lösungen und einen personalisierten Service für jeden Kunden.",
+      description3: "Wir sind offizielle Distributoren der bekanntesten Marken auf dem nautischen Markt und bieten Garantie und spezialisierten technischen Service."
     }
   },
   it: {
@@ -481,6 +502,13 @@ const translations = {
       add: "Aggiungi",
       save: "Salva Modifiche",
       cancel: "Annulla"
+    },
+    quienesSomos: {
+      title: "CHI",
+      highlight: "SIAMO",
+      description1: "Nextwave Marine è un'azienda leader nel settore nautico, dedicata a fornire prodotti e servizi della massima qualità per tutti i tipi di imbarcazioni.",
+      description2: "Il nostro team di professionisti ha più di 20 anni di esperienza nel settore, garantendo soluzioni efficaci e un servizio personalizzato per ogni cliente.",
+      description3: "Siamo distributori ufficiali dei marchi più riconosciuti del mercato nautico, offrendo garanzia e servizio tecnico specializzato."
     }
   }
 };
@@ -929,39 +957,52 @@ const AboutSection = () => {
   );
 };
 
-// Services Section
-const ServicesSection = () => {
+// Quienes Somos Section (replaces old Services cards)
+const QuienesSomosSection = () => {
   const { t } = useLanguage();
-  
-  const icons = [Ship, Wrench, Package, Radio, Shield, Anchor];
 
   return (
     <section id="services" className="py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="text-center mb-16">
-          <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.services.subtitle}</p>
+        <div className="text-center mb-12">
+          <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.nav.about}</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-            {t.services.title}{' '}
-            <span className="text-[#003399]">{t.services.highlight}</span>
+            {t.quienesSomos?.title || "QUIÉNES"}{' '}
+            <span className="text-[#003399]">{t.quienesSomos?.highlight || "SOMOS"}</span>
           </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">{t.services.description}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {t.services.items.map((service, index) => {
-            const IconComponent = icons[index];
-            return (
-              <div key={index} className="bg-white p-8 rounded-2xl hover:shadow-xl transition-all border border-gray-100 group">
-                <div className="w-14 h-14 bg-[#003399]/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#003399] transition-colors">
-                  <IconComponent className="text-[#003399] group-hover:text-white transition-colors" size={28} />
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-gray-900" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                  {service.title}
-                </h3>
-                <p className="text-gray-600">{service.description}</p>
-              </div>
-            );
-          })}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          {/* Image */}
+          <div className="rounded-2xl overflow-hidden shadow-xl">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/3b5wek1u_image.png" 
+              alt="Nextwave Marine Team" 
+              className="w-full h-96 object-cover"
+            />
+          </div>
+
+          {/* Text Content */}
+          <div className="space-y-6">
+            <p className="text-gray-700 text-lg leading-relaxed">
+              {t.quienesSomos?.description1 || "Nextwave Marine es una empresa líder en el sector náutico, dedicada a proporcionar productos y servicios de la más alta calidad para embarcaciones de todo tipo."}
+            </p>
+            <p className="text-gray-700 text-lg leading-relaxed">
+              {t.quienesSomos?.description2 || "Nuestro equipo de profesionales cuenta con más de 20 años de experiencia en el sector, garantizando soluciones efectivas y un servicio personalizado para cada cliente."}
+            </p>
+            <p className="text-gray-700 text-lg leading-relaxed">
+              {t.quienesSomos?.description3 || "Somos distribuidores oficiales de las marcas más reconocidas del mercado náutico, ofreciendo garantía y servicio técnico especializado."}
+            </p>
+            <div className="pt-4">
+              <a 
+                href="#contact" 
+                className="inline-flex items-center gap-2 px-8 py-3 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors"
+              >
+                {t.hero.cta2}
+                <ChevronRight size={20} />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2238,7 +2279,7 @@ const HomePage = () => {
       <Navigation />
       <HeroSection />
       <AboutSection />
-      <ServicesSection />
+      <QuienesSomosSection />
       <BrandsSection />
       <WorksSection />
       <ContactSection />
