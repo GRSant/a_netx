@@ -800,14 +800,28 @@ const AboutSection = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
-            <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.about.subtitle}</p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              {t.about.title}
+              {t.about.subtitle.toUpperCase()}
             </h2>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               {t.about.title2}{' '}
               <span className="text-[#003399]">{t.about.highlight}</span>
             </h2>
+            <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4 mt-6">{t.about.title}</p>
+            
+            {/* 3 Cuadros de marcas */}
+            <div className="grid grid-cols-3 gap-4 mb-8">
+              <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
+                <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>YAMAHA</span>
+              </div>
+              <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
+                <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>MERCURY</span>
+              </div>
+              <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center justify-center h-20 hover:shadow-md transition-shadow">
+                <span className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>GARMIN</span>
+              </div>
+            </div>
+
             <p className="text-gray-600 text-lg mb-6 leading-relaxed">{t.about.description1}</p>
             <p className="text-gray-600 text-lg mb-8 leading-relaxed">{t.about.description2}</p>
             <a href="#services" className="btn-primary-marine inline-flex items-center gap-2">
