@@ -2296,7 +2296,6 @@ const HomePage = () => {
       <HeroSection />
       <AboutSection />
       <QuienesSomosSection />
-      <BrandsSection />
       <WorksSection />
       <ContactSection />
       <Footer />
