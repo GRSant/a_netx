@@ -152,9 +152,11 @@ const translations = {
     quienesSomos: {
       title: "QUIÉNES",
       highlight: "SOMOS",
-      description1: "Nextwave Marine es una empresa líder en el sector náutico, dedicada a proporcionar productos y servicios de la más alta calidad para embarcaciones de todo tipo.",
-      description2: "Nuestro equipo de profesionales cuenta con más de 20 años de experiencia en el sector, garantizando soluciones efectivas y un servicio personalizado para cada cliente.",
-      description3: "Somos distribuidores oficiales de las marcas más reconocidas del mercado náutico, ofreciendo garantía y servicio técnico especializado."
+      description1: "En Next Wave Marine somos distribuidores oficiales de Seakeeper y Dockmate, marcas líderes en estabilización giroscópica y sistemas de control remoto para maniobras de atraque.",
+      description2: "Contamos con un equipo técnico de primer nivel, con la máxima cualificación y habilitación oficial en ambas firmas. Esta especialización nos permite desde el diseño técnico y la ejecución de instalaciones personalizadas, hasta la resolución experta de cualquier incidencia en sistemas instalados por los astilleros.",
+      description3: "Nos mueve la pasión por la náutica; tratamos cada proyecto con la dedicación y el cuidado que pondríamos en nuestro propio barco. Para ofrecer un servicio llave en mano, realizamos todos los trabajos complementarios de hidráulica, mecánica, electricidad y fibra necesarios para que la integración sea impecable.",
+      description4: "Estaremos encantados de visitar tu embarcación y diseñar un proyecto a tu medida.",
+      description5: "¡Contacta con nosotros y solicita tu presupuesto sin compromiso!"
     }
   },
   en: {
@@ -270,9 +272,11 @@ const translations = {
     quienesSomos: {
       title: "ABOUT",
       highlight: "US",
-      description1: "Nextwave Marine is a leading company in the nautical sector, dedicated to providing the highest quality products and services for all types of vessels.",
-      description2: "Our team of professionals has more than 20 years of experience in the sector, guaranteeing effective solutions and personalized service for each client.",
-      description3: "We are official distributors of the most recognized brands in the nautical market, offering warranty and specialized technical service."
+      description1: "At Next Wave Marine, we are official distributors of Seakeeper and Dockmate, leading brands in gyroscopic stabilization and remote control systems for docking maneuvers.",
+      description2: "We have a top-level technical team, with the highest qualification and official authorization in both brands. This specialization allows us to handle everything from technical design and execution of custom installations, to expert resolution of any issues in systems installed by shipyards.",
+      description3: "We are driven by our passion for nautical; we treat each project with the dedication and care we would put into our own boat. To offer a turnkey service, we carry out all complementary hydraulic, mechanical, electrical, and fiberglass work necessary for impeccable integration.",
+      description4: "We will be happy to visit your boat and design a project tailored to your needs.",
+      description5: "Contact us and request your no-obligation quote!"
     }
   },
   de: {
@@ -388,9 +392,11 @@ const translations = {
     quienesSomos: {
       title: "ÜBER",
       highlight: "UNS",
-      description1: "Nextwave Marine ist ein führendes Unternehmen im nautischen Sektor, das sich der Bereitstellung von Produkten und Dienstleistungen höchster Qualität für alle Arten von Schiffen widmet.",
-      description2: "Unser Team von Fachleuten verfügt über mehr als 20 Jahre Erfahrung in der Branche und garantiert effektive Lösungen und einen personalisierten Service für jeden Kunden.",
-      description3: "Wir sind offizielle Distributoren der bekanntesten Marken auf dem nautischen Markt und bieten Garantie und spezialisierten technischen Service."
+      description1: "Bei Next Wave Marine sind wir offizielle Distributoren von Seakeeper und Dockmate, führende Marken in gyroskopischer Stabilisierung und Fernsteuerungssystemen für Anlegemanöver.",
+      description2: "Wir verfügen über ein erstklassiges technisches Team mit höchster Qualifikation und offizieller Zulassung beider Marken. Diese Spezialisierung ermöglicht uns alles von der technischen Planung und Durchführung kundenspezifischer Installationen bis hin zur fachkundigen Lösung von Problemen bei von Werften installierten Systemen.",
+      description3: "Uns treibt die Leidenschaft für die Nautik an; wir behandeln jedes Projekt mit der Hingabe und Sorgfalt, die wir auch unserem eigenen Boot widmen würden. Um einen schlüsselfertigen Service zu bieten, führen wir alle ergänzenden Hydraulik-, Mechanik-, Elektro- und Glasfaserarbeiten durch, die für eine einwandfreie Integration erforderlich sind.",
+      description4: "Wir freuen uns, Ihr Boot zu besuchen und ein auf Ihre Bedürfnisse zugeschnittenes Projekt zu entwerfen.",
+      description5: "Kontaktieren Sie uns und fordern Sie Ihr unverbindliches Angebot an!"
     }
   },
   it: {
@@ -506,9 +512,11 @@ const translations = {
     quienesSomos: {
       title: "CHI",
       highlight: "SIAMO",
-      description1: "Nextwave Marine è un'azienda leader nel settore nautico, dedicata a fornire prodotti e servizi della massima qualità per tutti i tipi di imbarcazioni.",
-      description2: "Il nostro team di professionisti ha più di 20 anni di esperienza nel settore, garantendo soluzioni efficaci e un servizio personalizzato per ogni cliente.",
-      description3: "Siamo distributori ufficiali dei marchi più riconosciuti del mercato nautico, offrendo garanzia e servizio tecnico specializzato."
+      description1: "In Next Wave Marine siamo distributori ufficiali di Seakeeper e Dockmate, marchi leader nella stabilizzazione giroscopica e nei sistemi di controllo remoto per le manovre di ormeggio.",
+      description2: "Abbiamo un team tecnico di primo livello, con la massima qualificazione e abilitazione ufficiale in entrambi i marchi. Questa specializzazione ci permette di occuparci dalla progettazione tecnica e l'esecuzione di installazioni personalizzate, alla risoluzione esperta di qualsiasi problema nei sistemi installati dai cantieri navali.",
+      description3: "Ci muove la passione per la nautica; trattiamo ogni progetto con la dedizione e la cura che metteremmo nella nostra barca. Per offrire un servizio chiavi in mano, realizziamo tutti i lavori complementari di idraulica, meccanica, elettricità e fibra necessari per un'integrazione impeccabile.",
+      description4: "Saremo lieti di visitare la tua imbarcazione e progettare un progetto su misura per te.",
+      description5: "Contattaci e richiedi il tuo preventivo senza impegno!"
     }
   }
 };
@@ -983,15 +991,21 @@ const QuienesSomosSection = () => {
           </div>
 
           {/* Text Content */}
-          <div className="space-y-6">
+          <div className="space-y-5">
             <p className="text-gray-700 text-lg leading-relaxed">
-              {t.quienesSomos?.description1 || "Nextwave Marine es una empresa líder en el sector náutico, dedicada a proporcionar productos y servicios de la más alta calidad para embarcaciones de todo tipo."}
+              {t.quienesSomos?.description1}
             </p>
             <p className="text-gray-700 text-lg leading-relaxed">
-              {t.quienesSomos?.description2 || "Nuestro equipo de profesionales cuenta con más de 20 años de experiencia en el sector, garantizando soluciones efectivas y un servicio personalizado para cada cliente."}
+              {t.quienesSomos?.description2}
             </p>
             <p className="text-gray-700 text-lg leading-relaxed">
-              {t.quienesSomos?.description3 || "Somos distribuidores oficiales de las marcas más reconocidas del mercado náutico, ofreciendo garantía y servicio técnico especializado."}
+              {t.quienesSomos?.description3}
+            </p>
+            <p className="text-gray-700 text-lg leading-relaxed">
+              {t.quienesSomos?.description4}
+            </p>
+            <p className="text-gray-700 text-lg leading-relaxed font-semibold text-[#003399]">
+              {t.quienesSomos?.description5}
             </p>
             <div className="pt-4">
               <a 
