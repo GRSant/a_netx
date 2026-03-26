@@ -156,7 +156,8 @@ const translations = {
       description2: "Contamos con un equipo técnico de primer nivel, con la máxima cualificación y habilitación oficial en ambas firmas. Esta especialización nos permite desde el diseño técnico y la ejecución de instalaciones personalizadas, hasta la resolución experta de cualquier incidencia en sistemas instalados por los astilleros.",
       description3: "Nos mueve la pasión por la náutica; tratamos cada proyecto con la dedicación y el cuidado que pondríamos en nuestro propio barco. Para ofrecer un servicio llave en mano, realizamos todos los trabajos complementarios de hidráulica, mecánica, electricidad y fibra necesarios para que la integración sea impecable.",
       description4: "Estaremos encantados de visitar tu embarcación y diseñar un proyecto a tu medida.",
-      description5: "¡Contacta con nosotros y solicita tu presupuesto sin compromiso!"
+      description5: "¡Contacta con nosotros y solicita tu presupuesto sin compromiso!",
+      button: "Conózcanos mejor"
     }
   },
   en: {
@@ -276,7 +277,8 @@ const translations = {
       description2: "We have a top-level technical team, with the highest qualification and official authorization in both brands. This specialization allows us to handle everything from technical design and execution of custom installations, to expert resolution of any issues in systems installed by shipyards.",
       description3: "We are driven by our passion for nautical; we treat each project with the dedication and care we would put into our own boat. To offer a turnkey service, we carry out all complementary hydraulic, mechanical, electrical, and fiberglass work necessary for impeccable integration.",
       description4: "We will be happy to visit your boat and design a project tailored to your needs.",
-      description5: "Contact us and request your no-obligation quote!"
+      description5: "Contact us and request your no-obligation quote!",
+      button: "Get to know us better"
     }
   },
   de: {
@@ -396,7 +398,8 @@ const translations = {
       description2: "Wir verfügen über ein erstklassiges technisches Team mit höchster Qualifikation und offizieller Zulassung beider Marken. Diese Spezialisierung ermöglicht uns alles von der technischen Planung und Durchführung kundenspezifischer Installationen bis hin zur fachkundigen Lösung von Problemen bei von Werften installierten Systemen.",
       description3: "Uns treibt die Leidenschaft für die Nautik an; wir behandeln jedes Projekt mit der Hingabe und Sorgfalt, die wir auch unserem eigenen Boot widmen würden. Um einen schlüsselfertigen Service zu bieten, führen wir alle ergänzenden Hydraulik-, Mechanik-, Elektro- und Glasfaserarbeiten durch, die für eine einwandfreie Integration erforderlich sind.",
       description4: "Wir freuen uns, Ihr Boot zu besuchen und ein auf Ihre Bedürfnisse zugeschnittenes Projekt zu entwerfen.",
-      description5: "Kontaktieren Sie uns und fordern Sie Ihr unverbindliches Angebot an!"
+      description5: "Kontaktieren Sie uns und fordern Sie Ihr unverbindliches Angebot an!",
+      button: "Lernen Sie uns besser kennen"
     }
   },
   it: {
@@ -516,7 +519,8 @@ const translations = {
       description2: "Abbiamo un team tecnico di primo livello, con la massima qualificazione e abilitazione ufficiale in entrambi i marchi. Questa specializzazione ci permette di occuparci dalla progettazione tecnica e l'esecuzione di installazioni personalizzate, alla risoluzione esperta di qualsiasi problema nei sistemi installati dai cantieri navali.",
       description3: "Ci muove la passione per la nautica; trattiamo ogni progetto con la dedizione e la cura che metteremmo nella nostra barca. Per offrire un servizio chiavi in mano, realizziamo tutti i lavori complementari di idraulica, meccanica, elettricità e fibra necessari per un'integrazione impeccabile.",
       description4: "Saremo lieti di visitare la tua imbarcazione e progettare un progetto su misura per te.",
-      description5: "Contattaci e richiedi il tuo preventivo senza impegno!"
+      description5: "Contattaci e richiedi il tuo preventivo senza impegno!",
+      button: "Conoscici meglio"
     }
   }
 };
@@ -970,41 +974,39 @@ const QuienesSomosSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="services" className="py-24 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="text-center mb-12">
+    <section id="services" className="bg-gray-50">
+      <div className="flex flex-col lg:flex-row">
+        {/* Image - Full height on left */}
+        <div className="lg:w-1/2 h-[500px] lg:h-auto">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/wcfmu6xt_yate%20.jpg" 
+            alt="Nextwave Marine Yacht" 
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        {/* Text Content - Right side */}
+        <div className="lg:w-1/2 py-16 px-8 md:px-16 flex flex-col justify-center">
           <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.nav.about}</p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
             {t.quienesSomos?.title || "QUIÉNES"}{' '}
             <span className="text-[#003399]">{t.quienesSomos?.highlight || "SOMOS"}</span>
           </h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Image */}
-          <div className="rounded-2xl overflow-hidden shadow-xl">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/3b5wek1u_image.png" 
-              alt="Nextwave Marine Team" 
-              className="w-full h-96 object-cover"
-            />
-          </div>
-
-          {/* Text Content */}
-          <div className="space-y-5">
-            <p className="text-gray-700 text-lg leading-relaxed">
+          
+          <div className="space-y-4">
+            <p className="text-gray-700 text-base leading-relaxed">
               {t.quienesSomos?.description1}
             </p>
-            <p className="text-gray-700 text-lg leading-relaxed">
+            <p className="text-gray-700 text-base leading-relaxed">
               {t.quienesSomos?.description2}
             </p>
-            <p className="text-gray-700 text-lg leading-relaxed">
+            <p className="text-gray-700 text-base leading-relaxed">
               {t.quienesSomos?.description3}
             </p>
-            <p className="text-gray-700 text-lg leading-relaxed">
+            <p className="text-gray-700 text-base leading-relaxed">
               {t.quienesSomos?.description4}
             </p>
-            <p className="text-gray-700 text-lg leading-relaxed font-semibold text-[#003399]">
+            <p className="text-gray-700 text-base leading-relaxed font-semibold text-[#003399]">
               {t.quienesSomos?.description5}
             </p>
             <div className="pt-4">
@@ -1012,7 +1014,7 @@ const QuienesSomosSection = () => {
                 href="#contact" 
                 className="inline-flex items-center gap-2 px-8 py-3 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors"
               >
-                {t.hero.cta2}
+                {t.quienesSomos?.button || "Conózcanos mejor"}
                 <ChevronRight size={20} />
               </a>
             </div>
