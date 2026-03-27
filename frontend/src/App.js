@@ -236,6 +236,7 @@ const translations = {
       otherServices: "OTROS",
       otherServicesHighlight: "SERVICIOS",
       viewServices: "Ver Servicios",
+      comingSoon: "Próximamente",
       seaTrialTitle: "SOLICITE UNA PRUEBA DE MAR",
       seaTrialButton: "Solicitar",
       requestSeaTrial: "Solicitar Prueba de Mar"
@@ -461,6 +462,7 @@ const translations = {
       otherServices: "OTHER",
       otherServicesHighlight: "SERVICES",
       viewServices: "View Services",
+      comingSoon: "Coming Soon",
       seaTrialTitle: "REQUEST A SEA TRIAL",
       seaTrialButton: "Request",
       requestSeaTrial: "Request Sea Trial"
@@ -686,6 +688,7 @@ const translations = {
       otherServices: "ANDERE",
       otherServicesHighlight: "DIENSTLEISTUNGEN",
       viewServices: "Dienste anzeigen",
+      comingSoon: "Demnächst",
       seaTrialTitle: "PROBEFAHRT AUF SEE ANFRAGEN",
       seaTrialButton: "Anfragen",
       requestSeaTrial: "Probefahrt anfragen"
@@ -911,6 +914,7 @@ const translations = {
       otherServices: "ALTRI",
       otherServicesHighlight: "SERVIZI",
       viewServices: "Vedi Servizi",
+      comingSoon: "Prossimamente",
       seaTrialTitle: "RICHIEDI UNA PROVA IN MARE",
       seaTrialButton: "Richiedi",
       requestSeaTrial: "Richiedi Prova in Mare"
@@ -1405,17 +1409,27 @@ const AboutSection = () => {
       {/* Otras Marcas */}
       <div className="bg-white py-10">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            {/* Otras Marcas - Izquierda */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+            {/* Otros Servicios - Izquierda */}
             <div className="text-center">
-              <h3 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                {t.homepage.otherBrands} <span className="text-[#003399]">{t.homepage.otherBrandsHighlight}</span>
+              <h3 className="text-2xl md:text-3xl font-bold mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {t.homepage?.otherServices || "OTROS"} <span className="text-[#003399]">{t.homepage?.otherServicesHighlight || "SERVICIOS"}</span>
               </h3>
+              <button 
+                onClick={() => alert(t.homepage?.comingSoon || 'Próximamente')}
+                className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
+              >
+                {t.homepage?.viewServices || "Ver Servicios"}
+              </button>
+            </div>
+
+            {/* Opacmare - Centro */}
+            <div className="text-center">
               <div className="flex flex-col justify-center items-center gap-6">
                 <img 
                   src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/qmsqxsuy_logo%20opacmare.png" 
                   alt="Opacmare" 
-                  className="h-12 md:h-16 object-contain opacity-40 grayscale"
+                  className="h-16 md:h-20 object-contain opacity-40 grayscale"
                 />
                 <a 
                   href="https://www.opacmare.it" 
@@ -1428,22 +1442,17 @@ const AboutSection = () => {
               </div>
             </div>
 
-            {/* Otros Servicios - Derecha */}
+            {/* Otras Marcas - Derecha */}
             <div className="text-center">
-              <h3 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                {t.homepage?.otherServices || "OTROS"} <span className="text-[#003399]">{t.homepage?.otherServicesHighlight || "SERVICIOS"}</span>
+              <h3 className="text-2xl md:text-3xl font-bold mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {t.homepage.otherBrands} <span className="text-[#003399]">{t.homepage.otherBrandsHighlight}</span>
               </h3>
-              <div className="flex flex-col justify-center items-center gap-6">
-                <div className="h-12 md:h-16 flex items-center">
-                  <span className="text-gray-400 text-lg">Próximamente</span>
-                </div>
-                <Link 
-                  to="/otros-servicios"
-                  className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
-                >
-                  {t.homepage?.viewServices || "Ver Servicios"}
-                </Link>
-              </div>
+              <button 
+                onClick={() => alert(t.homepage?.comingSoon || 'Próximamente')}
+                className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
+              >
+                {t.homepage?.viewServices || "Ver Servicios"}
+              </button>
             </div>
           </div>
         </div>
