@@ -1925,8 +1925,20 @@ const WorksSection = () => {
 
 // Simple Work Card (no delete/edit buttons - for homepage)
 const WorkCardSimple = ({ work }) => {
+  const { language } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const images = work.images || [];
+  
+  // Get translated content based on current language
+  const getTranslatedField = (field) => {
+    if (work.translations && work.translations[language] && work.translations[language][field]) {
+      return work.translations[language][field];
+    }
+    return work[field];
+  };
+  
+  const displayTitle = getTranslatedField('title');
+  const displayDescription = getTranslatedField('description');
 
   return (
     <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
@@ -1937,7 +1949,7 @@ const WorkCardSimple = ({ work }) => {
               <img
                 key={idx}
                 src={img}
-                alt={`${work.title} - ${idx + 1}`}
+                alt={`${displayTitle} - ${idx + 1}`}
                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
                   idx === currentIndex ? 'opacity-100' : 'opacity-0'
                 }`}
@@ -1982,11 +1994,11 @@ const WorkCardSimple = ({ work }) => {
           <Calendar size={14} />
           {work.date}
         </div>
-        {work.title && (
-          <h4 className="font-bold text-gray-800 mb-3">{work.title}</h4>
+        {displayTitle && (
+          <h4 className="font-bold text-gray-800 mb-3">{displayTitle}</h4>
         )}
         <div className="bg-gray-50 rounded-lg p-4 min-h-[80px]">
-          <p className="text-gray-700 text-sm leading-relaxed">{work.description}</p>
+          <p className="text-gray-700 text-sm leading-relaxed">{displayDescription}</p>
         </div>
       </div>
     </div>
@@ -2216,8 +2228,20 @@ const CodeModal = ({ onSuccess, onClose, adminCode }) => {
 
 // Work Card Component
 const WorkCard = ({ work, onDelete, onEdit }) => {
+  const { language } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const images = work.images || [];
+  
+  // Get translated content based on current language
+  const getTranslatedField = (field) => {
+    if (work.translations && work.translations[language] && work.translations[language][field]) {
+      return work.translations[language][field];
+    }
+    return work[field];
+  };
+  
+  const displayTitle = getTranslatedField('title');
+  const displayDescription = getTranslatedField('description');
 
   return (
     <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
@@ -2229,7 +2253,7 @@ const WorkCard = ({ work, onDelete, onEdit }) => {
               <img
                 key={idx}
                 src={img}
-                alt={`${work.title} - ${idx + 1}`}
+                alt={`${displayTitle} - ${idx + 1}`}
                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
                   idx === currentIndex ? 'opacity-100' : 'opacity-0'
                 }`}
@@ -2289,13 +2313,13 @@ const WorkCard = ({ work, onDelete, onEdit }) => {
         </div>
         
         {/* Title */}
-        {work.title && (
-          <h4 className="font-bold text-gray-800 mb-3">{work.title}</h4>
+        {displayTitle && (
+          <h4 className="font-bold text-gray-800 mb-3">{displayTitle}</h4>
         )}
         
         {/* Description Box */}
         <div className="bg-gray-50 rounded-lg p-4 min-h-[80px]">
-          <p className="text-gray-700 text-sm leading-relaxed">{work.description}</p>
+          <p className="text-gray-700 text-sm leading-relaxed">{displayDescription}</p>
         </div>
       </div>
     </div>

@@ -7,12 +7,13 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List, Optional
+from typing import List, Optional, Dict
 import uuid
 from datetime import datetime, timezone
 import base64
 import hashlib
 import jwt
+import asyncio
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -78,6 +79,8 @@ class Work(BaseModel):
     images: List[str] = []
     date: str
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    # Translations stored as dict: {"es": {"title": "...", "description": "..."}, "en": {...}, ...}
+    translations: Dict[str, Dict[str, str]] = Field(default_factory=dict)
 
 
 class WorkCreate(BaseModel):
@@ -85,6 +88,7 @@ class WorkCreate(BaseModel):
     description: str = Field(..., min_length=1, max_length=500)
     images: List[str] = Field(default=[], max_length=5)
     date: str
+    source_language: str = "es"  # Language of the input text
 
 
 class WorkUpdate(BaseModel):
@@ -92,6 +96,7 @@ class WorkUpdate(BaseModel):
     description: str = Field(..., min_length=1, max_length=500)
     images: List[str] = Field(default=[], max_length=5)
     date: str
+    source_language: str = "es"
 
 
 # Helper functions
@@ -113,6 +118,66 @@ def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
         raise HTTPException(status_code=401, detail="Token expirado")
     except jwt.InvalidTokenError:
         raise HTTPException(status_code=401, detail="Token inválido")
+
+
+# Translation function using Emergent LLM
+async def translate_text(title: str, description: str, source_lang: str) -> Dict[str, Dict[str, str]]:
+    """Translate title and description to all 4 languages"""
+    try:
+        from emergentintegrations.llm.chat import LlmChat, UserMessage
+        
+        api_key = os.environ.get('EMERGENT_LLM_KEY')
+        if not api_key:
+            logging.warning("EMERGENT_LLM_KEY not found, skipping translation")
+            return {}
+        
+        languages = {
+            "es": "Spanish",
+            "en": "English", 
+            "de": "German",
+            "it": "Italian"
+        }
+        
+        translations = {}
+        
+        # Get target languages (exclude source)
+        target_langs = [lang for lang in languages.keys() if lang != source_lang]
+        
+        # Store source language as-is
+        translations[source_lang] = {"title": title, "description": description}
+        
+        # Translate to each target language
+        for target_lang in target_langs:
+            try:
+                chat = LlmChat(
+                    api_key=api_key,
+                    session_id=f"translate_{uuid.uuid4()}",
+                    system_message=f"You are a professional translator. Translate the following text from {languages[source_lang]} to {languages[target_lang]}. Return ONLY the translated text, nothing else. Keep the same tone and style."
+                ).with_model("openai", "gpt-4.1-mini")
+                
+                # Translate title
+                title_msg = UserMessage(text=f"Translate this title: {title}")
+                translated_title = await chat.send_message(title_msg)
+                
+                # Translate description
+                desc_msg = UserMessage(text=f"Translate this description: {description}")
+                translated_desc = await chat.send_message(desc_msg)
+                
+                translations[target_lang] = {
+                    "title": translated_title.strip(),
+                    "description": translated_desc.strip()
+                }
+                
+            except Exception as e:
+                logging.error(f"Error translating to {target_lang}: {e}")
+                # Fallback to original text
+                translations[target_lang] = {"title": title, "description": description}
+        
+        return translations
+        
+    except Exception as e:
+        logging.error(f"Translation error: {e}")
+        return {}
 
 
 # Routes
@@ -173,6 +238,17 @@ async def create_work(input: WorkCreate):
         if len(work_dict['images']) > 5:
             work_dict['images'] = work_dict['images'][:5]
         
+        # Remove source_language from work_dict as it's not part of Work model
+        source_lang = work_dict.pop('source_language', 'es')
+        
+        # Translate title and description to all languages
+        translations = await translate_text(
+            work_dict['title'], 
+            work_dict['description'], 
+            source_lang
+        )
+        work_dict['translations'] = translations
+        
         work_obj = Work(**work_dict)
         
         doc = work_obj.model_dump()
@@ -196,13 +272,24 @@ async def update_work(work_id: str, input: WorkUpdate):
         
         images = input.images[:5] if len(input.images) > 5 else input.images
         
+        # Get source language
+        source_lang = input.source_language if hasattr(input, 'source_language') else 'es'
+        
+        # Translate title and description to all languages
+        translations = await translate_text(
+            input.title, 
+            input.description, 
+            source_lang
+        )
+        
         await db.works.update_one(
             {"id": work_id},
             {"$set": {
                 "title": input.title,
                 "description": input.description,
                 "images": images,
-                "date": input.date
+                "date": input.date,
+                "translations": translations
             }}
         )
         
