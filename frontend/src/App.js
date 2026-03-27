@@ -27,6 +27,7 @@ import {
   Calendar,
   Instagram,
   Facebook,
+  Youtube,
   Globe,
   Users,
   Briefcase,
@@ -2198,6 +2199,9 @@ const Footer = () => {
               <a href="https://facebook.com/mextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
                 <Facebook size={20} />
               </a>
+              <a href="https://youtube.com/@nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
+                <Youtube size={20} />
+              </a>
             </div>
           </div>
 
@@ -2599,6 +2603,9 @@ const PruebaMarPage = () => {
                 </a>
                 <a href="https://facebook.com/nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
                   <Facebook size={20} />
+                </a>
+                <a href="https://youtube.com/@nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
+                  <Youtube size={20} />
                 </a>
               </div>
             </div>
