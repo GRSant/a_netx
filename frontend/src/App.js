@@ -930,9 +930,9 @@ const AboutSection = () => {
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Seakeeper video thumbnail with overlay */}
-                <a href="https://www.youtube.com/watch?v=Yd2eCHPF2Xw" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                <a href="https://www.youtube.com/watch?v=hFl7v7s4w24" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
                   <img 
-                    src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/bex5osg4_image.png" 
+                    src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1ykbjaxq_image.png" 
                     alt="Seakeeper Video" 
                     className="w-full h-full object-cover"
                   />
@@ -2188,8 +2188,8 @@ const Footer = () => {
             <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.footer.company}</h4>
             <ul className="space-y-2">
               <li><button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button></li>
-              <li><Link to="/politica-privacidad" className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</Link></li>
-              <li><Link to="/politica-cookies" className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</Link></li>
+              <li><button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</button></li>
+              <li><button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button></li>
             </ul>
             <div className="flex gap-4 mt-6">
               <a href="https://instagram.com/mextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
@@ -2425,6 +2425,203 @@ const AvisoLegalModal = () => {
               <p className="text-gray-600 leading-relaxed">
                 Las presentes condiciones se rigen por la legislación española. Para cualquier controversia que pudiera derivarse
                 del acceso o uso de este sitio web, las partes se someten a los Juzgados y Tribunales de Palma de Mallorca.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Política de Privacidad Modal
+const PrivacidadModal = () => {
+  const { activeModal, closeModal } = useLegalModal();
+  
+  if (activeModal !== 'privacidad') return null;
+  
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeModal} />
+      <div className="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden">
+        {/* Header */}
+        <div className="bg-[#003399] text-white p-6 flex justify-between items-center">
+          <h2 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            POLÍTICA DE PRIVACIDAD
+          </h2>
+          <button 
+            onClick={closeModal}
+            className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+          >
+            <X size={24} />
+          </button>
+        </div>
+        
+        {/* Content */}
+        <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(85vh-100px)]">
+          <div className="space-y-6">
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">1. Responsable del Tratamiento</h3>
+              <div className="bg-gray-50 rounded-xl p-4 space-y-2">
+                <p><strong>Empresa:</strong> NextWave Marine SL</p>
+                <p><strong>CIF:</strong> B26952044</p>
+                <p><strong>Dirección:</strong> Son Puig 19, Palma (07011), Illes Balears, España</p>
+                <p><strong>Teléfono:</strong> <a href="tel:+34600956792" className="text-[#15BABD] hover:underline">+34 600 95 67 92</a></p>
+                <p><strong>Correo electrónico:</strong> <a href="mailto:jaime@nextwave-marine.com" className="text-[#15BABD] hover:underline">jaime@nextwave-marine.com</a></p>
+              </div>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">2. Finalidad del Tratamiento</h3>
+              <p className="text-gray-600 leading-relaxed mb-3">
+                En NextWave Marine SL tratamos la información que nos facilitan las personas interesadas con los siguientes fines:
+              </p>
+              <ul className="list-disc list-inside text-gray-600 space-y-1">
+                <li>Gestionar las consultas realizadas a través del formulario de contacto</li>
+                <li>Enviar información comercial sobre nuestros productos y servicios (con consentimiento previo)</li>
+                <li>Gestionar las solicitudes de pruebas de mar</li>
+                <li>Mantener la relación comercial con nuestros clientes</li>
+              </ul>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">3. Legitimación</h3>
+              <p className="text-gray-600 leading-relaxed">
+                La base legal para el tratamiento de sus datos es el consentimiento del interesado y/o la ejecución de un contrato
+                o relación precontractual. La oferta prospectiva de productos y servicios está basada en el consentimiento que se le solicita.
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">4. Conservación de Datos</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Los datos personales proporcionados se conservarán mientras se mantenga la relación comercial o durante los años
+                necesarios para cumplir con las obligaciones legales. Cuando ya no sean necesarios para tal fin, se suprimirán
+                con medidas de seguridad adecuadas.
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">5. Destinatarios</h3>
+              <p className="text-gray-600 leading-relaxed">
+                No se cederán datos a terceros, salvo obligación legal o para la prestación del servicio contratado
+                (como empresas de transporte o entidades financieras).
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">6. Derechos del Usuario</h3>
+              <p className="text-gray-600 leading-relaxed mb-3">
+                Puede ejercer los siguientes derechos:
+              </p>
+              <ul className="list-disc list-inside text-gray-600 space-y-1">
+                <li><strong>Acceso:</strong> conocer qué datos personales tratamos</li>
+                <li><strong>Rectificación:</strong> modificar datos inexactos</li>
+                <li><strong>Supresión:</strong> solicitar la eliminación de sus datos</li>
+                <li><strong>Oposición:</strong> oponerse al tratamiento de sus datos</li>
+                <li><strong>Portabilidad:</strong> recibir sus datos en formato estructurado</li>
+                <li><strong>Limitación:</strong> solicitar la limitación del tratamiento</li>
+              </ul>
+              <p className="text-gray-600 leading-relaxed mt-3">
+                Para ejercer estos derechos, puede contactar con nosotros en <a href="mailto:jaime@nextwave-marine.com" className="text-[#15BABD] hover:underline">jaime@nextwave-marine.com</a>
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Política de Cookies Modal
+const CookiesModal = () => {
+  const { activeModal, closeModal } = useLegalModal();
+  
+  if (activeModal !== 'cookies') return null;
+  
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeModal} />
+      <div className="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden">
+        {/* Header */}
+        <div className="bg-[#003399] text-white p-6 flex justify-between items-center">
+          <h2 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            POLÍTICA DE COOKIES
+          </h2>
+          <button 
+            onClick={closeModal}
+            className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+          >
+            <X size={24} />
+          </button>
+        </div>
+        
+        {/* Content */}
+        <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(85vh-100px)]">
+          <div className="space-y-6">
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">1. ¿Qué son las Cookies?</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Las cookies son pequeños archivos de texto que se almacenan en su dispositivo cuando visita nuestro sitio web.
+                Nos permiten recordar sus preferencias y mejorar su experiencia de navegación.
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">2. Responsable</h3>
+              <div className="bg-gray-50 rounded-xl p-4 space-y-2">
+                <p><strong>Empresa:</strong> NextWave Marine SL</p>
+                <p><strong>CIF:</strong> B26952044</p>
+                <p><strong>Dirección:</strong> Son Puig 19, Palma (07011), Illes Balears, España</p>
+                <p><strong>Correo electrónico:</strong> <a href="mailto:jaime@nextwave-marine.com" className="text-[#15BABD] hover:underline">jaime@nextwave-marine.com</a></p>
+              </div>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">3. Tipos de Cookies que Utilizamos</h3>
+              <div className="space-y-4">
+                <div className="bg-gray-50 rounded-xl p-4">
+                  <h4 className="font-semibold text-[#003399] mb-2">Cookies Técnicas (Necesarias)</h4>
+                  <p className="text-gray-600 text-sm">Son esenciales para el funcionamiento del sitio web. Permiten navegar por la página y utilizar sus funciones básicas.</p>
+                </div>
+                <div className="bg-gray-50 rounded-xl p-4">
+                  <h4 className="font-semibold text-[#003399] mb-2">Cookies de Preferencias</h4>
+                  <p className="text-gray-600 text-sm">Permiten recordar información para que el usuario acceda al servicio con características que pueden diferenciar su experiencia, como el idioma.</p>
+                </div>
+                <div className="bg-gray-50 rounded-xl p-4">
+                  <h4 className="font-semibold text-[#003399] mb-2">Cookies Analíticas</h4>
+                  <p className="text-gray-600 text-sm">Permiten el seguimiento y análisis del comportamiento de los usuarios en el sitio web para mejorar nuestros servicios.</p>
+                </div>
+              </div>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">4. Gestión de Cookies</h3>
+              <p className="text-gray-600 leading-relaxed mb-3">
+                Puede configurar su navegador para aceptar o rechazar todas las cookies, o para que le notifique cuando se envía una cookie.
+                Los procedimientos para bloquear y eliminar cookies pueden diferir de un navegador a otro:
+              </p>
+              <ul className="list-disc list-inside text-gray-600 space-y-1">
+                <li><strong>Chrome:</strong> Configuración → Privacidad y seguridad → Cookies</li>
+                <li><strong>Firefox:</strong> Opciones → Privacidad y seguridad → Cookies</li>
+                <li><strong>Safari:</strong> Preferencias → Privacidad → Cookies</li>
+                <li><strong>Edge:</strong> Configuración → Cookies y permisos del sitio</li>
+              </ul>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">5. Actualización de la Política</h3>
+              <p className="text-gray-600 leading-relaxed">
+                NextWave Marine SL puede modificar esta Política de Cookies en función de exigencias legislativas, reglamentarias,
+                o con la finalidad de adaptar dicha política a las instrucciones dictadas por la Agencia Española de Protección de Datos.
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">6. Contacto</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Para cualquier duda sobre esta Política de Cookies, puede contactarnos en{' '}
+                <a href="mailto:jaime@nextwave-marine.com" className="text-[#15BABD] hover:underline">jaime@nextwave-marine.com</a>
               </p>
             </section>
           </div>
@@ -2698,8 +2895,8 @@ const PruebaMarPage = () => {
               <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>COMPAÑÍA</h4>
               <ul className="space-y-2">
                 <li><button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">Aviso Legal</button></li>
-                <li><Link to="/politica-privacidad" className="text-blue-200 hover:text-white transition-colors">Política de Privacidad</Link></li>
-                <li><Link to="/politica-cookies" className="text-blue-200 hover:text-white transition-colors">Política de Cookies</Link></li>
+                <li><button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">Política de Privacidad</button></li>
+                <li><button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">Política de Cookies</button></li>
               </ul>
               <div className="flex gap-4 mt-6">
                 <a href="https://instagram.com/nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
@@ -2831,11 +3028,11 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/trabajos" element={<WorksPage />} />
                 <Route path="/prueba-de-mar" element={<PruebaMarPage />} />
-                <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
-                <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
               </Routes>
               <CookieBanner />
               <AvisoLegalModal />
+              <PrivacidadModal />
+              <CookiesModal />
             </BrowserRouter>
           </LegalModalProvider>
         </AuthProvider>
