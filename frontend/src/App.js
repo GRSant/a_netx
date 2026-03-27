@@ -964,30 +964,30 @@ const AboutSection = () => {
               <p className="text-sm text-blue-200 mt-2">Excelente relación coste-calidad</p>
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* Prueba de Mar Section */}
-          <div className="flex justify-center mb-12 mt-8">
-            <div className="flex gap-8 items-center max-w-4xl bg-gray-50 rounded-2xl overflow-hidden">
-              <div className="w-1/2">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/3b5wek1u_image.png" 
-                  alt="Prueba de Mar Seakeeper" 
-                  className="w-full h-64 object-cover"
-                />
-              </div>
-              <div className="w-1/2 p-8 text-left">
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#003399] mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                  SOLICITE UNA PRUEBA DE MAR
-                </h3>
-                <a href="#contact" className="px-8 py-3 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300 inline-block">
-                  Solicitar
-                </a>
-              </div>
-            </div>
-          </div>
+      {/* Prueba de Mar Section - Full Width */}
+      <div className="relative w-full h-80 md:h-96">
+        <img 
+          src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/3b5wek1u_image.png" 
+          alt="Prueba de Mar Seakeeper" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-[#003399]/60 flex flex-col items-center justify-center">
+          <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-8 text-center px-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            SOLICITE UNA PRUEBA DE MAR
+          </h3>
+          <a href="#contact" className="px-10 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-colors duration-300 inline-block">
+            Solicitar
+          </a>
+        </div>
+      </div>
 
+      <div className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
           {/* Contador - 4 cuadros en línea */}
-          <div className="grid grid-cols-4 gap-6 max-w-4xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
             <div className="bg-gray-50 rounded-2xl p-6 text-center">
               <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                 <AnimatedCounter end={20} prefix="+" />
