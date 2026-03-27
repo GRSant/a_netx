@@ -1978,10 +1978,13 @@ const WorkCardSimple = ({ work }) => {
         )}
       </div>
       <div className="p-5">
-        <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+        <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
           <Calendar size={14} />
           {work.date}
         </div>
+        {work.title && (
+          <h4 className="font-bold text-gray-800 mb-3">{work.title}</h4>
+        )}
         <div className="bg-gray-50 rounded-lg p-4 min-h-[80px]">
           <p className="text-gray-700 text-sm leading-relaxed">{work.description}</p>
         </div>
@@ -2280,10 +2283,15 @@ const WorkCard = ({ work, onDelete, onEdit }) => {
       {/* Info Section */}
       <div className="p-5">
         {/* Date */}
-        <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+        <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
           <Calendar size={14} />
           {work.date}
         </div>
+        
+        {/* Title */}
+        {work.title && (
+          <h4 className="font-bold text-gray-800 mb-3">{work.title}</h4>
+        )}
         
         {/* Description Box */}
         <div className="bg-gray-50 rounded-lg p-4 min-h-[80px]">
@@ -2296,7 +2304,8 @@ const WorkCard = ({ work, onDelete, onEdit }) => {
 
 // Simple Work Modal (Add/Edit)
 const SimpleWorkModal = ({ work, onClose, onSuccess }) => {
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
+  const [title, setTitle] = useState(work?.title || '');
   const [description, setDescription] = useState(work?.description || '');
   const [date, setDate] = useState(work?.date || new Date().toISOString().split('T')[0]);
   const [images, setImages] = useState(work?.images || []);
@@ -2342,7 +2351,7 @@ const SimpleWorkModal = ({ work, onClose, onSuccess }) => {
     try {
       const token = localStorage.getItem('mextwave_token');
       const payload = { 
-        title: description.substring(0, 50) || 'Trabajo', 
+        title: title || 'Trabajo', 
         description, 
         date, 
         images 
@@ -2363,7 +2372,7 @@ const SimpleWorkModal = ({ work, onClose, onSuccess }) => {
       // Try without auth header
       try {
         const payload = { 
-          title: description.substring(0, 50) || 'Trabajo', 
+          title: title || 'Trabajo', 
           description, 
           date, 
           images 
@@ -2383,10 +2392,10 @@ const SimpleWorkModal = ({ work, onClose, onSuccess }) => {
   };
 
   const labels = {
-    es: { title: work ? 'EDITAR TRABAJO' : 'AÑADIR TRABAJO', date: 'Fecha', desc: 'Detalle del trabajo', images: 'Imágenes (máx. 5, cuadradas)', cancel: 'Cancelar', save: 'Guardar' },
-    en: { title: work ? 'EDIT WORK' : 'ADD WORK', date: 'Date', desc: 'Work details', images: 'Images (max. 5, square)', cancel: 'Cancel', save: 'Save' },
-    de: { title: work ? 'ARBEIT BEARBEITEN' : 'ARBEIT HINZUFÜGEN', date: 'Datum', desc: 'Arbeitsdetails', images: 'Bilder (max. 5, quadratisch)', cancel: 'Abbrechen', save: 'Speichern' },
-    it: { title: work ? 'MODIFICA LAVORO' : 'AGGIUNGI LAVORO', date: 'Data', desc: 'Dettagli del lavoro', images: 'Immagini (max. 5, quadrate)', cancel: 'Annulla', save: 'Salva' }
+    es: { modalTitle: work ? 'EDITAR TRABAJO' : 'AÑADIR TRABAJO', date: 'Fecha', workTitle: 'Título (máx. 100 caracteres)', desc: 'Descripción (máx. 500 caracteres)', images: 'Imágenes (máx. 5, cuadradas)', cancel: 'Cancelar', save: 'Guardar' },
+    en: { modalTitle: work ? 'EDIT WORK' : 'ADD WORK', date: 'Date', workTitle: 'Title (max. 100 characters)', desc: 'Description (max. 500 characters)', images: 'Images (max. 5, square)', cancel: 'Cancel', save: 'Save' },
+    de: { modalTitle: work ? 'ARBEIT BEARBEITEN' : 'ARBEIT HINZUFÜGEN', date: 'Datum', workTitle: 'Titel (max. 100 Zeichen)', desc: 'Beschreibung (max. 500 Zeichen)', images: 'Bilder (max. 5, quadratisch)', cancel: 'Abbrechen', save: 'Speichern' },
+    it: { modalTitle: work ? 'MODIFICA LAVORO' : 'AGGIUNGI LAVORO', date: 'Data', workTitle: 'Titolo (max. 100 caratteri)', desc: 'Descrizione (max. 500 caratteri)', images: 'Immagini (max. 5, quadrate)', cancel: 'Annulla', save: 'Salva' }
   };
   const l = labels[language] || labels.en;
 
@@ -2394,7 +2403,7 @@ const SimpleWorkModal = ({ work, onClose, onSuccess }) => {
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl p-8 max-w-lg w-full shadow-2xl my-8">
         <h3 className="text-2xl font-bold mb-6 text-center" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-          {l.title}
+          {l.modalTitle}
         </h3>
         
         <form onSubmit={handleSubmit}>
@@ -2452,17 +2461,34 @@ const SimpleWorkModal = ({ work, onClose, onSuccess }) => {
               />
             </div>
 
+            {/* Title */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{l.workTitle}</label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value.slice(0, 100))}
+                className="form-input-marine"
+                maxLength={100}
+                placeholder={language === 'es' ? 'Título del trabajo...' : 'Work title...'}
+                required
+              />
+              <p className="text-xs text-gray-400 mt-1 text-right">{title.length}/100</p>
+            </div>
+
             {/* Description */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">{l.desc}</label>
               <textarea
                 value={description}
-                onChange={(e) => setDescription(e.target.value)}
+                onChange={(e) => setDescription(e.target.value.slice(0, 500))}
                 className="form-input-marine resize-none"
                 rows={3}
+                maxLength={500}
                 placeholder={language === 'es' ? 'Breve descripción del trabajo...' : 'Brief work description...'}
                 required
               />
+              <p className="text-xs text-gray-400 mt-1 text-right">{description.length}/500</p>
             </div>
 
             <div className="flex gap-4 pt-2">

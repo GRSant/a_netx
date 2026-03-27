@@ -81,15 +81,15 @@ class Work(BaseModel):
 
 
 class WorkCreate(BaseModel):
-    title: str = Field(..., min_length=1, max_length=200)
-    description: str = Field(..., min_length=1, max_length=2000)
+    title: str = Field(..., min_length=1, max_length=100)
+    description: str = Field(..., min_length=1, max_length=500)
     images: List[str] = Field(default=[], max_length=5)
     date: str
 
 
 class WorkUpdate(BaseModel):
-    title: str = Field(..., min_length=1, max_length=200)
-    description: str = Field(..., min_length=1, max_length=2000)
+    title: str = Field(..., min_length=1, max_length=100)
+    description: str = Field(..., min_length=1, max_length=500)
     images: List[str] = Field(default=[], max_length=5)
     date: str
 
