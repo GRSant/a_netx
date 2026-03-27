@@ -984,38 +984,6 @@ const AboutSection = () => {
           </Link>
         </div>
       </div>
-
-      <div className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          {/* Contador - 4 cuadros en línea */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            <div className="bg-gray-50 rounded-2xl p-6 text-center">
-              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                <AnimatedCounter end={20} prefix="+" />
-              </div>
-              <div className="text-gray-600 font-medium text-sm">Años de Experiencia</div>
-            </div>
-            <div className="bg-gray-50 rounded-2xl p-6 text-center">
-              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                <AnimatedCounter end={500} prefix="+" />
-              </div>
-              <div className="text-gray-600 font-medium text-sm">Proyectos Completados</div>
-            </div>
-            <div className="bg-gray-50 rounded-2xl p-6 text-center">
-              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                <AnimatedCounter end={300} prefix="+" />
-              </div>
-              <div className="text-gray-600 font-medium text-sm">Clientes Satisfechos</div>
-            </div>
-            <div className="bg-gray-50 rounded-2xl p-6 text-center">
-              <div className="text-4xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                <AnimatedCounter end={15} />
-              </div>
-              <div className="text-gray-600 font-medium text-sm">Marcas Asociadas</div>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
   );
 };
