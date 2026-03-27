@@ -909,7 +909,7 @@ const AboutSection = () => {
                     alt="Dockmate Video" 
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-black/0 flex items-center justify-center">
                     <span className="text-white text-xl font-semibold flex items-center gap-2 drop-shadow-lg">
                       Ver video
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -932,11 +932,11 @@ const AboutSection = () => {
                 {/* Seakeeper video thumbnail with overlay */}
                 <a href="https://www.youtube.com/watch?v=hFl7v7s4w24" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
                   <img 
-                    src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1ykbjaxq_image.png" 
+                    src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ekozjao_foto%20seakeeper.jpg" 
                     alt="Seakeeper Video" 
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-black/0 flex items-center justify-center">
                     <span className="text-white text-xl font-semibold flex items-center gap-2 drop-shadow-lg">
                       Ver video
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
