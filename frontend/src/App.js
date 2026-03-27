@@ -896,9 +896,9 @@ const AboutSection = () => {
           
           {/* 2 Cuadros de marcas - centrados */}
           <div className="flex justify-center mb-10 w-full">
-            <div className="flex flex-col md:flex-row gap-10 md:gap-16 justify-center items-center">
+            <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-center items-stretch">
               {/* Dockmate */}
-              <div className="flex flex-col items-center justify-center">
+              <div className="flex flex-col items-center justify-start md:pr-10">
                 <div className="flex items-center justify-center h-28 md:h-36 w-72 md:w-96">
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
@@ -912,8 +912,15 @@ const AboutSection = () => {
                   Productos
                 </a>
               </div>
+              
+              {/* Línea separadora vertical */}
+              <div className="hidden md:block w-px bg-[#003399] self-stretch mx-6"></div>
+              
+              {/* Línea separadora horizontal en móvil */}
+              <div className="md:hidden w-48 h-px bg-[#003399] my-6"></div>
+              
               {/* Seakeeper */}
-              <div className="flex flex-col items-center justify-center">
+              <div className="flex flex-col items-center justify-start md:pl-10">
                 <div className="flex items-center justify-center h-28 md:h-36 w-72 md:w-96">
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
