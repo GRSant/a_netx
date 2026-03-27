@@ -214,9 +214,9 @@ const translations = {
       member1Name: "Jaime Capell",
       member1Role: "Responsable de Ventas",
       member1Bio: "Ingeniero Mecánico y experto en estructuras e instalaciones industriales. Es también Capitán de Yate y un apasionado del mar y de los barcos. Lleva más de 40 años trabajando en la venta de proyectos y productos técnicos. Después de seguir el proyecto de lanzamiento de Seakeeper en EE.UU. en 2008, cuando se fue a vivir a Mallorca decidió montar una de los primeros SK2 en su propio barco y posteriormente Juan le convenció para unirse al equipo de BCS como responsable de ventas y ayudar así a la consolidación de la empresa y a la expansión de Seakeeper, Opacmare y Dockmate en las Islas Baleares y el resto de España.",
-      member2Name: "Elena García",
-      member2Role: "Directora Comercial",
-      member2Bio: "Elena aporta su amplia experiencia en relaciones comerciales y atención al cliente. Su profundo conocimiento del mercado náutico mediterráneo y su enfoque personalizado garantizan que cada cliente reciba la solución perfecta para su embarcación.",
+      member2Name: "Miriam Cirella",
+      member2Role: "Coordinadora y Administración",
+      member2Bio: "Miriam lleva muchos años navegando y desde hace unos cuantos, se dedica al mundo náutico a nivel profesional, donde ha descubierto una pasión que no deja de crecer. Lo que empezó como una oportunidad se ha convertido en una vocación que vive con entusiasmo día a día. Graduada en Economía, combina su afinidad por los números con una gran capacidad de organización y planificación. Le gusta tener todo bajo control y encontrar el equilibrio perfecto en cada detalle. En el día a día, es quien hace que todo fluya: agenda, tiempos y coordinación. Como un auténtico Seakeeper, aporta estabilidad al equipo y garantiza que todo funcione como un reloj suizo. Su objetivo es claro: cuidar cada detalle y asegurar una experiencia impecable y una satisfacción máxima de nuestros clientes.",
       member3Name: "Miguel Fernández",
       member3Role: "Director Técnico",
       member3Bio: "Ingeniero naval con certificaciones oficiales de Seakeeper y Dockmate, Miguel dirige nuestro equipo técnico. Su experiencia en instalaciones complejas y resolución de problemas lo convierte en un referente en el sector."
@@ -435,9 +435,9 @@ const translations = {
       member1Name: "Jaime Capell",
       member1Role: "Sales Manager",
       member1Bio: "Mechanical Engineer and expert in industrial structures and installations. He is also a Yacht Captain and passionate about the sea and boats. He has over 40 years of experience in selling technical projects and products. After following the Seakeeper launch project in the USA in 2008, when he moved to Mallorca he decided to install one of the first SK2 units on his own boat, and later Juan convinced him to join the BCS team as sales manager to help consolidate the company and expand Seakeeper, Opacmare and Dockmate in the Balearic Islands and the rest of Spain.",
-      member2Name: "Elena García",
-      member2Role: "Commercial Director",
-      member2Bio: "Elena brings her extensive experience in commercial relations and customer service. Her deep knowledge of the Mediterranean nautical market and personalized approach ensure that each client receives the perfect solution for their vessel.",
+      member2Name: "Miriam Cirella",
+      member2Role: "Coordinator & Administration",
+      member2Bio: "Miriam has been sailing for many years and for several years now has been dedicated to the nautical world professionally, where she has discovered a passion that continues to grow. What started as an opportunity has become a vocation she lives with enthusiasm every day. With a degree in Economics, she combines her affinity for numbers with great organizational and planning skills. She likes to have everything under control and find the perfect balance in every detail. In day-to-day operations, she's the one who makes everything flow: schedules, timing, and coordination. Like a true Seakeeper, she brings stability to the team and ensures everything runs like a Swiss watch. Her goal is clear: take care of every detail and ensure an impeccable experience and maximum customer satisfaction.",
       member3Name: "Miguel Fernández",
       member3Role: "Technical Director",
       member3Bio: "Naval engineer with official Seakeeper and Dockmate certifications, Miguel leads our technical team. His experience in complex installations and problem-solving makes him a reference in the sector."
@@ -656,9 +656,9 @@ const translations = {
       member1Name: "Jaime Capell",
       member1Role: "Vertriebsleiter",
       member1Bio: "Maschinenbauingenieur und Experte für industrielle Strukturen und Anlagen. Er ist auch Yachtkapitän und leidenschaftlich für das Meer und Boote begeistert. Er hat über 40 Jahre Erfahrung im Verkauf technischer Projekte und Produkte. Nachdem er 2008 das Seakeeper-Startprojekt in den USA verfolgt hatte, entschied er sich beim Umzug nach Mallorca, eine der ersten SK2-Einheiten auf seinem eigenen Boot zu installieren. Später überzeugte Juan ihn, dem BCS-Team als Vertriebsleiter beizutreten, um bei der Konsolidierung des Unternehmens und der Expansion von Seakeeper, Opacmare und Dockmate auf den Balearen und im restlichen Spanien zu helfen.",
-      member2Name: "Elena García",
-      member2Role: "Vertriebsleiterin",
-      member2Bio: "Elena bringt ihre umfangreiche Erfahrung in Geschäftsbeziehungen und Kundenservice ein. Ihr tiefes Wissen über den mediterranen Nautikmarkt und ihr persönlicher Ansatz garantieren, dass jeder Kunde die perfekte Lösung für sein Schiff erhält.",
+      member2Name: "Miriam Cirella",
+      member2Role: "Koordinatorin & Verwaltung",
+      member2Bio: "Miriam segelt seit vielen Jahren und widmet sich seit einigen Jahren beruflich der nautischen Welt, wo sie eine Leidenschaft entdeckt hat, die nicht aufhört zu wachsen. Was als Gelegenheit begann, ist zu einer Berufung geworden, die sie jeden Tag mit Begeisterung lebt. Mit einem Abschluss in Wirtschaftswissenschaften verbindet sie ihre Affinität zu Zahlen mit großartigen Organisations- und Planungsfähigkeiten. Sie hat gerne alles unter Kontrolle und findet die perfekte Balance in jedem Detail. Im Alltag ist sie diejenige, die alles zum Laufen bringt: Termine, Zeiten und Koordination. Wie ein echter Seakeeper bringt sie Stabilität ins Team und sorgt dafür, dass alles wie ein Schweizer Uhrwerk läuft. Ihr Ziel ist klar: auf jedes Detail achten und ein einwandfreies Erlebnis sowie maximale Kundenzufriedenheit gewährleisten.",
       member3Name: "Miguel Fernández",
       member3Role: "Technischer Leiter",
       member3Bio: "Schiffsingenieur mit offiziellen Seakeeper- und Dockmate-Zertifizierungen, Miguel leitet unser technisches Team. Seine Erfahrung in komplexen Installationen und Problemlösung macht ihn zu einer Referenz in der Branche."
@@ -877,9 +877,9 @@ const translations = {
       member1Name: "Jaime Capell",
       member1Role: "Responsabile Vendite",
       member1Bio: "Ingegnere Meccanico ed esperto in strutture e impianti industriali. È anche Capitano di Yacht e un appassionato del mare e delle barche. Ha oltre 40 anni di esperienza nella vendita di progetti e prodotti tecnici. Dopo aver seguito il progetto di lancio di Seakeeper negli USA nel 2008, quando si è trasferito a Maiorca ha deciso di installare una delle prime unità SK2 sulla propria barca, e successivamente Juan lo ha convinto a unirsi al team BCS come responsabile vendite per aiutare a consolidare l'azienda e ad espandere Seakeeper, Opacmare e Dockmate nelle Isole Baleari e nel resto della Spagna.",
-      member2Name: "Elena García",
-      member2Role: "Direttrice Commerciale",
-      member2Bio: "Elena apporta la sua vasta esperienza nelle relazioni commerciali e nel servizio clienti. La sua profonda conoscenza del mercato nautico mediterraneo e il suo approccio personalizzato garantiscono che ogni cliente riceva la soluzione perfetta per la sua imbarcazione.",
+      member2Name: "Miriam Cirella",
+      member2Role: "Coordinatrice e Amministrazione",
+      member2Bio: "Miriam naviga da molti anni e da alcuni anni si dedica al mondo nautico a livello professionale, dove ha scoperto una passione che non smette di crescere. Quello che è iniziato come un'opportunità è diventato una vocazione che vive con entusiasmo ogni giorno. Laureata in Economia, combina la sua affinità per i numeri con grandi capacità organizzative e di pianificazione. Le piace avere tutto sotto controllo e trovare l'equilibrio perfetto in ogni dettaglio. Nel quotidiano, è lei che fa fluire tutto: agenda, tempi e coordinamento. Come un autentico Seakeeper, apporta stabilità al team e garantisce che tutto funzioni come un orologio svizzero. Il suo obiettivo è chiaro: curare ogni dettaglio e assicurare un'esperienza impeccabile e la massima soddisfazione dei nostri clienti.",
       member3Name: "Miguel Fernández",
       member3Role: "Direttore Tecnico",
       member3Bio: "Ingegnere navale con certificazioni ufficiali Seakeeper e Dockmate, Miguel dirige il nostro team tecnico. La sua esperienza in installazioni complesse e risoluzione di problemi lo rende un punto di riferimento nel settore."
@@ -3036,9 +3036,9 @@ const TeamPage = () => {
       image: "https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/5xtvu9fu_image.png"
     },
     {
-      name: t.teamPage?.member2Name || "Elena García",
-      role: t.teamPage?.member2Role || "Directora Comercial",
-      bio: t.teamPage?.member2Bio || "Elena aporta su amplia experiencia en relaciones comerciales...",
+      name: t.teamPage?.member2Name || "Miriam Cirella",
+      role: t.teamPage?.member2Role || "Coordinadora y Administración",
+      bio: t.teamPage?.member2Bio || "Miriam lleva muchos años navegando...",
       image: "https://images.pexels.com/photos/36363694/pexels-photo-36363694.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
     },
     {
