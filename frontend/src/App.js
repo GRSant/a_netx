@@ -894,30 +894,30 @@ const AboutSection = () => {
           <p className="text-[#15BABD] font-bold uppercase tracking-wider text-xl mb-8 mt-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.about.title}</p>
           
           {/* 2 Cuadros de marcas - centrados */}
-          <div className="flex justify-center mb-8 w-full">
-            <div className="flex flex-col md:flex-row gap-8 md:gap-12 justify-center items-center">
+          <div className="flex justify-center mb-10 w-full">
+            <div className="flex flex-col md:flex-row gap-10 md:gap-16 justify-center items-center">
               {/* Dockmate */}
               <div className="flex flex-col items-center justify-center">
-                <div className="flex items-center justify-center h-32 md:h-44 w-64 md:w-80">
-                  <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-24 md:max-h-32 max-w-full object-contain" />
+                <div className="flex items-center justify-center h-28 md:h-36 w-72 md:w-96">
+                  <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Placeholder for Dockmate video/image */}
-                <a href="#" target="_blank" rel="noopener noreferrer" className="block w-64 md:w-80 h-44 md:h-52 rounded-xl overflow-hidden mb-4 bg-gray-200 relative">
+                <a href="#" target="_blank" rel="noopener noreferrer" className="block w-72 md:w-96 h-56 md:h-72 rounded-2xl overflow-hidden mb-4 bg-gray-100 relative">
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-gray-400 text-sm">Próximamente</span>
+                    <span className="text-gray-400 text-base">Próximamente</span>
                   </div>
                 </a>
-                <a href="#" className="px-8 py-2 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
+                <a href="#" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
                   Productos
                 </a>
               </div>
               {/* Seakeeper */}
               <div className="flex flex-col items-center justify-center">
-                <div className="flex items-center justify-center h-32 md:h-44 w-64 md:w-80">
-                  <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-24 md:max-h-32 max-w-full object-contain" />
+                <div className="flex items-center justify-center h-28 md:h-36 w-72 md:w-96">
+                  <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Seakeeper video thumbnail with overlay */}
-                <a href="https://www.youtube.com/watch?v=Yd2eCHPF2Xw" target="_blank" rel="noopener noreferrer" className="block w-64 md:w-80 h-44 md:h-52 rounded-xl overflow-hidden mb-4 relative group">
+                <a href="https://www.youtube.com/watch?v=Yd2eCHPF2Xw" target="_blank" rel="noopener noreferrer" className="block w-72 md:w-96 h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
                   <img 
                     src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/bex5osg4_image.png" 
                     alt="Seakeeper Video" 
@@ -933,7 +933,7 @@ const AboutSection = () => {
                     </span>
                   </div>
                 </a>
-                <a href="#" className="px-8 py-2 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
+                <a href="#" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
                   Productos
                 </a>
               </div>
@@ -941,27 +941,27 @@ const AboutSection = () => {
           </div>
 
           {/* 3 Cuadros de características */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
-            <div className="bg-[#003399] text-white p-6 rounded-xl text-center">
-              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Shield className="w-6 h-6" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
+            <div className="bg-[#003399] text-white p-5 rounded-xl text-center">
+              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Shield className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-lg" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Servicio Oficial</h4>
-              <p className="text-sm text-blue-200 mt-2">Comprometidos con los clientes</p>
+              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Servicio Oficial</h4>
+              <p className="text-xs text-blue-200 mt-1">Comprometidos con los clientes</p>
             </div>
-            <div className="bg-[#003399] text-white p-6 rounded-xl text-center">
-              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Award className="w-6 h-6" />
+            <div className="bg-[#003399] text-white p-5 rounded-xl text-center">
+              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Award className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-lg" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>+35 Años</h4>
-              <p className="text-sm text-blue-200 mt-2">De experiencia en el sector</p>
+              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>+35 Años</h4>
+              <p className="text-xs text-blue-200 mt-1">De experiencia en el sector</p>
             </div>
-            <div className="bg-[#003399] text-white p-6 rounded-xl text-center">
-              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Briefcase className="w-6 h-6" />
+            <div className="bg-[#003399] text-white p-5 rounded-xl text-center">
+              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Briefcase className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-lg" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Calidad-Precio</h4>
-              <p className="text-sm text-blue-200 mt-2">Excelente relación coste-calidad</p>
+              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Calidad-Precio</h4>
+              <p className="text-xs text-blue-200 mt-1">Excelente relación coste-calidad</p>
             </div>
           </div>
         </div>
