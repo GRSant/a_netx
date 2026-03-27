@@ -980,6 +980,9 @@ const AboutSection = () => {
         </div>
       </div>
 
+      {/* Espacio antes de la línea */}
+      <div className="h-12 bg-white"></div>
+
       {/* Línea turquesa separadora - ancho completo */}
       <div className="w-full h-[3px] bg-[#15BABD]"></div>
 
@@ -993,7 +996,7 @@ const AboutSection = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/qmsqxsuy_logo%20opacmare.png" 
               alt="Opacmare" 
-              className="h-24 md:h-32 object-contain"
+              className="h-12 md:h-16 object-contain opacity-40 grayscale"
             />
           </div>
         </div>
