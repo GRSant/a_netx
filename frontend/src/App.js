@@ -607,8 +607,8 @@ const translations = {
       company: "Azienda",
       contact: "Contatto",
       legal: "Note Legali",
-      privacy: "Privacy Policy",
-      cookies: "Cookie Policy",
+      privacy: "Informativa sulla Privacy",
+      cookies: "Politica dei Cookie",
       rights: "Tutti i diritti riservati."
     },
     login: {
@@ -3061,11 +3061,11 @@ const PruebaMarPage = () => {
             </div>
 
             <div>
-              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>COMPAÑÍA</h4>
+              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.footer.company.toUpperCase()}</h4>
               <ul className="space-y-2">
-                <li><button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">Aviso Legal</button></li>
-                <li><button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">Política de Privacidad</button></li>
-                <li><button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">Política de Cookies</button></li>
+                <li><button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button></li>
+                <li><button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</button></li>
+                <li><button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button></li>
               </ul>
               <div className="flex gap-4 mt-6">
                 <a href="https://instagram.com/nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
@@ -3167,6 +3167,7 @@ const PoliticaCookiesPage = () => (
 
 // Seakeeper Products Page
 const SeakeeperPage = () => {
+  const { t } = useLanguage();
   const { openModal } = useLegalModal();
   
   useEffect(() => {
@@ -3268,11 +3269,11 @@ const SeakeeperPage = () => {
             alt="Nextwave Marine" 
             className="h-12 mx-auto mb-4"
           />
-          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. Todos los derechos reservados.</p>
+          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. {t.footer.rights}</p>
           <div className="flex justify-center gap-6">
-            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">Aviso Legal</button>
-            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">Privacidad</button>
-            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">Cookies</button>
+            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button>
+            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</button>
+            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button>
           </div>
         </div>
       </footer>
@@ -3283,6 +3284,7 @@ const SeakeeperPage = () => {
 
 // Dockmate Products Page
 const DockmatePage = () => {
+  const { t } = useLanguage();
   const { openModal } = useLegalModal();
   
   useEffect(() => {
@@ -3405,11 +3407,11 @@ const DockmatePage = () => {
             alt="Nextwave Marine" 
             className="h-12 mx-auto mb-4"
           />
-          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. Todos los derechos reservados.</p>
+          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. {t.footer.rights}</p>
           <div className="flex justify-center gap-6">
-            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">Aviso Legal</button>
-            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">Privacidad</button>
-            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">Cookies</button>
+            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button>
+            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</button>
+            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button>
           </div>
         </div>
       </footer>
