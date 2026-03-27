@@ -170,7 +170,34 @@ const translations = {
       quality: "Calidad-Precio",
       qualityDesc: "Excelente relación coste-calidad",
       otherBrands: "OTRAS",
-      otherBrandsHighlight: "MARCAS"
+      otherBrandsHighlight: "MARCAS",
+      seaTrialTitle: "SOLICITE UNA PRUEBA DE MAR",
+      seaTrialButton: "Solicitar",
+      requestSeaTrial: "Solicitar Prueba de Mar"
+    },
+    seaTrial: {
+      backHome: "Volver al inicio",
+      title: "SOLICITE UNA",
+      titleHighlight: "PRUEBA DE MAR",
+      formName: "Nombre completo *",
+      formNamePlaceholder: "Su nombre",
+      formEmail: "Email *",
+      formEmailPlaceholder: "correo@ejemplo.com",
+      formPhone: "Teléfono",
+      formPhonePlaceholder: "+34 600 000 000",
+      formBoat: "Modelo de embarcación",
+      formBoatPlaceholder: "Ej: Princess 62, Sunseeker 50...",
+      formMessage: "Mensaje o comentarios",
+      formMessagePlaceholder: "Cuéntenos más sobre su embarcación...",
+      submitButton: "Solicitar Prueba",
+      successMessage: "¡Solicitud enviada correctamente!",
+      errorMessage: "Error al enviar. Inténtelo de nuevo.",
+      infoTitle: "Prueba de Mar en Palma",
+      infoDesc1: "Ven a comprobar la eficacia de Seakeeper en la bahía de Palma. Realizaremos pruebas en estático y dinámico (entre 3 y 10 nudos), buscando siempre el peor ángulo de oleaje —o usando la estela de los ferrys— para que veas cómo desaparece el balanceo.",
+      infoDesc2: "Nuestras unidades de prueba usan baterías de litio, permitiéndote experimentar el confort de un fondeo silencioso, sin ruidos de motor ni generador. Este sistema de bajo consumo es aplicable a cualquier eslora, desde barcos ligeros hasta grandes yates como el SK 35.",
+      logisticsTitle: "Logística",
+      logisticsDesc: "Palma está perfectamente conectada con vuelos diarios desde España y Europa. Nos adaptamos a tu agenda y organizamos la prueba cualquier día, incluyendo fines de semana.",
+      location: "Bahía de Palma de Mallorca"
     }
   },
   en: {
@@ -303,7 +330,34 @@ const translations = {
       quality: "Quality-Price",
       qualityDesc: "Excellent value for money",
       otherBrands: "OTHER",
-      otherBrandsHighlight: "BRANDS"
+      otherBrandsHighlight: "BRANDS",
+      seaTrialTitle: "REQUEST A SEA TRIAL",
+      seaTrialButton: "Request",
+      requestSeaTrial: "Request Sea Trial"
+    },
+    seaTrial: {
+      backHome: "Back to home",
+      title: "REQUEST A",
+      titleHighlight: "SEA TRIAL",
+      formName: "Full name *",
+      formNamePlaceholder: "Your name",
+      formEmail: "Email *",
+      formEmailPlaceholder: "email@example.com",
+      formPhone: "Phone",
+      formPhonePlaceholder: "+34 600 000 000",
+      formBoat: "Boat model",
+      formBoatPlaceholder: "Ex: Princess 62, Sunseeker 50...",
+      formMessage: "Message or comments",
+      formMessagePlaceholder: "Tell us more about your boat...",
+      submitButton: "Request Trial",
+      successMessage: "Request sent successfully!",
+      errorMessage: "Error sending. Please try again.",
+      infoTitle: "Sea Trial in Palma",
+      infoDesc1: "Come and experience the effectiveness of Seakeeper in Palma Bay. We will conduct static and dynamic tests (between 3 and 10 knots), always seeking the worst wave angle —or using the ferry wake— so you can see how the rolling disappears.",
+      infoDesc2: "Our test units use lithium batteries, allowing you to experience the comfort of a silent anchorage, without engine or generator noise. This low-consumption system is applicable to any length, from light boats to large yachts like the SK 35.",
+      logisticsTitle: "Logistics",
+      logisticsDesc: "Palma is perfectly connected with daily flights from Spain and Europe. We adapt to your schedule and organize the trial any day, including weekends.",
+      location: "Palma de Mallorca Bay"
     }
   },
   de: {
@@ -436,7 +490,34 @@ const translations = {
       quality: "Preis-Leistung",
       qualityDesc: "Hervorragendes Preis-Leistungs-Verhältnis",
       otherBrands: "ANDERE",
-      otherBrandsHighlight: "MARKEN"
+      otherBrandsHighlight: "MARKEN",
+      seaTrialTitle: "PROBEFAHRT AUF SEE ANFRAGEN",
+      seaTrialButton: "Anfragen",
+      requestSeaTrial: "Probefahrt anfragen"
+    },
+    seaTrial: {
+      backHome: "Zurück zur Startseite",
+      title: "PROBEFAHRT",
+      titleHighlight: "AUF SEE ANFRAGEN",
+      formName: "Vollständiger Name *",
+      formNamePlaceholder: "Ihr Name",
+      formEmail: "E-Mail *",
+      formEmailPlaceholder: "email@beispiel.com",
+      formPhone: "Telefon",
+      formPhonePlaceholder: "+34 600 000 000",
+      formBoat: "Bootsmodell",
+      formBoatPlaceholder: "Z.B.: Princess 62, Sunseeker 50...",
+      formMessage: "Nachricht oder Kommentare",
+      formMessagePlaceholder: "Erzählen Sie uns mehr über Ihr Boot...",
+      submitButton: "Probefahrt anfragen",
+      successMessage: "Anfrage erfolgreich gesendet!",
+      errorMessage: "Fehler beim Senden. Bitte versuchen Sie es erneut.",
+      infoTitle: "Probefahrt in Palma",
+      infoDesc1: "Kommen Sie und erleben Sie die Wirksamkeit von Seakeeper in der Bucht von Palma. Wir führen statische und dynamische Tests durch (zwischen 3 und 10 Knoten), immer auf der Suche nach dem schlechtesten Wellenwinkel —oder mit dem Kielwasser der Fähren— damit Sie sehen können, wie das Rollen verschwindet.",
+      infoDesc2: "Unsere Testeinheiten verwenden Lithiumbatterien, so dass Sie den Komfort eines ruhigen Ankerplatzes erleben können, ohne Motor- oder Generatorgeräusche. Dieses verbrauchsarme System ist für jede Länge geeignet, von leichten Booten bis zu großen Yachten wie der SK 35.",
+      logisticsTitle: "Logistik",
+      logisticsDesc: "Palma ist perfekt mit täglichen Flügen aus Spanien und Europa verbunden. Wir passen uns Ihrem Zeitplan an und organisieren die Probefahrt an jedem Tag, auch am Wochenende.",
+      location: "Bucht von Palma de Mallorca"
     }
   },
   it: {
@@ -569,7 +650,34 @@ const translations = {
       quality: "Qualità-Prezzo",
       qualityDesc: "Eccellente rapporto qualità-prezzo",
       otherBrands: "ALTRI",
-      otherBrandsHighlight: "MARCHI"
+      otherBrandsHighlight: "MARCHI",
+      seaTrialTitle: "RICHIEDI UNA PROVA IN MARE",
+      seaTrialButton: "Richiedi",
+      requestSeaTrial: "Richiedi Prova in Mare"
+    },
+    seaTrial: {
+      backHome: "Torna alla home",
+      title: "RICHIEDI UNA",
+      titleHighlight: "PROVA IN MARE",
+      formName: "Nome completo *",
+      formNamePlaceholder: "Il tuo nome",
+      formEmail: "Email *",
+      formEmailPlaceholder: "email@esempio.com",
+      formPhone: "Telefono",
+      formPhonePlaceholder: "+34 600 000 000",
+      formBoat: "Modello barca",
+      formBoatPlaceholder: "Es: Princess 62, Sunseeker 50...",
+      formMessage: "Messaggio o commenti",
+      formMessagePlaceholder: "Raccontaci di più sulla tua imbarcazione...",
+      submitButton: "Richiedi Prova",
+      successMessage: "Richiesta inviata con successo!",
+      errorMessage: "Errore nell'invio. Riprova.",
+      infoTitle: "Prova in Mare a Palma",
+      infoDesc1: "Vieni a provare l'efficacia di Seakeeper nella baia di Palma. Effettueremo test statici e dinamici (tra 3 e 10 nodi), cercando sempre il peggior angolo d'onda —o usando la scia dei traghetti— per farti vedere come scompare il rollio.",
+      infoDesc2: "Le nostre unità di prova utilizzano batterie al litio, permettendoti di sperimentare il comfort di un ancoraggio silenzioso, senza rumori di motore o generatore. Questo sistema a basso consumo è applicabile a qualsiasi lunghezza, dalle barche leggere ai grandi yacht come l'SK 35.",
+      logisticsTitle: "Logistica",
+      logisticsDesc: "Palma è perfettamente collegata con voli giornalieri dalla Spagna e dall'Europa. Ci adattiamo alla tua agenda e organizziamo la prova qualsiasi giorno, compresi i fine settimana.",
+      location: "Baia di Palma di Maiorca"
     }
   }
 };
@@ -1065,10 +1173,10 @@ const AboutSection = () => {
         />
         <div className="absolute inset-0 bg-[#003399]/60 flex flex-col items-center justify-center">
           <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-8 text-center px-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-            SOLICITE UNA PRUEBA DE MAR
+            {t.homepage.seaTrialTitle}
           </h3>
           <Link to="/prueba-de-mar" className="px-10 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-colors duration-300 inline-block">
-            Solicitar
+            {t.homepage.seaTrialButton}
           </Link>
         </div>
       </div>
@@ -2782,7 +2890,7 @@ const PruebaMarPage = () => {
             className="text-[#003399] hover:text-[#15BABD] font-medium flex items-center gap-2"
           >
             <Home size={20} />
-            Volver al inicio
+            {t.seaTrial.backHome}
           </Link>
         </div>
       </header>
@@ -2792,7 +2900,7 @@ const PruebaMarPage = () => {
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="text-center mb-12">
             <h1 className="text-4xl sm:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              SOLICITE UNA <span className="text-[#003399]">PRUEBA DE MAR</span>
+              {t.seaTrial.title} <span className="text-[#003399]">{t.seaTrial.titleHighlight}</span>
             </h1>
           </div>
 
@@ -2802,29 +2910,29 @@ const PruebaMarPage = () => {
               <form onSubmit={handleSubmit}>
                 <div className="space-y-5">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Nombre completo *</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t.seaTrial.formName}</label>
                     <input
                       type="text"
                       value={formData.name}
                       onChange={(e) => setFormData({...formData, name: e.target.value})}
                       required
                       className="form-input-marine"
-                      placeholder="Su nombre"
+                      placeholder={t.seaTrial.formNamePlaceholder}
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t.seaTrial.formEmail}</label>
                     <input
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({...formData, email: e.target.value})}
                       required
                       className="form-input-marine"
-                      placeholder="correo@ejemplo.com"
+                      placeholder={t.seaTrial.formEmailPlaceholder}
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t.seaTrial.formPhone}</label>
                     <input
                       type="tel"
                       value={formData.phone}
@@ -2834,23 +2942,23 @@ const PruebaMarPage = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Modelo de embarcación</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t.seaTrial.formBoat}</label>
                     <input
                       type="text"
                       value={formData.boat}
                       onChange={(e) => setFormData({...formData, boat: e.target.value})}
                       className="form-input-marine"
-                      placeholder="Ej: Princess 62, Sunseeker 50..."
+                      placeholder={t.seaTrial.formBoatPlaceholder}
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Mensaje o comentarios</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t.seaTrial.formMessage}</label>
                     <textarea
                       value={formData.message}
                       onChange={(e) => setFormData({...formData, message: e.target.value})}
                       rows={3}
                       className="form-input-marine resize-none"
-                      placeholder="Cuéntenos más sobre su embarcación..."
+                      placeholder={t.seaTrial.formMessagePlaceholder}
                     />
                   </div>
 
@@ -2864,19 +2972,19 @@ const PruebaMarPage = () => {
                     ) : (
                       <>
                         <Send size={20} /> 
-                        Solicitar Prueba
+                        {t.seaTrial.submitButton}
                       </>
                     )}
                   </button>
 
                   {submitStatus === 'success' && (
                     <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-center">
-                      <p className="text-green-700 font-medium text-sm">¡Solicitud enviada correctamente!</p>
+                      <p className="text-green-700 font-medium text-sm">{t.seaTrial.successMessage}</p>
                     </div>
                   )}
                   {submitStatus === 'error' && (
                     <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-center">
-                      <p className="text-red-700 text-sm">Error al enviar. Inténtelo de nuevo.</p>
+                      <p className="text-red-700 text-sm">{t.seaTrial.errorMessage}</p>
                     </div>
                   )}
                 </div>
@@ -2886,26 +2994,26 @@ const PruebaMarPage = () => {
             {/* Info - Right Side */}
             <div className="bg-white rounded-2xl p-6 md:p-8 shadow-xl">
               <h2 className="text-2xl font-bold text-[#003399] mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                Prueba de Mar en Palma
+                {t.seaTrial.infoTitle}
               </h2>
               <p className="text-gray-600 mb-4 leading-relaxed">
-                Ven a comprobar la eficacia de Seakeeper en la bahía de Palma. Realizaremos pruebas en estático y dinámico (entre 3 y 10 nudos), buscando siempre el peor ángulo de oleaje —o usando la estela de los ferrys— para que veas cómo desaparece el balanceo.
+                {t.seaTrial.infoDesc1}
               </p>
               <p className="text-gray-600 mb-4 leading-relaxed">
-                Nuestras unidades de prueba usan baterías de litio, permitiéndote experimentar el confort de un fondeo silencioso, sin ruidos de motor ni generador. Este sistema de bajo consumo es aplicable a cualquier eslora, desde barcos ligeros hasta grandes yates como el SK 35.
+                {t.seaTrial.infoDesc2}
               </p>
               
               <h3 className="text-xl font-bold text-[#003399] mb-3 mt-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                Logística
+                {t.seaTrial.logisticsTitle}
               </h3>
               <p className="text-gray-600 leading-relaxed">
-                Palma está perfectamente conectada con vuelos diarios desde España y Europa. Nos adaptamos a tu agenda y organizamos la prueba cualquier día, incluyendo fines de semana.
+                {t.seaTrial.logisticsDesc}
               </p>
 
               <div className="mt-6 pt-6 border-t border-gray-200">
                 <div className="flex items-center gap-3 text-gray-600">
                   <MapPin className="text-[#15BABD]" size={20} />
-                  <span>Bahía de Palma de Mallorca</span>
+                  <span>{t.seaTrial.location}</span>
                 </div>
                 <div className="flex items-center gap-3 text-gray-600 mt-3">
                   <Phone className="text-[#15BABD]" size={20} />
