@@ -207,6 +207,20 @@ const translations = {
       description5: "¡Contacta con nosotros y solicita tu presupuesto sin compromiso!",
       button: "Conózcanos mejor"
     },
+    teamPage: {
+      title: "NUESTRO",
+      titleHighlight: "EQUIPO",
+      backHome: "Volver al inicio",
+      member1Name: "Carlos Martínez",
+      member1Role: "Director General",
+      member1Bio: "Con más de 20 años de experiencia en el sector náutico, Carlos lidera nuestro equipo con pasión y dedicación. Especializado en sistemas de estabilización y automatización marina, ha supervisado más de 500 instalaciones en toda Europa.",
+      member2Name: "Elena García",
+      member2Role: "Directora Comercial",
+      member2Bio: "Elena aporta su amplia experiencia en relaciones comerciales y atención al cliente. Su profundo conocimiento del mercado náutico mediterráneo y su enfoque personalizado garantizan que cada cliente reciba la solución perfecta para su embarcación.",
+      member3Name: "Miguel Fernández",
+      member3Role: "Director Técnico",
+      member3Bio: "Ingeniero naval con certificaciones oficiales de Seakeeper y Dockmate, Miguel dirige nuestro equipo técnico. Su experiencia en instalaciones complejas y resolución de problemas lo convierte en un referente en el sector."
+    },
     homepage: {
       watchVideo: "Ver video",
       products: "Productos",
@@ -413,6 +427,20 @@ const translations = {
       description4: "We will be happy to visit your boat and design a project tailored to your needs.",
       description5: "Contact us and request your no-obligation quote!",
       button: "Get to know us better"
+    },
+    teamPage: {
+      title: "OUR",
+      titleHighlight: "TEAM",
+      backHome: "Back to home",
+      member1Name: "Carlos Martínez",
+      member1Role: "General Director",
+      member1Bio: "With over 20 years of experience in the nautical sector, Carlos leads our team with passion and dedication. Specialized in stabilization systems and marine automation, he has supervised more than 500 installations throughout Europe.",
+      member2Name: "Elena García",
+      member2Role: "Commercial Director",
+      member2Bio: "Elena brings her extensive experience in commercial relations and customer service. Her deep knowledge of the Mediterranean nautical market and personalized approach ensure that each client receives the perfect solution for their vessel.",
+      member3Name: "Miguel Fernández",
+      member3Role: "Technical Director",
+      member3Bio: "Naval engineer with official Seakeeper and Dockmate certifications, Miguel leads our technical team. His experience in complex installations and problem-solving makes him a reference in the sector."
     },
     homepage: {
       watchVideo: "Watch video",
@@ -621,6 +649,20 @@ const translations = {
       description5: "Kontaktieren Sie uns und fordern Sie Ihr unverbindliches Angebot an!",
       button: "Lernen Sie uns besser kennen"
     },
+    teamPage: {
+      title: "UNSER",
+      titleHighlight: "TEAM",
+      backHome: "Zurück zur Startseite",
+      member1Name: "Carlos Martínez",
+      member1Role: "Geschäftsführer",
+      member1Bio: "Mit über 20 Jahren Erfahrung in der Nautikbranche leitet Carlos unser Team mit Leidenschaft und Engagement. Spezialisiert auf Stabilisierungssysteme und Marineautomatisierung hat er mehr als 500 Installationen in ganz Europa betreut.",
+      member2Name: "Elena García",
+      member2Role: "Vertriebsleiterin",
+      member2Bio: "Elena bringt ihre umfangreiche Erfahrung in Geschäftsbeziehungen und Kundenservice ein. Ihr tiefes Wissen über den mediterranen Nautikmarkt und ihr persönlicher Ansatz garantieren, dass jeder Kunde die perfekte Lösung für sein Schiff erhält.",
+      member3Name: "Miguel Fernández",
+      member3Role: "Technischer Leiter",
+      member3Bio: "Schiffsingenieur mit offiziellen Seakeeper- und Dockmate-Zertifizierungen, Miguel leitet unser technisches Team. Seine Erfahrung in komplexen Installationen und Problemlösung macht ihn zu einer Referenz in der Branche."
+    },
     homepage: {
       watchVideo: "Video ansehen",
       products: "Produkte",
@@ -827,6 +869,20 @@ const translations = {
       description4: "Saremo lieti di visitare la tua imbarcazione e progettare un progetto su misura per te.",
       description5: "Contattaci e richiedi il tuo preventivo senza impegno!",
       button: "Conoscici meglio"
+    },
+    teamPage: {
+      title: "IL NOSTRO",
+      titleHighlight: "TEAM",
+      backHome: "Torna alla home",
+      member1Name: "Carlos Martínez",
+      member1Role: "Direttore Generale",
+      member1Bio: "Con oltre 20 anni di esperienza nel settore nautico, Carlos guida il nostro team con passione e dedizione. Specializzato in sistemi di stabilizzazione e automazione marina, ha supervisionato più di 500 installazioni in tutta Europa.",
+      member2Name: "Elena García",
+      member2Role: "Direttrice Commerciale",
+      member2Bio: "Elena apporta la sua vasta esperienza nelle relazioni commerciali e nel servizio clienti. La sua profonda conoscenza del mercato nautico mediterraneo e il suo approccio personalizzato garantiscono che ogni cliente riceva la soluzione perfetta per la sua imbarcazione.",
+      member3Name: "Miguel Fernández",
+      member3Role: "Direttore Tecnico",
+      member3Bio: "Ingegnere navale con certificazioni ufficiali Seakeeper e Dockmate, Miguel dirige il nostro team tecnico. La sua esperienza in installazioni complesse e risoluzione di problemi lo rende un punto di riferimento nel settore."
     },
     homepage: {
       watchVideo: "Guarda video",
@@ -1416,13 +1472,13 @@ const QuienesSomosSection = () => {
               {t.quienesSomos?.description5}
             </p>
             <div className="pt-4">
-              <a 
-                href="#contact" 
+              <Link 
+                to="/equipo" 
                 className="inline-flex items-center gap-2 px-8 py-3 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors"
               >
                 {t.quienesSomos?.button || "Conózcanos mejor"}
                 <ChevronRight size={20} />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -2963,6 +3019,114 @@ const LegalPage = ({ title, children }) => {
   );
 };
 
+// Team Page
+const TeamPage = () => {
+  const { t } = useLanguage();
+  const { openModal } = useLegalModal();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const teamMembers = [
+    {
+      name: t.teamPage?.member1Name || "Carlos Martínez",
+      role: t.teamPage?.member1Role || "Director General",
+      bio: t.teamPage?.member1Bio || "Con más de 20 años de experiencia en el sector náutico...",
+      image: "https://images.unsplash.com/photo-1651684215020-f7a5b6610f23?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMG1hbiUyMHBvcnRyYWl0JTIwaGVhZHNob3R8ZW58MHx8fHwxNzc0NjA5NTA4fDA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      name: t.teamPage?.member2Name || "Elena García",
+      role: t.teamPage?.member2Role || "Directora Comercial",
+      bio: t.teamPage?.member2Bio || "Elena aporta su amplia experiencia en relaciones comerciales...",
+      image: "https://images.pexels.com/photos/36363694/pexels-photo-36363694.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    },
+    {
+      name: t.teamPage?.member3Name || "Miguel Fernández",
+      role: t.teamPage?.member3Role || "Director Técnico",
+      bio: t.teamPage?.member3Bio || "Ingeniero naval con certificaciones oficiales...",
+      image: "https://images.unsplash.com/photo-1723537742563-15c3d351dbf2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMG1hbiUyMHBvcnRyYWl0JTIwaGVhZHNob3R8ZW58MHx8fHwxNzc0NjA5NTA4fDA&ixlib=rb-4.1.0&q=85"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white flex flex-col">
+      {/* Header */}
+      <header className="bg-white shadow-sm py-4 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <Link to="/">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png" 
+              alt="Nextwave Marine" 
+              className="h-12 object-contain"
+            />
+          </Link>
+          <Link 
+            to="/" 
+            className="text-[#003399] hover:text-[#15BABD] font-medium flex items-center gap-2"
+          >
+            <Home size={20} />
+            {t.teamPage?.backHome || "Volver al inicio"}
+          </Link>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-grow bg-gray-50 py-16">
+        <div className="max-w-6xl mx-auto px-6 md:px-12">
+          {/* Title */}
+          <div className="text-center mb-16">
+            <h1 className="text-4xl sm:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              {t.teamPage?.title || "NUESTRO"} <span className="text-[#003399]">{t.teamPage?.titleHighlight || "EQUIPO"}</span>
+            </h1>
+          </div>
+
+          {/* Team Members - Horizontal Cards 2:1 ratio */}
+          <div className="space-y-8">
+            {teamMembers.map((member, index) => (
+              <div 
+                key={index}
+                className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row"
+              >
+                {/* Image - Left side (1/3 width) */}
+                <div className="md:w-1/3 aspect-[2/1] md:aspect-auto" style={{ minHeight: '200px' }}>
+                  <img 
+                    src={member.image} 
+                    alt={member.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                
+                {/* Text - Right side (2/3 width) */}
+                <div className="md:w-2/3 p-6 md:p-8 flex flex-col justify-center">
+                  <h3 className="text-2xl font-bold text-[#003399] mb-1" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                    {member.name}
+                  </h3>
+                  <p className="text-[#15BABD] font-semibold mb-4">{member.role}</p>
+                  <p className="text-gray-600 leading-relaxed">{member.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-[#003399] text-white py-8">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
+          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. {t.footer?.rights}</p>
+          <div className="flex justify-center gap-6">
+            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.legal}</button>
+            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.privacy}</button>
+            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.cookies}</button>
+          </div>
+        </div>
+      </footer>
+      <WhatsAppButton />
+    </div>
+  );
+};
+
 // Sea Trial Request Page
 const PruebaMarPage = () => {
   const { t } = useLanguage();
@@ -3591,6 +3755,7 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/trabajos" element={<WorksPage />} />
                 <Route path="/prueba-de-mar" element={<PruebaMarPage />} />
+                <Route path="/equipo" element={<TeamPage />} />
                 <Route path="/seakeeper" element={<SeakeeperPage />} />
                 <Route path="/dockmate" element={<DockmatePage />} />
               </Routes>
