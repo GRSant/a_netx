@@ -3264,9 +3264,21 @@ const DockmatePage = () => {
 
 // Home Page
 const HomePage = () => {
+  const location = useLocation();
+  
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    // Check if there's a hash in the URL
+    if (location.hash) {
+      const element = document.querySelector(location.hash);
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
 
   return (
     <>
