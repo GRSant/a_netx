@@ -896,30 +896,41 @@ const AboutSection = () => {
           
           {/* 2 Cuadros de marcas - centrados */}
           <div className="flex justify-center mb-10 w-full">
-            <div className="flex flex-col md:flex-row gap-10 md:gap-16 justify-center items-center">
+            <div className="flex flex-col md:flex-row gap-10 md:gap-16 justify-center items-start">
               {/* Dockmate */}
-              <div className="flex flex-col items-center justify-center">
-                <div className="flex items-center justify-center h-28 md:h-36 w-72 md:w-96">
+              <div className="flex flex-col items-center justify-center w-72 md:w-96">
+                <div className="flex items-center justify-center h-28 md:h-36 w-full">
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Placeholder for Dockmate video/image */}
-                <a href="#" target="_blank" rel="noopener noreferrer" className="block w-72 md:w-96 h-56 md:h-72 rounded-2xl overflow-hidden mb-4 bg-gray-100 relative">
+                <a href="#" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 bg-gray-100 relative">
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="text-gray-400 text-base">Próximamente</span>
                   </div>
                 </a>
+                {/* Dockmate benefits text box */}
+                <div className="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 mb-4 text-left max-h-64 overflow-y-auto">
+                  <ul className="text-sm text-gray-700 space-y-2">
+                    <li><strong>Control total:</strong> Atraca y desatraca tu embarcación desde cualquier punto del barco con el mando inalámbrico.</li>
+                    <li><strong>Maniobras sin estrés:</strong> Elimina la tensión de las maniobras en puerto, especialmente en espacios reducidos o con viento.</li>
+                    <li><strong>Seguridad aumentada:</strong> Evita golpes y roces al poder controlar la embarcación con total precisión desde la proa o la popa.</li>
+                    <li><strong>Navegación en solitario:</strong> Ideal para quienes navegan solos, sin necesidad de ayuda en los atraques.</li>
+                    <li><strong>Compatible con tu barco:</strong> Se adapta a la mayoría de sistemas de propulsión: fuerabordas, intrabordas, cola y pod drives.</li>
+                    <li><strong>Instalación profesional:</strong> Nuestro equipo técnico certificado garantiza una integración perfecta con tu embarcación.</li>
+                  </ul>
+                </div>
                 <a href="#" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
                   Productos
                 </a>
               </div>
               
               {/* Seakeeper */}
-              <div className="flex flex-col items-center justify-center">
-                <div className="flex items-center justify-center h-28 md:h-36 w-72 md:w-96">
+              <div className="flex flex-col items-center justify-center w-72 md:w-96">
+                <div className="flex items-center justify-center h-28 md:h-36 w-full">
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Seakeeper video thumbnail with overlay */}
-                <a href="https://www.youtube.com/watch?v=Yd2eCHPF2Xw" target="_blank" rel="noopener noreferrer" className="block w-72 md:w-96 h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                <a href="https://www.youtube.com/watch?v=Yd2eCHPF2Xw" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
                   <img 
                     src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/bex5osg4_image.png" 
                     alt="Seakeeper Video" 
@@ -935,6 +946,21 @@ const AboutSection = () => {
                     </span>
                   </div>
                 </a>
+                {/* Seakeeper benefits text box */}
+                <div className="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 mb-4 text-left max-h-64 overflow-y-auto">
+                  <ul className="text-sm text-gray-700 space-y-2">
+                    <li><strong>Libertad de fondeo:</strong> No dependes de calas protegidas; puedes tirar el ancla donde más te guste sin que el oleaje arruine el momento.</li>
+                    <li><strong>Adiós al mareo:</strong> Eliminas el miedo de los invitados propensos a marearse, permitiendo que todos se relajen y disfruten.</li>
+                    <li><strong>Efectividad total:</strong> A diferencia de las aletas, funciona al 100% incluso cuando el barco está parado o navegando a baja velocidad.</li>
+                    <li><strong>Navegación sin límites:</strong> Amplías tus días de salida al mar; condiciones que antes te dejarían en puerto ahora son navegables.</li>
+                    <li><strong>Seguridad en el traspaso:</strong> Facilitas el acceso desde la auxiliar (tender) al evitar que el barco principal oscile bruscamente.</li>
+                    <li><strong>Plataforma de pesca estable:</strong> Fundamental para el curricán o pesca de fondo, concentrándote en la captura.</li>
+                    <li><strong>Menos fatiga física:</strong> Evitas el cansancio extremo que produce el esfuerzo constante para compensar el balanceo.</li>
+                    <li><strong>Maniobras de carga seguras:</strong> Iza o bota tu moto de agua o auxiliar con total estabilidad.</li>
+                    <li><strong>Inversión rentable:</strong> Un barco con Seakeeper tiene un valor de reventa mucho más alto.</li>
+                    <li><strong>Confort en puerto:</strong> Neutraliza el molesto balanceo provocado por las estelas de otros barcos.</li>
+                  </ul>
+                </div>
                 <a href="#" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
                   Productos
                 </a>
