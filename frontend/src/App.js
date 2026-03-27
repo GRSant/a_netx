@@ -909,7 +909,7 @@ const AboutSection = () => {
                     alt="Dockmate Video" 
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
                     <span className="text-white text-xl font-semibold flex items-center gap-2 drop-shadow-lg">
                       Ver video
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -936,8 +936,8 @@ const AboutSection = () => {
                     alt="Seakeeper Video" 
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                    <span className="text-white text-xl font-semibold flex items-center gap-2">
+                  <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
+                    <span className="text-white text-xl font-semibold flex items-center gap-2 drop-shadow-lg">
                       Ver video
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="7" y1="17" x2="17" y2="7"></line>
