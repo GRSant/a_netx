@@ -2350,21 +2350,18 @@ const PruebaMarPage = () => {
 
       {/* Main Content */}
       <main className="flex-grow bg-gray-50 py-16">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="text-center mb-12">
             <h1 className="text-4xl sm:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               SOLICITE UNA <span className="text-[#003399]">PRUEBA DE MAR</span>
             </h1>
-            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              Experimente la diferencia de navegar con un sistema Seakeeper instalado. 
-              Complete el formulario y nos pondremos en contacto para organizar su prueba.
-            </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-8 md:p-12 shadow-xl">
-            <form onSubmit={handleSubmit}>
-              <div className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid lg:grid-cols-2 gap-8 items-start">
+            {/* Form - Left Side */}
+            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-xl">
+              <form onSubmit={handleSubmit}>
+                <div className="space-y-5">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Nombre completo *</label>
                     <input
@@ -2387,9 +2384,6 @@ const PruebaMarPage = () => {
                       placeholder="correo@ejemplo.com"
                     />
                   </div>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
                     <input
@@ -2410,47 +2404,76 @@ const PruebaMarPage = () => {
                       placeholder="Ej: Princess 62, Sunseeker 50..."
                     />
                   </div>
-                </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Mensaje o comentarios</label>
+                    <textarea
+                      value={formData.message}
+                      onChange={(e) => setFormData({...formData, message: e.target.value})}
+                      rows={3}
+                      className="form-input-marine resize-none"
+                      placeholder="Cuéntenos más sobre su embarcación..."
+                    />
+                  </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Mensaje o comentarios</label>
-                  <textarea
-                    value={formData.message}
-                    onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    rows={4}
-                    className="form-input-marine resize-none"
-                    placeholder="Cuéntenos más sobre su embarcación y sus necesidades..."
-                  />
-                </div>
+                  <button 
+                    type="submit" 
+                    disabled={isSubmitting} 
+                    className="btn-primary-marine w-full flex items-center justify-center gap-2 py-3"
+                  >
+                    {isSubmitting ? (
+                      <div className="loading-spinner" />
+                    ) : (
+                      <>
+                        <Send size={20} /> 
+                        Solicitar Prueba
+                      </>
+                    )}
+                  </button>
 
-                <button 
-                  type="submit" 
-                  disabled={isSubmitting} 
-                  className="btn-primary-marine w-full flex items-center justify-center gap-2 py-4 text-lg"
-                >
-                  {isSubmitting ? (
-                    <div className="loading-spinner" />
-                  ) : (
-                    <>
-                      <Send size={22} /> 
-                      Solicitar Prueba de Mar
-                    </>
+                  {submitStatus === 'success' && (
+                    <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-center">
+                      <p className="text-green-700 font-medium text-sm">¡Solicitud enviada correctamente!</p>
+                    </div>
                   )}
-                </button>
+                  {submitStatus === 'error' && (
+                    <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-center">
+                      <p className="text-red-700 text-sm">Error al enviar. Inténtelo de nuevo.</p>
+                    </div>
+                  )}
+                </div>
+              </form>
+            </div>
 
-                {submitStatus === 'success' && (
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
-                    <p className="text-green-700 font-medium">¡Solicitud enviada correctamente!</p>
-                    <p className="text-green-600 text-sm mt-1">Nos pondremos en contacto con usted lo antes posible.</p>
-                  </div>
-                )}
-                {submitStatus === 'error' && (
-                  <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
-                    <p className="text-red-700">Error al enviar. Por favor, inténtelo de nuevo.</p>
-                  </div>
-                )}
+            {/* Info - Right Side */}
+            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-xl">
+              <h2 className="text-2xl font-bold text-[#003399] mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                Prueba de Mar en Palma
+              </h2>
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                Ven a comprobar la eficacia de Seakeeper en la bahía de Palma. Realizaremos pruebas en estático y dinámico (entre 3 y 10 nudos), buscando siempre el peor ángulo de oleaje —o usando la estela de los ferrys— para que veas cómo desaparece el balanceo.
+              </p>
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                Nuestras unidades de prueba usan baterías de litio, permitiéndote experimentar el confort de un fondeo silencioso, sin ruidos de motor ni generador. Este sistema de bajo consumo es aplicable a cualquier eslora, desde barcos ligeros hasta grandes yates como el SK 35.
+              </p>
+              
+              <h3 className="text-xl font-bold text-[#003399] mb-3 mt-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                Logística
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Palma está perfectamente conectada con vuelos diarios desde España y Europa. Nos adaptamos a tu agenda y organizamos la prueba cualquier día, incluyendo fines de semana.
+              </p>
+
+              <div className="mt-6 pt-6 border-t border-gray-200">
+                <div className="flex items-center gap-3 text-gray-600">
+                  <MapPin className="text-[#15BABD]" size={20} />
+                  <span>Bahía de Palma de Mallorca</span>
+                </div>
+                <div className="flex items-center gap-3 text-gray-600 mt-3">
+                  <Phone className="text-[#15BABD]" size={20} />
+                  <a href="tel:+34600956792" className="hover:text-[#003399]">+34 600 95 67 92</a>
+                </div>
               </div>
-            </form>
+            </div>
           </div>
         </div>
       </main>
