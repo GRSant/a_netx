@@ -313,6 +313,54 @@ async def delete_work(work_id: str):
     return {"message": "Trabajo eliminado correctamente"}
 
 
+# Translate all existing works
+@api_router.post("/works/translate-all")
+async def translate_all_works():
+    """Translate all existing works that don't have translations"""
+    try:
+        # Find works without translations or with empty translations
+        works = await db.works.find({
+            "$or": [
+                {"translations": {"$exists": False}},
+                {"translations": {}},
+                {"translations": None}
+            ]
+        }).to_list(100)
+        
+        translated_count = 0
+        
+        for work in works:
+            try:
+                # Translate from Spanish (assuming original is Spanish)
+                translations = await translate_text(
+                    work.get('title', ''),
+                    work.get('description', ''),
+                    'es'
+                )
+                
+                if translations:
+                    await db.works.update_one(
+                        {"id": work['id']},
+                        {"$set": {"translations": translations}}
+                    )
+                    translated_count += 1
+                    logger.info(f"Translated work: {work.get('title', 'Unknown')}")
+                    
+            except Exception as e:
+                logger.error(f"Error translating work {work.get('id')}: {e}")
+                continue
+        
+        return {
+            "message": f"Traducidos {translated_count} trabajos",
+            "translated": translated_count,
+            "total": len(works)
+        }
+        
+    except Exception as e:
+        logger.error(f"Error in translate_all_works: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 # Image upload
 @api_router.post("/upload-image")
 async def upload_image(file: UploadFile = File(...)):
