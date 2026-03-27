@@ -3154,9 +3154,32 @@ const DockmatePage = () => {
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
           VENTAJAS DE <span className="text-[#003399]">DOCKMATE</span>
         </h2>
-        <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+        <p className="text-gray-600 text-center mb-8 max-w-2xl mx-auto">
           Descubre por qué Dockmate revoluciona las maniobras de tu embarcación
         </p>
+
+        {/* Video thumbnail */}
+        <a 
+          href="https://www.youtube.com/watch?v=e1Hc7lXuCDk" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="block w-full h-64 md:h-80 rounded-2xl overflow-hidden mb-12 relative group"
+        >
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/q545wa9f_image.png" 
+            alt="Dockmate Video - The Boat Show" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/50 transition-colors">
+            <span className="text-white text-2xl font-semibold flex items-center gap-3">
+              Ver video
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
 
         <div className="space-y-6">
           {ventajas.map((ventaja, index) => (
