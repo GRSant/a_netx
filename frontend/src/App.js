@@ -902,12 +902,23 @@ const AboutSection = () => {
                 <div className="flex items-center justify-center h-28 md:h-36 w-full">
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
-                {/* Placeholder for Dockmate video/image */}
-                <div className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 bg-gray-100 relative">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-gray-400 text-base">Próximamente</span>
+                {/* Dockmate video thumbnail with overlay */}
+                <a href="https://www.youtube.com/watch?v=e1Hc7lXuCDk" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                  <img 
+                    src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/mxjvzyoz_image.png" 
+                    alt="Dockmate Video" 
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                    <span className="text-white text-xl font-semibold flex items-center gap-2">
+                      Ver video
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </span>
                   </div>
-                </div>
+                </a>
                 <Link to="/dockmate" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
                   Productos
                 </Link>
