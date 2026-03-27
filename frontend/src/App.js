@@ -977,6 +977,23 @@ const AboutSection = () => {
               <p className="text-xs text-blue-200 mt-1">Excelente relación coste-calidad</p>
             </div>
           </div>
+
+          {/* Línea verde separadora */}
+          <div className="w-full h-[5px] bg-[#15BABD] mb-10"></div>
+
+          {/* Otras Marcas */}
+          <div className="text-center mb-8">
+            <h3 className="text-2xl md:text-3xl font-bold mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              OTRAS <span className="text-[#003399]">MARCAS</span>
+            </h3>
+            <div className="flex justify-center items-center">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/4vugk8e3_image.png" 
+                alt="Opacmare" 
+                className="h-24 md:h-32 object-contain"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
