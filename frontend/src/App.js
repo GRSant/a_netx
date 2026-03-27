@@ -903,25 +903,14 @@ const AboutSection = () => {
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Placeholder for Dockmate video/image */}
-                <a href="#" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 bg-gray-100 relative">
+                <div className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 bg-gray-100 relative">
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="text-gray-400 text-base">Próximamente</span>
                   </div>
-                </a>
-                {/* Dockmate benefits text box */}
-                <div className="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 mb-4 text-left max-h-64 overflow-y-auto">
-                  <ul className="text-sm text-gray-700 space-y-2">
-                    <li><strong>Control total:</strong> Atraca y desatraca tu embarcación desde cualquier punto del barco con el mando inalámbrico.</li>
-                    <li><strong>Maniobras sin estrés:</strong> Elimina la tensión de las maniobras en puerto, especialmente en espacios reducidos o con viento.</li>
-                    <li><strong>Seguridad aumentada:</strong> Evita golpes y roces al poder controlar la embarcación con total precisión desde la proa o la popa.</li>
-                    <li><strong>Navegación en solitario:</strong> Ideal para quienes navegan solos, sin necesidad de ayuda en los atraques.</li>
-                    <li><strong>Compatible con tu barco:</strong> Se adapta a la mayoría de sistemas de propulsión: fuerabordas, intrabordas, cola y pod drives.</li>
-                    <li><strong>Instalación profesional:</strong> Nuestro equipo técnico certificado garantiza una integración perfecta con tu embarcación.</li>
-                  </ul>
                 </div>
-                <a href="#" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
+                <Link to="/dockmate" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
                   Productos
-                </a>
+                </Link>
               </div>
               
               {/* Seakeeper */}
@@ -946,24 +935,9 @@ const AboutSection = () => {
                     </span>
                   </div>
                 </a>
-                {/* Seakeeper benefits text box */}
-                <div className="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 mb-4 text-left max-h-64 overflow-y-auto">
-                  <ul className="text-sm text-gray-700 space-y-2">
-                    <li><strong>Libertad de fondeo:</strong> No dependes de calas protegidas; puedes tirar el ancla donde más te guste sin que el oleaje arruine el momento.</li>
-                    <li><strong>Adiós al mareo:</strong> Eliminas el miedo de los invitados propensos a marearse, permitiendo que todos se relajen y disfruten.</li>
-                    <li><strong>Efectividad total:</strong> A diferencia de las aletas, funciona al 100% incluso cuando el barco está parado o navegando a baja velocidad.</li>
-                    <li><strong>Navegación sin límites:</strong> Amplías tus días de salida al mar; condiciones que antes te dejarían en puerto ahora son navegables.</li>
-                    <li><strong>Seguridad en el traspaso:</strong> Facilitas el acceso desde la auxiliar (tender) al evitar que el barco principal oscile bruscamente.</li>
-                    <li><strong>Plataforma de pesca estable:</strong> Fundamental para el curricán o pesca de fondo, concentrándote en la captura.</li>
-                    <li><strong>Menos fatiga física:</strong> Evitas el cansancio extremo que produce el esfuerzo constante para compensar el balanceo.</li>
-                    <li><strong>Maniobras de carga seguras:</strong> Iza o bota tu moto de agua o auxiliar con total estabilidad.</li>
-                    <li><strong>Inversión rentable:</strong> Un barco con Seakeeper tiene un valor de reventa mucho más alto.</li>
-                    <li><strong>Confort en puerto:</strong> Neutraliza el molesto balanceo provocado por las estelas de otros barcos.</li>
-                  </ul>
-                </div>
-                <a href="#" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
+                <Link to="/seakeeper" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
                   Productos
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -2996,6 +2970,232 @@ const PoliticaCookiesPage = () => (
   </LegalPage>
 );
 
+// Seakeeper Products Page
+const SeakeeperPage = () => {
+  const { openModal } = useLegalModal();
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const ventajas = [
+    { title: "Libertad de fondeo", desc: "No dependes de calas protegidas; puedes tirar el ancla donde más te guste sin que el oleaje arruine el momento." },
+    { title: "Adiós al mareo", desc: "Eliminas el miedo de los invitados propensos a marearse, permitiendo que todos se relajen y disfruten de la jornada." },
+    { title: "Efectividad total", desc: "A diferencia de las aletas, funciona al 100% incluso cuando el barco está parado o navegando a baja velocidad." },
+    { title: "Navegación sin límites", desc: "Amplías tus días de salida al mar; condiciones que antes te dejarían en puerto ahora son perfectamente navegables." },
+    { title: "Seguridad en el traspaso", desc: "Facilitas el acceso desde la auxiliar (tender) al evitar que el barco principal oscile bruscamente." },
+    { title: "Plataforma de pesca estable", desc: "Fundamental para el curricán o pesca de fondo, permitiendo que los pescadores se concentren en la captura y no en mantener el equilibrio." },
+    { title: "Menos fatiga física", desc: "Evitas el cansancio extremo que produce el esfuerzo constante de los músculos para compensar el balanceo del barco." },
+    { title: "Maniobras de carga seguras", desc: "Iza o bota tu moto de agua o embarcación auxiliar con total estabilidad, reduciendo riesgos de golpes o accidentes." },
+    { title: "Inversión rentable", desc: "Un barco con Seakeeper tiene un valor de reventa mucho más alto y se vende en mucho menos tiempo que uno que no lo tiene." },
+    { title: "Confort en puerto", desc: "Incluso amarrado, neutraliza el molesto balanceo provocado por las estelas de otros barcos o puertos expuestos." }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <div className="relative h-[50vh] md:h-[60vh]">
+        <img 
+          src="https://images.pexels.com/photos/163236/luxury-yacht-boat-speed-water-163236.jpeg?auto=compress&cs=tinysrgb&w=1920" 
+          alt="Seakeeper" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#003399]/80 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 p-8 md:p-16">
+          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 transition-colors">
+            <ChevronLeft size={20} />
+            Volver al inicio
+          </Link>
+          <div className="flex items-center gap-6">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" 
+              alt="Seakeeper" 
+              className="h-16 md:h-24 bg-white/90 rounded-xl p-3"
+            />
+            <div>
+              <h1 className="text-3xl md:text-5xl font-bold text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                SEAKEEPER
+              </h1>
+              <p className="text-white/80 text-lg">Estabilización giroscópica</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="max-w-5xl mx-auto px-6 md:px-12 py-16">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          VENTAJAS DE <span className="text-[#003399]">SEAKEEPER</span>
+        </h2>
+        <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+          Descubre por qué Seakeeper es la mejor inversión para tu embarcación
+        </p>
+
+        <div className="space-y-6">
+          {ventajas.map((ventaja, index) => (
+            <div key={index} className="flex gap-6 items-start bg-gray-50 rounded-2xl p-6 hover:shadow-lg transition-shadow">
+              <div className="flex-shrink-0 w-12 h-12 bg-[#003399] text-white rounded-full flex items-center justify-center font-bold text-xl" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {index + 1}
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                  {ventaja.title}
+                </h3>
+                <p className="text-gray-600">{ventaja.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <Link 
+            to="/prueba-de-mar" 
+            className="inline-flex items-center gap-2 px-8 py-4 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors"
+          >
+            Solicitar Prueba de Mar
+            <ChevronRight size={20} />
+          </Link>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="relative text-white py-12 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url('https://images.pexels.com/photos/1426718/pexels-photo-1426718.jpeg?auto=compress&cs=tinysrgb&w=1920')` }}
+        />
+        <div className="absolute inset-0 bg-[#001a4d]/90" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 text-center">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/jl3s23q0_Next_Wave_Marine_con%20blanco_logo_final.png" 
+            alt="Nextwave Marine" 
+            className="h-12 mx-auto mb-4"
+          />
+          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. Todos los derechos reservados.</p>
+          <div className="flex justify-center gap-6">
+            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">Aviso Legal</button>
+            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">Privacidad</button>
+            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">Cookies</button>
+          </div>
+        </div>
+      </footer>
+      <WhatsAppButton />
+    </div>
+  );
+};
+
+// Dockmate Products Page
+const DockmatePage = () => {
+  const { openModal } = useLegalModal();
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const ventajas = [
+    { title: "Control total", desc: "Atraca y desatraca tu embarcación desde cualquier punto del barco con el mando inalámbrico." },
+    { title: "Maniobras sin estrés", desc: "Elimina la tensión de las maniobras en puerto, especialmente en espacios reducidos o con viento." },
+    { title: "Seguridad aumentada", desc: "Evita golpes y roces al poder controlar la embarcación con total precisión desde la proa o la popa." },
+    { title: "Navegación en solitario", desc: "Ideal para quienes navegan solos, sin necesidad de ayuda en los atraques." },
+    { title: "Compatible con tu barco", desc: "Se adapta a la mayoría de sistemas de propulsión: fuerabordas, intrabordas, cola y pod drives." },
+    { title: "Instalación profesional", desc: "Nuestro equipo técnico certificado garantiza una integración perfecta con tu embarcación." },
+    { title: "Facilidad de uso", desc: "Interfaz intuitiva que permite controlar tu barco con la máxima precisión desde el primer momento." },
+    { title: "Ahorro de tiempo", desc: "Reduce significativamente el tiempo necesario para las maniobras de atraque y desatraque." }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <div className="relative h-[50vh] md:h-[60vh]">
+        <img 
+          src="https://images.pexels.com/photos/1007836/pexels-photo-1007836.jpeg?auto=compress&cs=tinysrgb&w=1920" 
+          alt="Dockmate" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#003399]/80 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 p-8 md:p-16">
+          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 transition-colors">
+            <ChevronLeft size={20} />
+            Volver al inicio
+          </Link>
+          <div className="flex items-center gap-6">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" 
+              alt="Dockmate" 
+              className="h-16 md:h-24 bg-white/90 rounded-xl p-3"
+            />
+            <div>
+              <h1 className="text-3xl md:text-5xl font-bold text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                DOCKMATE
+              </h1>
+              <p className="text-white/80 text-lg">Control remoto de maniobras</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="max-w-5xl mx-auto px-6 md:px-12 py-16">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          VENTAJAS DE <span className="text-[#003399]">DOCKMATE</span>
+        </h2>
+        <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+          Descubre por qué Dockmate revoluciona las maniobras de tu embarcación
+        </p>
+
+        <div className="space-y-6">
+          {ventajas.map((ventaja, index) => (
+            <div key={index} className="flex gap-6 items-start bg-gray-50 rounded-2xl p-6 hover:shadow-lg transition-shadow">
+              <div className="flex-shrink-0 w-12 h-12 bg-[#003399] text-white rounded-full flex items-center justify-center font-bold text-xl" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {index + 1}
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                  {ventaja.title}
+                </h3>
+                <p className="text-gray-600">{ventaja.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <Link 
+            to="/#contact" 
+            className="inline-flex items-center gap-2 px-8 py-4 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors"
+          >
+            Contactar
+            <ChevronRight size={20} />
+          </Link>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="relative text-white py-12 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url('https://images.pexels.com/photos/1426718/pexels-photo-1426718.jpeg?auto=compress&cs=tinysrgb&w=1920')` }}
+        />
+        <div className="absolute inset-0 bg-[#001a4d]/90" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 text-center">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/jl3s23q0_Next_Wave_Marine_con%20blanco_logo_final.png" 
+            alt="Nextwave Marine" 
+            className="h-12 mx-auto mb-4"
+          />
+          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. Todos los derechos reservados.</p>
+          <div className="flex justify-center gap-6">
+            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">Aviso Legal</button>
+            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">Privacidad</button>
+            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">Cookies</button>
+          </div>
+        </div>
+      </footer>
+      <WhatsAppButton />
+    </div>
+  );
+};
+
 // Home Page
 const HomePage = () => {
   useEffect(() => {
@@ -3028,6 +3228,8 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/trabajos" element={<WorksPage />} />
                 <Route path="/prueba-de-mar" element={<PruebaMarPage />} />
+                <Route path="/seakeeper" element={<SeakeeperPage />} />
+                <Route path="/dockmate" element={<DockmatePage />} />
               </Routes>
               <CookieBanner />
               <AvisoLegalModal />
