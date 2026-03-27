@@ -954,7 +954,7 @@ const AboutSection = () => {
           </div>
 
           {/* 3 Cuadros de características */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
             <div className="bg-[#003399] text-white p-5 rounded-xl text-center">
               <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
                 <Shield className="w-5 h-5" />
@@ -977,22 +977,24 @@ const AboutSection = () => {
               <p className="text-xs text-blue-200 mt-1">Excelente relación coste-calidad</p>
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* Línea verde separadora */}
-          <div className="w-full h-[5px] bg-[#15BABD] mb-10"></div>
+      {/* Línea turquesa separadora - ancho completo */}
+      <div className="w-full h-[3px] bg-[#15BABD]"></div>
 
-          {/* Otras Marcas */}
-          <div className="text-center mb-8">
-            <h3 className="text-2xl md:text-3xl font-bold mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              OTRAS <span className="text-[#003399]">MARCAS</span>
-            </h3>
-            <div className="flex justify-center items-center">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/4vugk8e3_image.png" 
-                alt="Opacmare" 
-                className="h-24 md:h-32 object-contain"
-              />
-            </div>
+      {/* Otras Marcas */}
+      <div className="bg-white py-12">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
+          <h3 className="text-2xl md:text-3xl font-bold mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            OTRAS <span className="text-[#003399]">MARCAS</span>
+          </h3>
+          <div className="flex justify-center items-center">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/qmsqxsuy_logo%20opacmare.png" 
+              alt="Opacmare" 
+              className="h-24 md:h-32 object-contain"
+            />
           </div>
         </div>
       </div>
