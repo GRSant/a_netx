@@ -232,6 +232,7 @@ const translations = {
       qualityDesc: "Excelente relación coste-calidad",
       otherBrands: "OTRAS",
       otherBrandsHighlight: "MARCAS",
+      visitOpacmare: "Visitar Opacmare",
       seaTrialTitle: "SOLICITE UNA PRUEBA DE MAR",
       seaTrialButton: "Solicitar",
       requestSeaTrial: "Solicitar Prueba de Mar"
@@ -453,6 +454,7 @@ const translations = {
       qualityDesc: "Excellent value for money",
       otherBrands: "OTHER",
       otherBrandsHighlight: "BRANDS",
+      visitOpacmare: "Visit Opacmare",
       seaTrialTitle: "REQUEST A SEA TRIAL",
       seaTrialButton: "Request",
       requestSeaTrial: "Request Sea Trial"
@@ -674,6 +676,7 @@ const translations = {
       qualityDesc: "Hervorragendes Preis-Leistungs-Verhältnis",
       otherBrands: "ANDERE",
       otherBrandsHighlight: "MARKEN",
+      visitOpacmare: "Opacmare besuchen",
       seaTrialTitle: "PROBEFAHRT AUF SEE ANFRAGEN",
       seaTrialButton: "Anfragen",
       requestSeaTrial: "Probefahrt anfragen"
@@ -895,6 +898,7 @@ const translations = {
       qualityDesc: "Eccellente rapporto qualità-prezzo",
       otherBrands: "ALTRI",
       otherBrandsHighlight: "MARCHI",
+      visitOpacmare: "Visita Opacmare",
       seaTrialTitle: "RICHIEDI UNA PROVA IN MARE",
       seaTrialButton: "Richiedi",
       requestSeaTrial: "Richiedi Prova in Mare"
@@ -1392,12 +1396,20 @@ const AboutSection = () => {
           <h3 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
             {t.homepage.otherBrands} <span className="text-[#003399]">{t.homepage.otherBrandsHighlight}</span>
           </h3>
-          <div className="flex justify-center items-center">
+          <div className="flex flex-col justify-center items-center gap-6">
             <img 
               src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/qmsqxsuy_logo%20opacmare.png" 
               alt="Opacmare" 
               className="h-12 md:h-16 object-contain opacity-40 grayscale"
             />
+            <a 
+              href="https://www.opacmare.it" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
+            >
+              {t.homepage?.visitOpacmare || "Visitar Opacmare"}
+            </a>
           </div>
         </div>
       </div>
