@@ -2254,6 +2254,79 @@ const WhatsAppButton = () => {
   );
 };
 
+// Cookie Consent Banner
+const CookieBanner = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  useEffect(() => {
+    const cookieConsent = localStorage.getItem('cookieConsent');
+    if (!cookieConsent) {
+      setTimeout(() => {
+        setIsVisible(true);
+        setTimeout(() => setIsAnimating(true), 50);
+      }, 1000);
+    }
+  }, []);
+
+  const handleAccept = () => {
+    localStorage.setItem('cookieConsent', 'accepted');
+    setIsAnimating(false);
+    setTimeout(() => setIsVisible(false), 300);
+  };
+
+  const handleReject = () => {
+    localStorage.setItem('cookieConsent', 'rejected');
+    setIsAnimating(false);
+    setTimeout(() => setIsVisible(false), 300);
+  };
+
+  const handleCustomize = () => {
+    // Por ahora, redirigir a la política de cookies
+    window.location.href = '/politica-cookies';
+  };
+
+  if (!isVisible) return null;
+
+  return (
+    <div className={`fixed inset-0 z-50 flex items-end justify-center transition-opacity duration-300 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}>
+      {/* Overlay semitransparente */}
+      <div className="absolute inset-0 bg-[#003399]/40 backdrop-blur-sm" onClick={handleAccept} />
+      
+      {/* Banner */}
+      <div className={`relative w-full max-w-2xl mx-4 mb-6 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl p-6 md:p-8 transform transition-transform duration-300 ${isAnimating ? 'translate-y-0' : 'translate-y-full'}`}>
+        <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          Valoramos tu privacidad
+        </h3>
+        <p className="text-gray-600 text-sm md:text-base mb-6 leading-relaxed">
+          Usamos cookies para mejorar su experiencia de navegación, mostrarle anuncios o contenidos personalizados y analizar nuestro tráfico. Al hacer clic en "Aceptar todo" usted da su consentimiento a nuestro uso de las cookies.
+        </p>
+        
+        <div className="flex flex-col sm:flex-row gap-3">
+          <button
+            onClick={handleCustomize}
+            className="px-6 py-3 border-2 border-[#003399] text-[#003399] font-semibold rounded-lg hover:bg-[#003399]/10 transition-colors"
+          >
+            Personalizar
+          </button>
+          <button
+            onClick={handleReject}
+            className="px-6 py-3 border-2 border-[#003399] text-[#003399] font-semibold rounded-lg hover:bg-[#003399]/10 transition-colors"
+          >
+            Rechazar todo
+          </button>
+          <button
+            onClick={handleAccept}
+            className="px-6 py-3 bg-[#003399] text-white font-semibold rounded-lg hover:bg-[#002266] transition-colors"
+          >
+            Aceptar todo
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // Legal Pages
 const LegalPage = ({ title, children }) => {
   const { t } = useLanguage();
@@ -2650,6 +2723,7 @@ function App() {
               <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
               <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
             </Routes>
+            <CookieBanner />
           </BrowserRouter>
         </AuthProvider>
       </LanguageProvider>
