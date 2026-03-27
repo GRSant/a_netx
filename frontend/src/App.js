@@ -131,6 +131,53 @@ const translations = {
       cookies: "Política de Cookies",
       rights: "Todos los derechos reservados."
     },
+    legalModal: {
+      title: "AVISO LEGAL",
+      section1Title: "1. Datos Identificativos",
+      company: "Empresa",
+      address: "Dirección",
+      phone: "Teléfono",
+      email: "Correo electrónico",
+      section2Title: "2. Objeto",
+      section2Text: "El presente aviso legal regula el uso del sitio web www.nextwave-marine.com, del que es titular NextWave Marine SL. La navegación por el sitio web atribuye la condición de usuario e implica la aceptación plena y sin reservas de todas las disposiciones incluidas en este Aviso Legal.",
+      section3Title: "3. Propiedad Intelectual",
+      section3Text: "Todos los contenidos del sitio web (textos, fotografías, gráficos, imágenes, tecnología, software, diseño gráfico, etc.) son propiedad intelectual de NextWave Marine SL o de terceros, sin que puedan entenderse cedidos al usuario ninguno de los derechos de explotación reconocidos por la normativa vigente.",
+      section4Title: "4. Condiciones de Uso",
+      section4Text: "El usuario se compromete a hacer un uso adecuado de los contenidos y servicios que NextWave Marine SL ofrece a través de su sitio web, absteniéndose de emplearlos para actividades ilícitas o contrarias a la buena fe.",
+      section5Title: "5. Protección de Datos",
+      section5Text: "De conformidad con lo establecido en el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales, le informamos que los datos personales que nos proporcione serán tratados con la finalidad de gestionar su consulta y mantenerle informado de nuestros servicios.",
+      section6Title: "6. Legislación Aplicable",
+      section6Text: "Las presentes condiciones se rigen por la legislación española. Para cualquier controversia que pudiera derivarse del acceso o uso de este sitio web, las partes se someten a los Juzgados y Tribunales de Palma de Mallorca."
+    },
+    privacyModal: {
+      title: "POLÍTICA DE PRIVACIDAD",
+      section1Title: "1. Responsable del Tratamiento",
+      section1Text: "NextWave Marine SL, con CIF B26952044 y domicilio en Son Puig 19, Palma (07011), es el responsable del tratamiento de sus datos personales.",
+      section2Title: "2. Finalidad del Tratamiento",
+      section2Text: "Los datos que nos facilite serán tratados con las siguientes finalidades: Gestionar las consultas realizadas a través del formulario de contacto. Enviar información comercial sobre nuestros productos y servicios, siempre que haya dado su consentimiento.",
+      section3Title: "3. Legitimación",
+      section3Text: "La base legal para el tratamiento de sus datos es: El consentimiento del interesado. La ejecución de un contrato o medidas precontractuales. El interés legítimo del responsable.",
+      section4Title: "4. Destinatarios",
+      section4Text: "No se cederán datos a terceros, salvo obligación legal o para la prestación del servicio contratado.",
+      section5Title: "5. Derechos",
+      section5Text: "Puede ejercer sus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición enviando un correo a info@nextwave-marine.com.",
+      section6Title: "6. Conservación",
+      section6Text: "Sus datos se conservarán mientras se mantenga la relación comercial y durante el tiempo necesario para cumplir con las obligaciones legales."
+    },
+    cookiesModal: {
+      title: "POLÍTICA DE COOKIES",
+      section1Title: "1. ¿Qué son las cookies?",
+      section1Text: "Las cookies son pequeños archivos de texto que se almacenan en su dispositivo cuando visita un sitio web. Permiten que el sitio recuerde sus acciones y preferencias durante un período de tiempo.",
+      section2Title: "2. Tipos de cookies que utilizamos",
+      technicalCookies: "Cookies técnicas",
+      technicalCookiesText: "Necesarias para el funcionamiento básico del sitio web.",
+      analyticsCookies: "Cookies analíticas",
+      analyticsCookiesText: "Nos permiten analizar el uso del sitio para mejorar nuestros servicios.",
+      section3Title: "3. Gestión de cookies",
+      section3Text: "Puede configurar su navegador para rechazar cookies o para que le avise cuando se envían. Sin embargo, algunas funciones del sitio podrían no funcionar correctamente.",
+      section4Title: "4. Más información",
+      section4Text: "Para más información sobre el uso de cookies, puede contactarnos en info@nextwave-marine.com."
+    },
     login: {
       title: "ACCESO ADMINISTRADOR",
       email: "Email",
@@ -290,6 +337,53 @@ const translations = {
       privacy: "Privacy Policy",
       cookies: "Cookie Policy",
       rights: "All rights reserved."
+    },
+    legalModal: {
+      title: "LEGAL NOTICE",
+      section1Title: "1. Identification Data",
+      company: "Company",
+      address: "Address",
+      phone: "Phone",
+      email: "Email",
+      section2Title: "2. Purpose",
+      section2Text: "This legal notice regulates the use of the website www.nextwave-marine.com, owned by NextWave Marine SL. Browsing the website grants the status of user and implies full and unreserved acceptance of all provisions included in this Legal Notice.",
+      section3Title: "3. Intellectual Property",
+      section3Text: "All website content (texts, photographs, graphics, images, technology, software, graphic design, etc.) is the intellectual property of NextWave Marine SL or third parties, and none of the exploitation rights recognized by current regulations may be understood as transferred to the user.",
+      section4Title: "4. Terms of Use",
+      section4Text: "The user agrees to make appropriate use of the content and services that NextWave Marine SL offers through its website, refraining from using them for illegal activities or activities contrary to good faith.",
+      section5Title: "5. Data Protection",
+      section5Text: "In accordance with Regulation (EU) 2016/679 (GDPR) and Organic Law 3/2018 on Personal Data Protection, we inform you that the personal data you provide will be processed for the purpose of managing your inquiry and keeping you informed of our services.",
+      section6Title: "6. Applicable Law",
+      section6Text: "These conditions are governed by Spanish law. For any dispute that may arise from access to or use of this website, the parties submit to the Courts and Tribunals of Palma de Mallorca."
+    },
+    privacyModal: {
+      title: "PRIVACY POLICY",
+      section1Title: "1. Data Controller",
+      section1Text: "NextWave Marine SL, with CIF B26952044 and address at Son Puig 19, Palma (07011), is the controller responsible for your personal data.",
+      section2Title: "2. Purpose of Processing",
+      section2Text: "The data you provide will be processed for the following purposes: Managing inquiries made through the contact form. Sending commercial information about our products and services, provided you have given your consent.",
+      section3Title: "3. Legal Basis",
+      section3Text: "The legal basis for processing your data is: The consent of the data subject. The execution of a contract or pre-contractual measures. The legitimate interest of the controller.",
+      section4Title: "4. Recipients",
+      section4Text: "Data will not be transferred to third parties, except by legal obligation or for the provision of the contracted service.",
+      section5Title: "5. Rights",
+      section5Text: "You may exercise your rights of access, rectification, erasure, restriction, portability and objection by sending an email to info@nextwave-marine.com.",
+      section6Title: "6. Retention",
+      section6Text: "Your data will be kept as long as the commercial relationship is maintained and for the time necessary to comply with legal obligations."
+    },
+    cookiesModal: {
+      title: "COOKIE POLICY",
+      section1Title: "1. What are cookies?",
+      section1Text: "Cookies are small text files that are stored on your device when you visit a website. They allow the site to remember your actions and preferences over a period of time.",
+      section2Title: "2. Types of cookies we use",
+      technicalCookies: "Technical cookies",
+      technicalCookiesText: "Necessary for the basic functioning of the website.",
+      analyticsCookies: "Analytics cookies",
+      analyticsCookiesText: "Allow us to analyze the use of the site to improve our services.",
+      section3Title: "3. Cookie management",
+      section3Text: "You can configure your browser to reject cookies or to notify you when they are sent. However, some site features may not work properly.",
+      section4Title: "4. More information",
+      section4Text: "For more information about the use of cookies, you can contact us at info@nextwave-marine.com."
     },
     login: {
       title: "ADMIN ACCESS",
@@ -451,6 +545,53 @@ const translations = {
       cookies: "Cookie-Richtlinie",
       rights: "Alle Rechte vorbehalten."
     },
+    legalModal: {
+      title: "IMPRESSUM",
+      section1Title: "1. Identifikationsdaten",
+      company: "Unternehmen",
+      address: "Adresse",
+      phone: "Telefon",
+      email: "E-Mail",
+      section2Title: "2. Gegenstand",
+      section2Text: "Dieses Impressum regelt die Nutzung der Website www.nextwave-marine.com, deren Eigentümer NextWave Marine SL ist. Das Surfen auf der Website verleiht den Status eines Nutzers und impliziert die vollständige und vorbehaltlose Annahme aller in diesem Impressum enthaltenen Bestimmungen.",
+      section3Title: "3. Geistiges Eigentum",
+      section3Text: "Alle Inhalte der Website (Texte, Fotos, Grafiken, Bilder, Technologie, Software, Grafikdesign usw.) sind geistiges Eigentum von NextWave Marine SL oder Dritten, und keines der nach geltendem Recht anerkannten Verwertungsrechte gilt als an den Nutzer übertragen.",
+      section4Title: "4. Nutzungsbedingungen",
+      section4Text: "Der Nutzer verpflichtet sich, die Inhalte und Dienste, die NextWave Marine SL über seine Website anbietet, angemessen zu nutzen und von deren Verwendung für rechtswidrige oder gegen Treu und Glauben verstoßende Aktivitäten abzusehen.",
+      section5Title: "5. Datenschutz",
+      section5Text: "Gemäß der Verordnung (EU) 2016/679 (DSGVO) und dem Organgesetz 3/2018 zum Schutz personenbezogener Daten informieren wir Sie, dass die von Ihnen bereitgestellten personenbezogenen Daten zum Zweck der Verwaltung Ihrer Anfrage und zur Information über unsere Dienstleistungen verarbeitet werden.",
+      section6Title: "6. Anwendbares Recht",
+      section6Text: "Diese Bedingungen unterliegen spanischem Recht. Für alle Streitigkeiten, die sich aus dem Zugang oder der Nutzung dieser Website ergeben können, unterwerfen sich die Parteien den Gerichten von Palma de Mallorca."
+    },
+    privacyModal: {
+      title: "DATENSCHUTZERKLÄRUNG",
+      section1Title: "1. Verantwortlicher",
+      section1Text: "NextWave Marine SL, mit CIF B26952044 und Sitz in Son Puig 19, Palma (07011), ist der für Ihre personenbezogenen Daten Verantwortliche.",
+      section2Title: "2. Zweck der Verarbeitung",
+      section2Text: "Die von Ihnen bereitgestellten Daten werden für folgende Zwecke verarbeitet: Verwaltung von Anfragen über das Kontaktformular. Versand von kommerziellen Informationen über unsere Produkte und Dienstleistungen, sofern Sie Ihre Einwilligung erteilt haben.",
+      section3Title: "3. Rechtsgrundlage",
+      section3Text: "Die Rechtsgrundlage für die Verarbeitung Ihrer Daten ist: Die Einwilligung der betroffenen Person. Die Durchführung eines Vertrags oder vorvertraglicher Maßnahmen. Das berechtigte Interesse des Verantwortlichen.",
+      section4Title: "4. Empfänger",
+      section4Text: "Daten werden nicht an Dritte weitergegeben, außer aufgrund gesetzlicher Verpflichtung oder zur Erbringung der vertraglich vereinbarten Leistung.",
+      section5Title: "5. Rechte",
+      section5Text: "Sie können Ihre Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit und Widerspruch ausüben, indem Sie eine E-Mail an info@nextwave-marine.com senden.",
+      section6Title: "6. Aufbewahrung",
+      section6Text: "Ihre Daten werden aufbewahrt, solange die Geschäftsbeziehung besteht und für die zur Erfüllung gesetzlicher Verpflichtungen erforderliche Zeit."
+    },
+    cookiesModal: {
+      title: "COOKIE-RICHTLINIE",
+      section1Title: "1. Was sind Cookies?",
+      section1Text: "Cookies sind kleine Textdateien, die auf Ihrem Gerät gespeichert werden, wenn Sie eine Website besuchen. Sie ermöglichen es der Website, sich Ihre Aktionen und Einstellungen über einen bestimmten Zeitraum zu merken.",
+      section2Title: "2. Arten von Cookies, die wir verwenden",
+      technicalCookies: "Technische Cookies",
+      technicalCookiesText: "Notwendig für die grundlegende Funktion der Website.",
+      analyticsCookies: "Analyse-Cookies",
+      analyticsCookiesText: "Ermöglichen uns die Analyse der Nutzung der Website zur Verbesserung unserer Dienste.",
+      section3Title: "3. Cookie-Verwaltung",
+      section3Text: "Sie können Ihren Browser so konfigurieren, dass Cookies abgelehnt werden oder Sie benachrichtigt werden, wenn sie gesendet werden. Einige Funktionen der Website funktionieren jedoch möglicherweise nicht ordnungsgemäß.",
+      section4Title: "4. Weitere Informationen",
+      section4Text: "Für weitere Informationen zur Verwendung von Cookies können Sie uns unter info@nextwave-marine.com kontaktieren."
+    },
     login: {
       title: "ADMIN-ZUGANG",
       email: "E-Mail",
@@ -610,6 +751,53 @@ const translations = {
       privacy: "Informativa sulla Privacy",
       cookies: "Politica dei Cookie",
       rights: "Tutti i diritti riservati."
+    },
+    legalModal: {
+      title: "NOTE LEGALI",
+      section1Title: "1. Dati Identificativi",
+      company: "Azienda",
+      address: "Indirizzo",
+      phone: "Telefono",
+      email: "Email",
+      section2Title: "2. Oggetto",
+      section2Text: "Il presente avviso legale regola l'uso del sito web www.nextwave-marine.com, di proprietà di NextWave Marine SL. La navigazione nel sito web attribuisce la condizione di utente e implica l'accettazione piena e senza riserve di tutte le disposizioni incluse in questo Avviso Legale.",
+      section3Title: "3. Proprietà Intellettuale",
+      section3Text: "Tutti i contenuti del sito web (testi, fotografie, grafica, immagini, tecnologia, software, design grafico, ecc.) sono proprietà intellettuale di NextWave Marine SL o di terzi, senza che possano intendersi ceduti all'utente alcuno dei diritti di sfruttamento riconosciuti dalla normativa vigente.",
+      section4Title: "4. Condizioni d'Uso",
+      section4Text: "L'utente si impegna a fare un uso adeguato dei contenuti e dei servizi che NextWave Marine SL offre attraverso il suo sito web, astenendosi dall'utilizzarli per attività illecite o contrarie alla buona fede.",
+      section5Title: "5. Protezione dei Dati",
+      section5Text: "In conformità con il Regolamento (UE) 2016/679 (GDPR) e la Legge Organica 3/2018 sulla Protezione dei Dati Personali, La informiamo che i dati personali che ci fornirà saranno trattati al fine di gestire la Sua richiesta e tenerLa informato sui nostri servizi.",
+      section6Title: "6. Legislazione Applicabile",
+      section6Text: "Le presenti condizioni sono regolate dalla legislazione spagnola. Per qualsiasi controversia che possa derivare dall'accesso o dall'uso di questo sito web, le parti si sottopongono ai Tribunali di Palma di Maiorca."
+    },
+    privacyModal: {
+      title: "INFORMATIVA SULLA PRIVACY",
+      section1Title: "1. Titolare del Trattamento",
+      section1Text: "NextWave Marine SL, con CIF B26952044 e sede in Son Puig 19, Palma (07011), è il titolare del trattamento dei Suoi dati personali.",
+      section2Title: "2. Finalità del Trattamento",
+      section2Text: "I dati che ci fornirà saranno trattati per le seguenti finalità: Gestire le richieste effettuate tramite il modulo di contatto. Inviare informazioni commerciali sui nostri prodotti e servizi, sempre che abbia dato il Suo consenso.",
+      section3Title: "3. Base Giuridica",
+      section3Text: "La base giuridica per il trattamento dei Suoi dati è: Il consenso dell'interessato. L'esecuzione di un contratto o di misure precontrattuali. L'interesse legittimo del titolare.",
+      section4Title: "4. Destinatari",
+      section4Text: "I dati non saranno ceduti a terzi, salvo obbligo legale o per la prestazione del servizio contrattato.",
+      section5Title: "5. Diritti",
+      section5Text: "Può esercitare i Suoi diritti di accesso, rettifica, cancellazione, limitazione, portabilità e opposizione inviando un'email a info@nextwave-marine.com.",
+      section6Title: "6. Conservazione",
+      section6Text: "I Suoi dati saranno conservati finché si mantiene il rapporto commerciale e per il tempo necessario ad adempiere agli obblighi legali."
+    },
+    cookiesModal: {
+      title: "POLITICA DEI COOKIE",
+      section1Title: "1. Cosa sono i cookie?",
+      section1Text: "I cookie sono piccoli file di testo che vengono memorizzati sul Suo dispositivo quando visita un sito web. Permettono al sito di ricordare le Sue azioni e preferenze per un periodo di tempo.",
+      section2Title: "2. Tipi di cookie che utilizziamo",
+      technicalCookies: "Cookie tecnici",
+      technicalCookiesText: "Necessari per il funzionamento di base del sito web.",
+      analyticsCookies: "Cookie analitici",
+      analyticsCookiesText: "Ci permettono di analizzare l'uso del sito per migliorare i nostri servizi.",
+      section3Title: "3. Gestione dei cookie",
+      section3Text: "Può configurare il Suo browser per rifiutare i cookie o per essere avvisato quando vengono inviati. Tuttavia, alcune funzioni del sito potrebbero non funzionare correttamente.",
+      section4Title: "4. Maggiori informazioni",
+      section4Text: "Per maggiori informazioni sull'uso dei cookie, può contattarci a info@nextwave-marine.com."
     },
     login: {
       title: "ACCESSO ADMIN",
@@ -2520,6 +2708,7 @@ const useLegalModal = () => useContext(LegalModalContext);
 // Aviso Legal Modal
 const AvisoLegalModal = () => {
   const { activeModal, closeModal } = useLegalModal();
+  const { t } = useLanguage();
   
   if (activeModal !== 'avisoLegal') return null;
   
@@ -2530,7 +2719,7 @@ const AvisoLegalModal = () => {
         {/* Header */}
         <div className="bg-[#003399] text-white p-6 flex justify-between items-center">
           <h2 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-            AVISO LEGAL
+            {t.legalModal.title}
           </h2>
           <button 
             onClick={closeModal}
@@ -2544,56 +2733,48 @@ const AvisoLegalModal = () => {
         <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(85vh-100px)]">
           <div className="space-y-6">
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">1. Datos Identificativos</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section1Title}</h3>
               <div className="bg-gray-50 rounded-xl p-4 space-y-2">
-                <p><strong>Empresa:</strong> NextWave Marine SL</p>
+                <p><strong>{t.legalModal.company}:</strong> NextWave Marine SL</p>
                 <p><strong>CIF:</strong> B26952044</p>
-                <p><strong>Dirección:</strong> Son Puig 19, Palma (07011), Illes Balears, España</p>
-                <p><strong>Teléfono:</strong> <a href="tel:+34600956792" className="text-[#15BABD] hover:underline">+34 600 95 67 92</a></p>
-                <p><strong>Correo electrónico:</strong> <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a></p>
+                <p><strong>{t.legalModal.address}:</strong> Son Puig 19, Palma (07011), Illes Balears, España</p>
+                <p><strong>{t.legalModal.phone}:</strong> <a href="tel:+34600956792" className="text-[#15BABD] hover:underline">+34 600 95 67 92</a></p>
+                <p><strong>{t.legalModal.email}:</strong> <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a></p>
               </div>
             </section>
             
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">2. Objeto</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section2Title}</h3>
               <p className="text-gray-600 leading-relaxed">
-                El presente aviso legal regula el uso del sitio web www.nextwave-marine.com, del que es titular NextWave Marine SL.
-                La navegación por el sitio web atribuye la condición de usuario e implica la aceptación plena y sin reservas de todas
-                las disposiciones incluidas en este Aviso Legal.
+                {t.legalModal.section2Text}
               </p>
             </section>
             
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">3. Propiedad Intelectual</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section3Title}</h3>
               <p className="text-gray-600 leading-relaxed">
-                Todos los contenidos del sitio web (textos, fotografías, gráficos, imágenes, tecnología, software, diseño gráfico, etc.)
-                son propiedad intelectual de NextWave Marine SL o de terceros, sin que puedan entenderse cedidos al usuario ninguno
-                de los derechos de explotación reconocidos por la normativa vigente.
+                {t.legalModal.section3Text}
               </p>
             </section>
             
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">4. Condiciones de Uso</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section4Title}</h3>
               <p className="text-gray-600 leading-relaxed">
-                El usuario se compromete a hacer un uso adecuado de los contenidos y servicios que NextWave Marine SL ofrece
-                a través de su sitio web, absteniéndose de emplearlos para actividades ilícitas o contrarias a la buena fe.
+                {t.legalModal.section4Text}
               </p>
             </section>
             
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">5. Protección de Datos</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section5Title}</h3>
               <p className="text-gray-600 leading-relaxed">
-                De conformidad con lo establecido en el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 de Protección
-                de Datos Personales, le informamos que los datos personales que nos proporcione serán tratados con la finalidad
-                de gestionar su consulta y mantenerle informado de nuestros servicios.
+                {t.legalModal.section5Text}
               </p>
             </section>
             
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">6. Legislación Aplicable</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section6Title}</h3>
               <p className="text-gray-600 leading-relaxed">
-                Las presentes condiciones se rigen por la legislación española. Para cualquier controversia que pudiera derivarse
-                del acceso o uso de este sitio web, las partes se someten a los Juzgados y Tribunales de Palma de Mallorca.
+                {t.legalModal.section6Text}
               </p>
             </section>
           </div>
@@ -2606,6 +2787,7 @@ const AvisoLegalModal = () => {
 // Política de Privacidad Modal
 const PrivacidadModal = () => {
   const { activeModal, closeModal } = useLegalModal();
+  const { t } = useLanguage();
   
   if (activeModal !== 'privacidad') return null;
   
@@ -2616,7 +2798,7 @@ const PrivacidadModal = () => {
         {/* Header */}
         <div className="bg-[#003399] text-white p-6 flex justify-between items-center">
           <h2 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-            POLÍTICA DE PRIVACIDAD
+            {t.privacyModal.title}
           </h2>
           <button 
             onClick={closeModal}
@@ -2630,69 +2812,44 @@ const PrivacidadModal = () => {
         <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(85vh-100px)]">
           <div className="space-y-6">
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">1. Responsable del Tratamiento</h3>
-              <div className="bg-gray-50 rounded-xl p-4 space-y-2">
-                <p><strong>Empresa:</strong> NextWave Marine SL</p>
-                <p><strong>CIF:</strong> B26952044</p>
-                <p><strong>Dirección:</strong> Son Puig 19, Palma (07011), Illes Balears, España</p>
-                <p><strong>Teléfono:</strong> <a href="tel:+34600956792" className="text-[#15BABD] hover:underline">+34 600 95 67 92</a></p>
-                <p><strong>Correo electrónico:</strong> <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a></p>
-              </div>
-            </section>
-            
-            <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">2. Finalidad del Tratamiento</h3>
-              <p className="text-gray-600 leading-relaxed mb-3">
-                En NextWave Marine SL tratamos la información que nos facilitan las personas interesadas con los siguientes fines:
-              </p>
-              <ul className="list-disc list-inside text-gray-600 space-y-1">
-                <li>Gestionar las consultas realizadas a través del formulario de contacto</li>
-                <li>Enviar información comercial sobre nuestros productos y servicios (con consentimiento previo)</li>
-                <li>Gestionar las solicitudes de pruebas de mar</li>
-                <li>Mantener la relación comercial con nuestros clientes</li>
-              </ul>
-            </section>
-            
-            <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">3. Legitimación</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section1Title}</h3>
               <p className="text-gray-600 leading-relaxed">
-                La base legal para el tratamiento de sus datos es el consentimiento del interesado y/o la ejecución de un contrato
-                o relación precontractual. La oferta prospectiva de productos y servicios está basada en el consentimiento que se le solicita.
+                {t.privacyModal.section1Text}
               </p>
             </section>
             
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">4. Conservación de Datos</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section2Title}</h3>
               <p className="text-gray-600 leading-relaxed">
-                Los datos personales proporcionados se conservarán mientras se mantenga la relación comercial o durante los años
-                necesarios para cumplir con las obligaciones legales. Cuando ya no sean necesarios para tal fin, se suprimirán
-                con medidas de seguridad adecuadas.
+                {t.privacyModal.section2Text}
               </p>
             </section>
             
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">5. Destinatarios</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section3Title}</h3>
               <p className="text-gray-600 leading-relaxed">
-                No se cederán datos a terceros, salvo obligación legal o para la prestación del servicio contratado
-                (como empresas de transporte o entidades financieras).
+                {t.privacyModal.section3Text}
               </p>
             </section>
             
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">6. Derechos del Usuario</h3>
-              <p className="text-gray-600 leading-relaxed mb-3">
-                Puede ejercer los siguientes derechos:
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section4Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.privacyModal.section4Text}
               </p>
-              <ul className="list-disc list-inside text-gray-600 space-y-1">
-                <li><strong>Acceso:</strong> conocer qué datos personales tratamos</li>
-                <li><strong>Rectificación:</strong> modificar datos inexactos</li>
-                <li><strong>Supresión:</strong> solicitar la eliminación de sus datos</li>
-                <li><strong>Oposición:</strong> oponerse al tratamiento de sus datos</li>
-                <li><strong>Portabilidad:</strong> recibir sus datos en formato estructurado</li>
-                <li><strong>Limitación:</strong> solicitar la limitación del tratamiento</li>
-              </ul>
-              <p className="text-gray-600 leading-relaxed mt-3">
-                Para ejercer estos derechos, puede contactar con nosotros en <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section5Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.privacyModal.section5Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section6Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.privacyModal.section6Text}
               </p>
             </section>
           </div>
@@ -2705,6 +2862,7 @@ const PrivacidadModal = () => {
 // Política de Cookies Modal
 const CookiesModal = () => {
   const { activeModal, closeModal } = useLegalModal();
+  const { t } = useLanguage();
   
   if (activeModal !== 'cookies') return null;
   
@@ -2715,7 +2873,7 @@ const CookiesModal = () => {
         {/* Header */}
         <div className="bg-[#003399] text-white p-6 flex justify-between items-center">
           <h2 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-            POLÍTICA DE COOKIES
+            {t.cookiesModal.title}
           </h2>
           <button 
             onClick={closeModal}
@@ -2729,68 +2887,37 @@ const CookiesModal = () => {
         <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(85vh-100px)]">
           <div className="space-y-6">
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">1. ¿Qué son las Cookies?</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.cookiesModal.section1Title}</h3>
               <p className="text-gray-600 leading-relaxed">
-                Las cookies son pequeños archivos de texto que se almacenan en su dispositivo cuando visita nuestro sitio web.
-                Nos permiten recordar sus preferencias y mejorar su experiencia de navegación.
+                {t.cookiesModal.section1Text}
               </p>
             </section>
             
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">2. Responsable</h3>
-              <div className="bg-gray-50 rounded-xl p-4 space-y-2">
-                <p><strong>Empresa:</strong> NextWave Marine SL</p>
-                <p><strong>CIF:</strong> B26952044</p>
-                <p><strong>Dirección:</strong> Son Puig 19, Palma (07011), Illes Balears, España</p>
-                <p><strong>Correo electrónico:</strong> <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a></p>
-              </div>
-            </section>
-            
-            <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">3. Tipos de Cookies que Utilizamos</h3>
-              <div className="space-y-4">
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.cookiesModal.section2Title}</h3>
+              <div className="space-y-3">
                 <div className="bg-gray-50 rounded-xl p-4">
-                  <h4 className="font-semibold text-[#003399] mb-2">Cookies Técnicas (Necesarias)</h4>
-                  <p className="text-gray-600 text-sm">Son esenciales para el funcionamiento del sitio web. Permiten navegar por la página y utilizar sus funciones básicas.</p>
+                  <h4 className="font-semibold text-gray-800">{t.cookiesModal.technicalCookies}</h4>
+                  <p className="text-gray-600 text-sm">{t.cookiesModal.technicalCookiesText}</p>
                 </div>
                 <div className="bg-gray-50 rounded-xl p-4">
-                  <h4 className="font-semibold text-[#003399] mb-2">Cookies de Preferencias</h4>
-                  <p className="text-gray-600 text-sm">Permiten recordar información para que el usuario acceda al servicio con características que pueden diferenciar su experiencia, como el idioma.</p>
-                </div>
-                <div className="bg-gray-50 rounded-xl p-4">
-                  <h4 className="font-semibold text-[#003399] mb-2">Cookies Analíticas</h4>
-                  <p className="text-gray-600 text-sm">Permiten el seguimiento y análisis del comportamiento de los usuarios en el sitio web para mejorar nuestros servicios.</p>
+                  <h4 className="font-semibold text-gray-800">{t.cookiesModal.analyticsCookies}</h4>
+                  <p className="text-gray-600 text-sm">{t.cookiesModal.analyticsCookiesText}</p>
                 </div>
               </div>
             </section>
             
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">4. Gestión de Cookies</h3>
-              <p className="text-gray-600 leading-relaxed mb-3">
-                Puede configurar su navegador para aceptar o rechazar todas las cookies, o para que le notifique cuando se envía una cookie.
-                Los procedimientos para bloquear y eliminar cookies pueden diferir de un navegador a otro:
-              </p>
-              <ul className="list-disc list-inside text-gray-600 space-y-1">
-                <li><strong>Chrome:</strong> Configuración → Privacidad y seguridad → Cookies</li>
-                <li><strong>Firefox:</strong> Opciones → Privacidad y seguridad → Cookies</li>
-                <li><strong>Safari:</strong> Preferencias → Privacidad → Cookies</li>
-                <li><strong>Edge:</strong> Configuración → Cookies y permisos del sitio</li>
-              </ul>
-            </section>
-            
-            <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">5. Actualización de la Política</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.cookiesModal.section3Title}</h3>
               <p className="text-gray-600 leading-relaxed">
-                NextWave Marine SL puede modificar esta Política de Cookies en función de exigencias legislativas, reglamentarias,
-                o con la finalidad de adaptar dicha política a las instrucciones dictadas por la Agencia Española de Protección de Datos.
+                {t.cookiesModal.section3Text}
               </p>
             </section>
             
             <section>
-              <h3 className="text-lg font-bold text-[#003399] mb-3">6. Contacto</h3>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.cookiesModal.section4Title}</h3>
               <p className="text-gray-600 leading-relaxed">
-                Para cualquier duda sobre esta Política de Cookies, puede contactarnos en{' '}
-                <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a>
+                {t.cookiesModal.section4Text}
               </p>
             </section>
           </div>
