@@ -3001,24 +3001,22 @@ const SeakeeperPage = () => {
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#003399]/80 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-8 md:p-16">
-          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 transition-colors">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" 
+            alt="Seakeeper" 
+            className="h-20 md:h-28 bg-white/90 rounded-xl p-3 mb-4"
+          />
+          <h1 className="text-3xl md:text-5xl font-bold text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            SEAKEEPER
+          </h1>
+          <p className="text-white/80 text-lg">Estabilización giroscópica</p>
+        </div>
+        <div className="absolute bottom-6 left-0 right-0 text-center">
+          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors bg-black/30 px-4 py-2 rounded-lg">
             <ChevronLeft size={20} />
             Volver al inicio
           </Link>
-          <div className="flex items-center gap-6">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" 
-              alt="Seakeeper" 
-              className="h-16 md:h-24 bg-white/90 rounded-xl p-3"
-            />
-            <div>
-              <h1 className="text-3xl md:text-5xl font-bold text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                SEAKEEPER
-              </h1>
-              <p className="text-white/80 text-lg">Estabilización giroscópica</p>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -3113,24 +3111,22 @@ const DockmatePage = () => {
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#003399]/80 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-8 md:p-16">
-          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 transition-colors">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" 
+            alt="Dockmate" 
+            className="h-20 md:h-28 bg-white/90 rounded-xl p-3 mb-4"
+          />
+          <h1 className="text-3xl md:text-5xl font-bold text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            DOCKMATE
+          </h1>
+          <p className="text-white/80 text-lg">Control remoto de maniobras</p>
+        </div>
+        <div className="absolute bottom-6 left-0 right-0 text-center">
+          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors bg-black/30 px-4 py-2 rounded-lg">
             <ChevronLeft size={20} />
             Volver al inicio
           </Link>
-          <div className="flex items-center gap-6">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" 
-              alt="Dockmate" 
-              className="h-16 md:h-24 bg-white/90 rounded-xl p-3"
-            />
-            <div>
-              <h1 className="text-3xl md:text-5xl font-bold text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                DOCKMATE
-              </h1>
-              <p className="text-white/80 text-lg">Control remoto de maniobras</p>
-            </div>
-          </div>
         </div>
       </div>
 
