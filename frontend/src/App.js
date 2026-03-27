@@ -159,6 +159,18 @@ const translations = {
       description4: "Estaremos encantados de visitar tu embarcación y diseñar un proyecto a tu medida.",
       description5: "¡Contacta con nosotros y solicita tu presupuesto sin compromiso!",
       button: "Conózcanos mejor"
+    },
+    homepage: {
+      watchVideo: "Ver video",
+      products: "Productos",
+      officialService: "Servicio Oficial",
+      officialServiceDesc: "Comprometidos con los clientes",
+      experience: "+35 Años",
+      experienceDesc: "De experiencia en el sector",
+      quality: "Calidad-Precio",
+      qualityDesc: "Excelente relación coste-calidad",
+      otherBrands: "OTRAS",
+      otherBrandsHighlight: "MARCAS"
     }
   },
   en: {
@@ -280,6 +292,18 @@ const translations = {
       description4: "We will be happy to visit your boat and design a project tailored to your needs.",
       description5: "Contact us and request your no-obligation quote!",
       button: "Get to know us better"
+    },
+    homepage: {
+      watchVideo: "Watch video",
+      products: "Products",
+      officialService: "Official Service",
+      officialServiceDesc: "Committed to customers",
+      experience: "+35 Years",
+      experienceDesc: "Of experience in the sector",
+      quality: "Quality-Price",
+      qualityDesc: "Excellent value for money",
+      otherBrands: "OTHER",
+      otherBrandsHighlight: "BRANDS"
     }
   },
   de: {
@@ -401,6 +425,18 @@ const translations = {
       description4: "Wir freuen uns, Ihr Boot zu besuchen und ein auf Ihre Bedürfnisse zugeschnittenes Projekt zu entwerfen.",
       description5: "Kontaktieren Sie uns und fordern Sie Ihr unverbindliches Angebot an!",
       button: "Lernen Sie uns besser kennen"
+    },
+    homepage: {
+      watchVideo: "Video ansehen",
+      products: "Produkte",
+      officialService: "Offizieller Service",
+      officialServiceDesc: "Engagiert für Kunden",
+      experience: "+35 Jahre",
+      experienceDesc: "Erfahrung in der Branche",
+      quality: "Preis-Leistung",
+      qualityDesc: "Hervorragendes Preis-Leistungs-Verhältnis",
+      otherBrands: "ANDERE",
+      otherBrandsHighlight: "MARKEN"
     }
   },
   it: {
@@ -522,6 +558,18 @@ const translations = {
       description4: "Saremo lieti di visitare la tua imbarcazione e progettare un progetto su misura per te.",
       description5: "Contattaci e richiedi il tuo preventivo senza impegno!",
       button: "Conoscici meglio"
+    },
+    homepage: {
+      watchVideo: "Guarda video",
+      products: "Prodotti",
+      officialService: "Servizio Ufficiale",
+      officialServiceDesc: "Impegnati con i clienti",
+      experience: "+35 Anni",
+      experienceDesc: "Di esperienza nel settore",
+      quality: "Qualità-Prezzo",
+      qualityDesc: "Eccellente rapporto qualità-prezzo",
+      otherBrands: "ALTRI",
+      otherBrandsHighlight: "MARCHI"
     }
   }
 };
@@ -911,7 +959,7 @@ const AboutSection = () => {
                   />
                   <div className="absolute inset-0 bg-black/0 flex items-center justify-center">
                     <span className="text-white text-xl font-semibold flex items-center gap-2 drop-shadow-lg">
-                      Ver video
+                      {t.homepage.watchVideo}
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
@@ -920,7 +968,7 @@ const AboutSection = () => {
                   </div>
                 </a>
                 <Link to="/dockmate" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
-                  Productos
+                  {t.homepage.products}
                 </Link>
               </div>
               
@@ -938,7 +986,7 @@ const AboutSection = () => {
                   />
                   <div className="absolute inset-0 bg-black/0 flex items-center justify-center">
                     <span className="text-white text-xl font-semibold flex items-center gap-2 drop-shadow-lg">
-                      Ver video
+                      {t.homepage.watchVideo}
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
@@ -947,7 +995,7 @@ const AboutSection = () => {
                   </div>
                 </a>
                 <Link to="/seakeeper" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
-                  Productos
+                  {t.homepage.products}
                 </Link>
               </div>
             </div>
@@ -959,22 +1007,22 @@ const AboutSection = () => {
               <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
                 <Shield className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Servicio Oficial</h4>
-              <p className="text-xs text-blue-200 mt-1">Comprometidos con los clientes</p>
+              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.homepage.officialService}</h4>
+              <p className="text-xs text-blue-200 mt-1">{t.homepage.officialServiceDesc}</p>
             </div>
             <div className="bg-[#003399] text-white p-5 rounded-xl text-center">
               <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
                 <Award className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>+35 Años</h4>
-              <p className="text-xs text-blue-200 mt-1">De experiencia en el sector</p>
+              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.homepage.experience}</h4>
+              <p className="text-xs text-blue-200 mt-1">{t.homepage.experienceDesc}</p>
             </div>
             <div className="bg-[#003399] text-white p-5 rounded-xl text-center">
               <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
                 <Briefcase className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Calidad-Precio</h4>
-              <p className="text-xs text-blue-200 mt-1">Excelente relación coste-calidad</p>
+              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.homepage.quality}</h4>
+              <p className="text-xs text-blue-200 mt-1">{t.homepage.qualityDesc}</p>
             </div>
           </div>
         </div>
@@ -990,7 +1038,7 @@ const AboutSection = () => {
       <div className="bg-white py-10">
         <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
           <h3 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-            OTRAS <span className="text-[#003399]">MARCAS</span>
+            {t.homepage.otherBrands} <span className="text-[#003399]">{t.homepage.otherBrandsHighlight}</span>
           </h3>
           <div className="flex justify-center items-center">
             <img 
