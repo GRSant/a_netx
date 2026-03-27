@@ -233,6 +233,9 @@ const translations = {
       otherBrands: "OTRAS",
       otherBrandsHighlight: "MARCAS",
       visitOpacmare: "Visitar Opacmare",
+      otherServices: "OTROS",
+      otherServicesHighlight: "SERVICIOS",
+      viewServices: "Ver Servicios",
       seaTrialTitle: "SOLICITE UNA PRUEBA DE MAR",
       seaTrialButton: "Solicitar",
       requestSeaTrial: "Solicitar Prueba de Mar"
@@ -455,6 +458,9 @@ const translations = {
       otherBrands: "OTHER",
       otherBrandsHighlight: "BRANDS",
       visitOpacmare: "Visit Opacmare",
+      otherServices: "OTHER",
+      otherServicesHighlight: "SERVICES",
+      viewServices: "View Services",
       seaTrialTitle: "REQUEST A SEA TRIAL",
       seaTrialButton: "Request",
       requestSeaTrial: "Request Sea Trial"
@@ -677,6 +683,9 @@ const translations = {
       otherBrands: "ANDERE",
       otherBrandsHighlight: "MARKEN",
       visitOpacmare: "Opacmare besuchen",
+      otherServices: "ANDERE",
+      otherServicesHighlight: "DIENSTLEISTUNGEN",
+      viewServices: "Dienste anzeigen",
       seaTrialTitle: "PROBEFAHRT AUF SEE ANFRAGEN",
       seaTrialButton: "Anfragen",
       requestSeaTrial: "Probefahrt anfragen"
@@ -899,6 +908,9 @@ const translations = {
       otherBrands: "ALTRI",
       otherBrandsHighlight: "MARCHI",
       visitOpacmare: "Visita Opacmare",
+      otherServices: "ALTRI",
+      otherServicesHighlight: "SERVIZI",
+      viewServices: "Vedi Servizi",
       seaTrialTitle: "RICHIEDI UNA PROVA IN MARE",
       seaTrialButton: "Richiedi",
       requestSeaTrial: "Richiedi Prova in Mare"
@@ -1392,24 +1404,47 @@ const AboutSection = () => {
 
       {/* Otras Marcas */}
       <div className="bg-white py-10">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
-          <h3 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-            {t.homepage.otherBrands} <span className="text-[#003399]">{t.homepage.otherBrandsHighlight}</span>
-          </h3>
-          <div className="flex flex-col justify-center items-center gap-6">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/qmsqxsuy_logo%20opacmare.png" 
-              alt="Opacmare" 
-              className="h-12 md:h-16 object-contain opacity-40 grayscale"
-            />
-            <a 
-              href="https://www.opacmare.it" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
-            >
-              {t.homepage?.visitOpacmare || "Visitar Opacmare"}
-            </a>
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {/* Otras Marcas - Izquierda */}
+            <div className="text-center">
+              <h3 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {t.homepage.otherBrands} <span className="text-[#003399]">{t.homepage.otherBrandsHighlight}</span>
+              </h3>
+              <div className="flex flex-col justify-center items-center gap-6">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/qmsqxsuy_logo%20opacmare.png" 
+                  alt="Opacmare" 
+                  className="h-12 md:h-16 object-contain opacity-40 grayscale"
+                />
+                <a 
+                  href="https://www.opacmare.it" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
+                >
+                  {t.homepage?.visitOpacmare || "Visitar Opacmare"}
+                </a>
+              </div>
+            </div>
+
+            {/* Otros Servicios - Derecha */}
+            <div className="text-center">
+              <h3 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {t.homepage?.otherServices || "OTROS"} <span className="text-[#003399]">{t.homepage?.otherServicesHighlight || "SERVICIOS"}</span>
+              </h3>
+              <div className="flex flex-col justify-center items-center gap-6">
+                <div className="h-12 md:h-16 flex items-center">
+                  <span className="text-gray-400 text-lg">Próximamente</span>
+                </div>
+                <Link 
+                  to="/otros-servicios"
+                  className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
+                >
+                  {t.homepage?.viewServices || "Ver Servicios"}
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -3139,6 +3174,77 @@ const TeamPage = () => {
   );
 };
 
+// Otros Servicios Page (placeholder)
+const OtrosServiciosPage = () => {
+  const { t } = useLanguage();
+  const { openModal } = useLegalModal();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-white flex flex-col">
+      {/* Header */}
+      <header className="bg-white shadow-sm py-4 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <Link to="/">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png" 
+              alt="Nextwave Marine" 
+              className="h-12 object-contain"
+            />
+          </Link>
+          <Link 
+            to="/" 
+            className="text-[#003399] hover:text-[#15BABD] font-medium flex items-center gap-2"
+          >
+            <Home size={20} />
+            {t.seaTrial?.backHome || "Volver al inicio"}
+          </Link>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-grow bg-gray-50 py-16">
+        <div className="max-w-6xl mx-auto px-6 md:px-12">
+          {/* Title */}
+          <div className="text-center mb-16">
+            <h1 className="text-4xl sm:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              {t.homepage?.otherServices || "OTROS"} <span className="text-[#003399]">{t.homepage?.otherServicesHighlight || "SERVICIOS"}</span>
+            </h1>
+            <p className="text-gray-600 text-lg">Próximamente más información</p>
+          </div>
+
+          {/* Placeholder content */}
+          <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
+            <div className="text-gray-400 text-6xl mb-6">🚧</div>
+            <h2 className="text-2xl font-bold text-[#003399] mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              En construcción
+            </h2>
+            <p className="text-gray-600">
+              Estamos preparando nuevos servicios para ti. ¡Vuelve pronto!
+            </p>
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-[#003399] text-white py-8">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
+          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. {t.footer?.rights}</p>
+          <div className="flex justify-center gap-6">
+            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.legal}</button>
+            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.privacy}</button>
+            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.cookies}</button>
+          </div>
+        </div>
+      </footer>
+      <WhatsAppButton />
+    </div>
+  );
+};
+
 // Sea Trial Request Page
 const PruebaMarPage = () => {
   const { t } = useLanguage();
@@ -3768,6 +3874,7 @@ function App() {
                 <Route path="/trabajos" element={<WorksPage />} />
                 <Route path="/prueba-de-mar" element={<PruebaMarPage />} />
                 <Route path="/equipo" element={<TeamPage />} />
+                <Route path="/otros-servicios" element={<OtrosServiciosPage />} />
                 <Route path="/seakeeper" element={<SeakeeperPage />} />
                 <Route path="/dockmate" element={<DockmatePage />} />
               </Routes>
