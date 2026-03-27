@@ -940,6 +940,31 @@ const AboutSection = () => {
             </div>
           </div>
 
+          {/* 3 Cuadros de características */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
+            <div className="bg-[#003399] text-white p-6 rounded-xl text-center">
+              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Shield className="w-6 h-6" />
+              </div>
+              <h4 className="font-bold text-lg" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Servicio Oficial</h4>
+              <p className="text-sm text-blue-200 mt-2">Comprometidos con los clientes</p>
+            </div>
+            <div className="bg-[#003399] text-white p-6 rounded-xl text-center">
+              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Award className="w-6 h-6" />
+              </div>
+              <h4 className="font-bold text-lg" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>+30 Años</h4>
+              <p className="text-sm text-blue-200 mt-2">De experiencia en el sector</p>
+            </div>
+            <div className="bg-[#003399] text-white p-6 rounded-xl text-center">
+              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Briefcase className="w-6 h-6" />
+              </div>
+              <h4 className="font-bold text-lg" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Calidad-Precio</h4>
+              <p className="text-sm text-blue-200 mt-2">Excelente relación coste-calidad</p>
+            </div>
+          </div>
+
           {/* Prueba de Mar Section */}
           <div className="flex justify-center mb-12 mt-8">
             <div className="flex gap-8 items-center max-w-4xl bg-gray-50 rounded-2xl overflow-hidden">
