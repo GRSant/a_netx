@@ -953,7 +953,7 @@ const AboutSection = () => {
               <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Award className="w-6 h-6" />
               </div>
-              <h4 className="font-bold text-lg" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>+30 Años</h4>
+              <h4 className="font-bold text-lg" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>+35 Años</h4>
               <p className="text-sm text-blue-200 mt-2">De experiencia en el sector</p>
             </div>
             <div className="bg-[#003399] text-white p-6 rounded-xl text-center">
