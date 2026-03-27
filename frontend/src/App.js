@@ -2143,6 +2143,7 @@ const ContactSection = () => {
 // Footer
 const Footer = () => {
   const { t } = useLanguage();
+  const { openModal } = useLegalModal();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -2186,7 +2187,7 @@ const Footer = () => {
           <div>
             <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.footer.company}</h4>
             <ul className="space-y-2">
-              <li><Link to="/aviso-legal" className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</Link></li>
+              <li><button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button></li>
               <li><Link to="/politica-privacidad" className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</Link></li>
               <li><Link to="/politica-cookies" className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</Link></li>
             </ul>
@@ -2329,6 +2330,110 @@ const CookieBanner = () => {
   );
 };
 
+// Legal Modal Context
+const LegalModalContext = createContext();
+
+const LegalModalProvider = ({ children }) => {
+  const [activeModal, setActiveModal] = useState(null);
+  
+  const openModal = (modalType) => setActiveModal(modalType);
+  const closeModal = () => setActiveModal(null);
+  
+  return (
+    <LegalModalContext.Provider value={{ activeModal, openModal, closeModal }}>
+      {children}
+    </LegalModalContext.Provider>
+  );
+};
+
+const useLegalModal = () => useContext(LegalModalContext);
+
+// Aviso Legal Modal
+const AvisoLegalModal = () => {
+  const { activeModal, closeModal } = useLegalModal();
+  
+  if (activeModal !== 'avisoLegal') return null;
+  
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeModal} />
+      <div className="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden">
+        {/* Header */}
+        <div className="bg-[#003399] text-white p-6 flex justify-between items-center">
+          <h2 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            AVISO LEGAL
+          </h2>
+          <button 
+            onClick={closeModal}
+            className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+          >
+            <X size={24} />
+          </button>
+        </div>
+        
+        {/* Content */}
+        <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(85vh-100px)]">
+          <div className="space-y-6">
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">1. Datos Identificativos</h3>
+              <div className="bg-gray-50 rounded-xl p-4 space-y-2">
+                <p><strong>Empresa:</strong> NextWave Marine SL</p>
+                <p><strong>CIF:</strong> B26952044</p>
+                <p><strong>Dirección:</strong> Son Puig 19, Palma (07011), Illes Balears, España</p>
+                <p><strong>Teléfono:</strong> <a href="tel:+34600956792" className="text-[#15BABD] hover:underline">+34 600 95 67 92</a></p>
+                <p><strong>Correo electrónico:</strong> <a href="mailto:jaime@nextwave-marine.com" className="text-[#15BABD] hover:underline">jaime@nextwave-marine.com</a></p>
+              </div>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">2. Objeto</h3>
+              <p className="text-gray-600 leading-relaxed">
+                El presente aviso legal regula el uso del sitio web www.nextwave-marine.com, del que es titular NextWave Marine SL.
+                La navegación por el sitio web atribuye la condición de usuario e implica la aceptación plena y sin reservas de todas
+                las disposiciones incluidas en este Aviso Legal.
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">3. Propiedad Intelectual</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Todos los contenidos del sitio web (textos, fotografías, gráficos, imágenes, tecnología, software, diseño gráfico, etc.)
+                son propiedad intelectual de NextWave Marine SL o de terceros, sin que puedan entenderse cedidos al usuario ninguno
+                de los derechos de explotación reconocidos por la normativa vigente.
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">4. Condiciones de Uso</h3>
+              <p className="text-gray-600 leading-relaxed">
+                El usuario se compromete a hacer un uso adecuado de los contenidos y servicios que NextWave Marine SL ofrece
+                a través de su sitio web, absteniéndose de emplearlos para actividades ilícitas o contrarias a la buena fe.
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">5. Protección de Datos</h3>
+              <p className="text-gray-600 leading-relaxed">
+                De conformidad con lo establecido en el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 de Protección
+                de Datos Personales, le informamos que los datos personales que nos proporcione serán tratados con la finalidad
+                de gestionar su consulta y mantenerle informado de nuestros servicios.
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">6. Legislación Aplicable</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Las presentes condiciones se rigen por la legislación española. Para cualquier controversia que pudiera derivarse
+                del acceso o uso de este sitio web, las partes se someten a los Juzgados y Tribunales de Palma de Mallorca.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // Legal Pages
 const LegalPage = ({ title, children }) => {
   const { t } = useLanguage();
@@ -2368,6 +2473,7 @@ const LegalPage = ({ title, children }) => {
 // Sea Trial Request Page
 const PruebaMarPage = () => {
   const { t } = useLanguage();
+  const { openModal } = useLegalModal();
   const [formData, setFormData] = useState({ 
     name: '', 
     email: '', 
@@ -2591,7 +2697,7 @@ const PruebaMarPage = () => {
             <div>
               <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>COMPAÑÍA</h4>
               <ul className="space-y-2">
-                <li><Link to="/aviso-legal" className="text-blue-200 hover:text-white transition-colors">Aviso Legal</Link></li>
+                <li><button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">Aviso Legal</button></li>
                 <li><Link to="/politica-privacidad" className="text-blue-200 hover:text-white transition-colors">Política de Privacidad</Link></li>
                 <li><Link to="/politica-cookies" className="text-blue-200 hover:text-white transition-colors">Política de Cookies</Link></li>
               </ul>
@@ -2719,17 +2825,19 @@ function App() {
     <div className="App">
       <LanguageProvider>
         <AuthProvider>
-          <BrowserRouter>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/trabajos" element={<WorksPage />} />
-              <Route path="/prueba-de-mar" element={<PruebaMarPage />} />
-              <Route path="/aviso-legal" element={<AvisoLegalPage />} />
-              <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
-              <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
-            </Routes>
-            <CookieBanner />
-          </BrowserRouter>
+          <LegalModalProvider>
+            <BrowserRouter>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/trabajos" element={<WorksPage />} />
+                <Route path="/prueba-de-mar" element={<PruebaMarPage />} />
+                <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
+                <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
+              </Routes>
+              <CookieBanner />
+              <AvisoLegalModal />
+            </BrowserRouter>
+          </LegalModalProvider>
         </AuthProvider>
       </LanguageProvider>
     </div>
