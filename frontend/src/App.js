@@ -2381,7 +2381,7 @@ const AvisoLegalModal = () => {
                 <p><strong>CIF:</strong> B26952044</p>
                 <p><strong>Dirección:</strong> Son Puig 19, Palma (07011), Illes Balears, España</p>
                 <p><strong>Teléfono:</strong> <a href="tel:+34600956792" className="text-[#15BABD] hover:underline">+34 600 95 67 92</a></p>
-                <p><strong>Correo electrónico:</strong> <a href="mailto:jaime@nextwave-marine.com" className="text-[#15BABD] hover:underline">jaime@nextwave-marine.com</a></p>
+                <p><strong>Correo electrónico:</strong> <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a></p>
               </div>
             </section>
             
@@ -2467,7 +2467,7 @@ const PrivacidadModal = () => {
                 <p><strong>CIF:</strong> B26952044</p>
                 <p><strong>Dirección:</strong> Son Puig 19, Palma (07011), Illes Balears, España</p>
                 <p><strong>Teléfono:</strong> <a href="tel:+34600956792" className="text-[#15BABD] hover:underline">+34 600 95 67 92</a></p>
-                <p><strong>Correo electrónico:</strong> <a href="mailto:jaime@nextwave-marine.com" className="text-[#15BABD] hover:underline">jaime@nextwave-marine.com</a></p>
+                <p><strong>Correo electrónico:</strong> <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a></p>
               </div>
             </section>
             
@@ -2523,7 +2523,7 @@ const PrivacidadModal = () => {
                 <li><strong>Limitación:</strong> solicitar la limitación del tratamiento</li>
               </ul>
               <p className="text-gray-600 leading-relaxed mt-3">
-                Para ejercer estos derechos, puede contactar con nosotros en <a href="mailto:jaime@nextwave-marine.com" className="text-[#15BABD] hover:underline">jaime@nextwave-marine.com</a>
+                Para ejercer estos derechos, puede contactar con nosotros en <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a>
               </p>
             </section>
           </div>
@@ -2573,7 +2573,7 @@ const CookiesModal = () => {
                 <p><strong>Empresa:</strong> NextWave Marine SL</p>
                 <p><strong>CIF:</strong> B26952044</p>
                 <p><strong>Dirección:</strong> Son Puig 19, Palma (07011), Illes Balears, España</p>
-                <p><strong>Correo electrónico:</strong> <a href="mailto:jaime@nextwave-marine.com" className="text-[#15BABD] hover:underline">jaime@nextwave-marine.com</a></p>
+                <p><strong>Correo electrónico:</strong> <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a></p>
               </div>
             </section>
             
@@ -2621,7 +2621,7 @@ const CookiesModal = () => {
               <h3 className="text-lg font-bold text-[#003399] mb-3">6. Contacto</h3>
               <p className="text-gray-600 leading-relaxed">
                 Para cualquier duda sobre esta Política de Cookies, puede contactarnos en{' '}
-                <a href="mailto:jaime@nextwave-marine.com" className="text-[#15BABD] hover:underline">jaime@nextwave-marine.com</a>
+                <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a>
               </p>
             </section>
           </div>
