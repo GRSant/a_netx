@@ -121,7 +121,7 @@ const translations = {
       }
     },
     footer: {
-      description: "Tu socio de confianza en productos y servicios náuticos desde 2004.",
+      description: "Tu socio de confianza en productos y servicios náuticos desde 1992.",
       slogan: "Tu pasión por el mar, nuestra especialidad.",
       services: "Servicios",
       company: "Compañía",
@@ -242,7 +242,7 @@ const translations = {
       }
     },
     footer: {
-      description: "Your trusted partner in nautical products and services since 2004.",
+      description: "Your trusted partner in nautical products and services since 1992.",
       slogan: "Your passion for the sea, our specialty.",
       services: "Services",
       company: "Company",
@@ -363,7 +363,7 @@ const translations = {
       }
     },
     footer: {
-      description: "Ihr vertrauenswürdiger Partner für nautische Produkte und Dienstleistungen seit 2004.",
+      description: "Ihr vertrauenswürdiger Partner für nautische Produkte und Dienstleistungen seit 1992.",
       slogan: "Ihre Leidenschaft für das Meer, unsere Spezialität.",
       services: "Dienstleistungen",
       company: "Unternehmen",
@@ -484,7 +484,7 @@ const translations = {
       }
     },
     footer: {
-      description: "Il tuo partner di fiducia in prodotti e servizi nautici dal 2004.",
+      description: "Il tuo partner di fiducia in prodotti e servizi nautici dal 1992.",
       slogan: "La tua passione per il mare, la nostra specialità.",
       services: "Servizi",
       company: "Azienda",
@@ -2575,7 +2575,7 @@ const PruebaMarPage = () => {
                   className="h-16"
                 />
               </div>
-              <p className="text-blue-200 mb-4">Tu socio de confianza en productos y servicios náuticos desde 2004.</p>
+              <p className="text-blue-200 mb-4">Tu socio de confianza en productos y servicios náuticos desde 1992.</p>
               <p className="text-[#15BABD] font-medium italic">Tu pasión por el mar, nuestra especialidad.</p>
             </div>
 
