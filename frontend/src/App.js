@@ -53,7 +53,7 @@ const translations = {
       subtitle: "Productos y Servicios Náuticos",
       title: "Tu pasión por el mar,",
       highlight: "nuestra especialidad",
-      description: "Más de 20 años equipando embarcaciones con los mejores productos y servicios náuticos del mercado.",
+      description: "Más de 35 años equipando embarcaciones con los mejores productos y servicios náuticos del mercado.",
       cta1: "Ver Trabajos",
       cta2: "Contactar"
     },
@@ -174,7 +174,7 @@ const translations = {
       subtitle: "Nautical Products & Services",
       title: "Your passion for the sea,",
       highlight: "our specialty",
-      description: "Over 20 years equipping boats with the best nautical products and services on the market.",
+      description: "Over 35 years equipping boats with the best nautical products and services on the market.",
       cta1: "View Works",
       cta2: "Contact Us"
     },
@@ -295,7 +295,7 @@ const translations = {
       subtitle: "Nautische Produkte & Dienstleistungen",
       title: "Ihre Leidenschaft für das Meer,",
       highlight: "unsere Spezialität",
-      description: "Über 20 Jahre Ausstattung von Booten mit den besten nautischen Produkten und Dienstleistungen.",
+      description: "Über 35 Jahre Ausstattung von Booten mit den besten nautischen Produkten und Dienstleistungen.",
       cta1: "Arbeiten Ansehen",
       cta2: "Kontaktieren"
     },
@@ -416,7 +416,7 @@ const translations = {
       subtitle: "Prodotti e Servizi Nautici",
       title: "La tua passione per il mare,",
       highlight: "la nostra specialità",
-      description: "Oltre 20 anni di equipaggiamento di barche con i migliori prodotti e servizi nautici sul mercato.",
+      description: "Oltre 35 anni di equipaggiamento di barche con i migliori prodotti e servizi nautici sul mercato.",
       cta1: "Vedi Lavori",
       cta2: "Contattaci"
     },
