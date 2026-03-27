@@ -902,13 +902,12 @@ const AboutSection = () => {
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-24 md:max-h-32 max-w-full object-contain" />
                 </div>
                 {/* Placeholder for Dockmate video/image */}
-                <a href="#" target="_blank" rel="noopener noreferrer" className="block w-64 md:w-80 h-44 md:h-52 rounded-xl overflow-hidden mb-4 bg-gray-200 flex items-center justify-center">
-                  <span className="text-gray-400 text-sm">Próximamente</span>
+                <a href="#" target="_blank" rel="noopener noreferrer" className="block w-64 md:w-80 h-44 md:h-52 rounded-xl overflow-hidden mb-4 bg-gray-200 relative">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-gray-400 text-sm">Próximamente</span>
+                  </div>
                 </a>
-                <a href="#" className="px-8 py-2 bg-gray-300 text-gray-500 font-semibold rounded-lg cursor-not-allowed">
-                  Ver video
-                </a>
-                <a href="#" className="mt-3 px-8 py-2 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
+                <a href="#" className="px-8 py-2 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
                   Productos
                 </a>
               </div>
@@ -917,23 +916,24 @@ const AboutSection = () => {
                 <div className="flex items-center justify-center h-32 md:h-44 w-64 md:w-80">
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-24 md:max-h-32 max-w-full object-contain" />
                 </div>
-                {/* Seakeeper video thumbnail */}
-                <a href="https://www.youtube.com/watch?v=Yd2eCHPF2Xw" target="_blank" rel="noopener noreferrer" className="block w-64 md:w-80 h-44 md:h-52 rounded-xl overflow-hidden mb-4 hover:opacity-90 transition-opacity relative group">
+                {/* Seakeeper video thumbnail with overlay */}
+                <a href="https://www.youtube.com/watch?v=Yd2eCHPF2Xw" target="_blank" rel="noopener noreferrer" className="block w-64 md:w-80 h-44 md:h-52 rounded-xl overflow-hidden mb-4 relative group">
                   <img 
                     src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/bex5osg4_image.png" 
                     alt="Seakeeper Video" 
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center">
-                      <div className="w-0 h-0 border-t-8 border-t-transparent border-l-12 border-l-[#003399] border-b-8 border-b-transparent ml-1"></div>
-                    </div>
+                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                    <span className="text-white text-xl font-semibold flex items-center gap-2">
+                      Ver video
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </span>
                   </div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=Yd2eCHPF2Xw" target="_blank" rel="noopener noreferrer" className="px-8 py-2 bg-[#003399] text-white font-semibold rounded-lg hover:bg-[#15BABD] transition-colors duration-300">
-                  Ver video
-                </a>
-                <a href="#" className="mt-3 px-8 py-2 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
+                <a href="#" className="px-8 py-2 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
                   Productos
                 </a>
               </div>
