@@ -794,7 +794,7 @@ const HeroSection = () => {
       <div 
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          backgroundImage: `url('https://images.pexels.com/photos/1295036/pexels-photo-1295036.jpeg?auto=compress&cs=tinysrgb&w=1920')`,
+          backgroundImage: `url('https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/4hp7mysg_sleek-motor-yacht-cruises-across-deep-blue-water-bright-sunlight.jpg')`,
           transform: 'scaleX(1.25)',
           transformOrigin: 'center',
         }}
@@ -1599,7 +1599,7 @@ const WorksPage = () => {
         <div 
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: `url('https://images.pexels.com/photos/1295036/pexels-photo-1295036.jpeg?auto=compress&cs=tinysrgb&w=1920')`,
+            backgroundImage: `url('https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/4hp7mysg_sleek-motor-yacht-cruises-across-deep-blue-water-bright-sunlight.jpg')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
