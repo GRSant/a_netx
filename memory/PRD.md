@@ -22,21 +22,24 @@ Build a multi-language nautical products and services website for "Nextwave Mari
 7. Individual brand pages (/seakeeper, /dockmate)
 8. Prueba de Mar page with contact form
 9. Works/Portfolio section with admin CRUD (code: 6792)
+10. Team page (/equipo)
 
 ## Technical Stack
 - Frontend: React, TailwindCSS, React Router DOM, Lucide React
-- Backend: FastAPI, Motor (MongoDB async)
+- Backend: FastAPI, Motor (MongoDB async), OpenAI (via emergentintegrations)
 - Database: MongoDB
 
 ## What's Been Implemented
 
-### Session - March 27, 2025
-- [x] Lightened photo overlays on Seakeeper/Dockmate video thumbnails (bg-black/10)
-- [x] Created clean export ZIP (`nextwavemarine_clean.zip`) for Hostinger deployment
-  - Removed Emergent plugins
-  - Added clean craco.config.js for production
-  - Added README.md with deployment instructions
-  - Created .env.example for backend
+### Session - March 27, 2025 (Latest)
+- [x] Fixed "Volver al inicio" link not working on brand pages
+  - Root cause: Cookie banner overlay was blocking all click events
+  - Fixed by removing full-screen overlay from cookie banner
+  - Added z-index and pointer-events fixes to hero sections
+- [x] Regenerated `nextwavemarine_clean.zip` for Hostinger deployment
+  - Updated with latest code (OpenAI integration, Team page, etc.)
+  - Added deploy_readme.md with complete deployment instructions
+  - Added backend_env_example.txt with EMERGENT_LLM_KEY requirement
 
 ### Previous Sessions
 - [x] Full multi-page SPA with React Router
@@ -48,9 +51,12 @@ Build a multi-language nautical products and services website for "Nextwave Mari
 - [x] Individual brand pages (/seakeeper, /dockmate)
 - [x] Prueba de Mar page with contact form
 - [x] Works/Portfolio section with admin CRUD
+- [x] OpenAI auto-translation for portfolio items (4 languages)
+- [x] Team page (/equipo) with Jaime and Miriam profiles
 - [x] Legal modals (Aviso Legal, Privacidad, Cookies)
-- [x] Cookie consent banner
+- [x] Cookie consent banner (GDPR compliant)
 - [x] Footer with social links
+- [x] WhatsApp floating button
 
 ## Backlog
 
@@ -58,23 +64,41 @@ Build a multi-language nautical products and services website for "Nextwave Mari
 - None
 
 ### P1 - Important
-- [ ] Refactor App.js (3200+ lines) into separate components:
+- [ ] Refactor App.js (~4000 lines) into separate components:
   - Move translations to /src/locales/
   - Create /src/pages/ for page components
   - Create /src/components/ for reusable components
 
 ### P2 - Nice to Have
+- [ ] Complete Team page (waiting for: Miriam's photo, 3rd member's data)
 - [ ] Download CDN images and store locally in /public/images/
 - [ ] Add loading states for image uploads
 - [ ] Implement image optimization
 
 ## Key Files
 - `/app/frontend/src/App.js` - Main monolithic component (needs refactoring)
-- `/app/backend/server.py` - FastAPI backend
-- `/app/nextwavemarine_clean.zip` - Clean export for Hostinger
+- `/app/backend/server.py` - FastAPI backend with OpenAI integration
+- `/app/nextwavemarine_clean.zip` - Clean export for Hostinger (UPDATED Mar 27, 2025)
 
 ## Admin Credentials
 - Works/Portfolio access code: **6792**
+- Admin email: `web@mextwave-marine.com`
+- Admin password: `26NWM-@`
+
+## Environment Variables Required
+
+### Backend (.env)
+```
+MONGO_URL=mongodb://localhost:27017
+DB_NAME=nextwavemarine
+CORS_ORIGINS=*
+EMERGENT_LLM_KEY=your_key_here
+```
+
+### Frontend (.env)
+```
+REACT_APP_BACKEND_URL=https://your-domain.com
+```
 
 ## Deployment Notes
-See README.md in the ZIP file for Hostinger deployment instructions.
+See `deploy_readme.md` in the ZIP file for Hostinger deployment instructions.

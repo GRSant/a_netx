@@ -2811,12 +2811,9 @@ const CookieBanner = () => {
   if (!isVisible) return null;
 
   return (
-    <div className={`fixed inset-0 z-50 flex items-end justify-center transition-opacity duration-300 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}>
-      {/* Overlay semitransparente */}
-      <div className="absolute inset-0 bg-[#003399]/40 backdrop-blur-sm" onClick={handleAccept} />
-      
-      {/* Banner */}
-      <div className={`relative w-full max-w-2xl mx-4 mb-6 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl p-6 md:p-8 transform transition-transform duration-300 ${isAnimating ? 'translate-y-0' : 'translate-y-full'}`}>
+    <div className={`fixed bottom-0 left-0 right-0 z-50 flex justify-center pointer-events-none transition-opacity duration-300 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}>
+      {/* Banner - solo este elemento captura eventos */}
+      <div className={`pointer-events-auto w-full max-w-2xl mx-4 mb-6 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl p-6 md:p-8 transform transition-transform duration-300 ${isAnimating ? 'translate-y-0' : 'translate-y-full'}`}>
         <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
           Valoramos tu privacidad
         </h3>
@@ -3667,7 +3664,7 @@ const SeakeeperPage = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-[#003399]/80 to-transparent" />
         
         {/* Volver al inicio - izquierda abajo */}
-        <div className="absolute bottom-6 left-6 md:left-12">
+        <div className="absolute bottom-6 left-6 md:left-12 z-10">
           <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors">
             <ChevronLeft size={20} />
             Volver al inicio
@@ -3675,7 +3672,7 @@ const SeakeeperPage = () => {
         </div>
         
         {/* Logo y título - centro abajo */}
-        <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center text-center">
+        <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center text-center pointer-events-none">
           <img 
             src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" 
             alt="Seakeeper" 
@@ -3782,7 +3779,7 @@ const DockmatePage = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-[#003399]/80 to-transparent" />
         
         {/* Volver al inicio - izquierda abajo */}
-        <div className="absolute bottom-6 left-6 md:left-12">
+        <div className="absolute bottom-6 left-6 md:left-12 z-10">
           <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors">
             <ChevronLeft size={20} />
             Volver al inicio
@@ -3790,7 +3787,7 @@ const DockmatePage = () => {
         </div>
         
         {/* Logo y título - centro abajo */}
-        <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center text-center">
+        <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center text-center pointer-events-none">
           <img 
             src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" 
             alt="Dockmate" 
