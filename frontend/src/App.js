@@ -978,9 +978,9 @@ const AboutSection = () => {
           <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-8 text-center px-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
             SOLICITE UNA PRUEBA DE MAR
           </h3>
-          <a href="#contact" className="px-10 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-colors duration-300 inline-block">
+          <Link to="/prueba-de-mar" className="px-10 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-colors duration-300 inline-block">
             Solicitar
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -2290,6 +2290,264 @@ const LegalPage = ({ title, children }) => {
   );
 };
 
+// Sea Trial Request Page
+const PruebaMarPage = () => {
+  const { t } = useLanguage();
+  const [formData, setFormData] = useState({ 
+    name: '', 
+    email: '', 
+    phone: '', 
+    boat: '',
+    message: '' 
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      await axios.post(`${API}/contact`, {
+        ...formData,
+        message: `[SOLICITUD PRUEBA DE MAR]\nEmbarcación: ${formData.boat}\n\n${formData.message}`
+      });
+      setSubmitStatus('success');
+      setFormData({ name: '', email: '', phone: '', boat: '', message: '' });
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      {/* Header */}
+      <header className="bg-white shadow-sm py-4">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+          <Link to="/">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png" 
+              alt="Nextwave Marine" 
+              className="h-14"
+            />
+          </Link>
+          <Link 
+            to="/" 
+            className="text-[#003399] hover:text-[#15BABD] font-medium flex items-center gap-2"
+          >
+            <Home size={20} />
+            Volver al inicio
+          </Link>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-grow bg-gray-50 py-16">
+        <div className="max-w-4xl mx-auto px-6 md:px-12">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl sm:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              SOLICITE UNA <span className="text-[#003399]">PRUEBA DE MAR</span>
+            </h1>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              Experimente la diferencia de navegar con un sistema Seakeeper instalado. 
+              Complete el formulario y nos pondremos en contacto para organizar su prueba.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl p-8 md:p-12 shadow-xl">
+            <form onSubmit={handleSubmit}>
+              <div className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Nombre completo *</label>
+                    <input
+                      type="text"
+                      value={formData.name}
+                      onChange={(e) => setFormData({...formData, name: e.target.value})}
+                      required
+                      className="form-input-marine"
+                      placeholder="Su nombre"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                    <input
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({...formData, email: e.target.value})}
+                      required
+                      className="form-input-marine"
+                      placeholder="correo@ejemplo.com"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                      className="form-input-marine"
+                      placeholder="+34 600 000 000"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Modelo de embarcación</label>
+                    <input
+                      type="text"
+                      value={formData.boat}
+                      onChange={(e) => setFormData({...formData, boat: e.target.value})}
+                      className="form-input-marine"
+                      placeholder="Ej: Princess 62, Sunseeker 50..."
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Mensaje o comentarios</label>
+                  <textarea
+                    value={formData.message}
+                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    rows={4}
+                    className="form-input-marine resize-none"
+                    placeholder="Cuéntenos más sobre su embarcación y sus necesidades..."
+                  />
+                </div>
+
+                <button 
+                  type="submit" 
+                  disabled={isSubmitting} 
+                  className="btn-primary-marine w-full flex items-center justify-center gap-2 py-4 text-lg"
+                >
+                  {isSubmitting ? (
+                    <div className="loading-spinner" />
+                  ) : (
+                    <>
+                      <Send size={22} /> 
+                      Solicitar Prueba de Mar
+                    </>
+                  )}
+                </button>
+
+                {submitStatus === 'success' && (
+                  <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+                    <p className="text-green-700 font-medium">¡Solicitud enviada correctamente!</p>
+                    <p className="text-green-600 text-sm mt-1">Nos pondremos en contacto con usted lo antes posible.</p>
+                  </div>
+                )}
+                {submitStatus === 'error' && (
+                  <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
+                    <p className="text-red-700">Error al enviar. Por favor, inténtelo de nuevo.</p>
+                  </div>
+                )}
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="relative text-white py-16 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url('https://images.pexels.com/photos/1426718/pexels-photo-1426718.jpeg?auto=compress&cs=tinysrgb&w=1920')`,
+          }}
+        />
+        <div className="absolute inset-0 bg-[#001a4d]/90" />
+        
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div>
+              <div className="mb-4">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/jl3s23q0_Next_Wave_Marine_con%20blanco_logo_final.png" 
+                  alt="Nextwave Marine" 
+                  className="h-16"
+                />
+              </div>
+              <p className="text-blue-200 mb-4">Tu socio de confianza en productos y servicios náuticos desde 2004.</p>
+              <p className="text-[#15BABD] font-medium italic">Tu pasión por el mar, nuestra especialidad.</p>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>SERVICIOS</h4>
+              <ul className="space-y-2">
+                <li><Link to="/" className="text-blue-200 hover:text-white transition-colors">Inicio</Link></li>
+                <li><Link to="/#about" className="text-blue-200 hover:text-white transition-colors">Qué Hacemos</Link></li>
+                <li><Link to="/#services" className="text-blue-200 hover:text-white transition-colors">Quiénes Somos</Link></li>
+                <li><Link to="/trabajos" className="text-blue-200 hover:text-white transition-colors">Trabajos</Link></li>
+                <li><Link to="/#contact" className="text-blue-200 hover:text-white transition-colors">Contacto</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>COMPAÑÍA</h4>
+              <ul className="space-y-2">
+                <li><Link to="/aviso-legal" className="text-blue-200 hover:text-white transition-colors">Aviso Legal</Link></li>
+                <li><Link to="/politica-privacidad" className="text-blue-200 hover:text-white transition-colors">Política de Privacidad</Link></li>
+                <li><Link to="/politica-cookies" className="text-blue-200 hover:text-white transition-colors">Política de Cookies</Link></li>
+              </ul>
+              <div className="flex gap-4 mt-6">
+                <a href="https://instagram.com/nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
+                  <Instagram size={20} />
+                </a>
+                <a href="https://facebook.com/nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
+                  <Facebook size={20} />
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>CONTACTO</h4>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <Phone size={18} className="text-[#15BABD]" />
+                  <a href="tel:+34600956792" className="text-blue-200 hover:text-white">+34 600 95 67 92</a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Mail size={18} className="text-[#15BABD]" />
+                  <a href="mailto:info@mextwave-marine.com" className="text-blue-200 hover:text-white">info@mextwave-marine.com</a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <MapPin size={18} className="text-[#15BABD]" />
+                  <span className="text-blue-200">Puerto de Mallorca</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-blue-400/30 pt-8 text-center">
+            <p className="text-blue-200 text-sm">© {new Date().getFullYear()} Nextwave Marine. Todos los derechos reservados.</p>
+            <p className="text-blue-300/70 text-xs mt-2">
+              Web desarrollada por{' '}
+              <a 
+                href="https://www.pxs.es" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-[#15BABD] hover:text-white transition-colors"
+              >
+                PXS Comunicación
+              </a>
+            </p>
+          </div>
+        </div>
+      </footer>
+      
+      <WhatsAppButton />
+    </div>
+  );
+};
+
 const AvisoLegalPage = () => (
   <LegalPage title="AVISO LEGAL">
     <h2 className="text-xl font-bold mt-8 mb-4">1. Datos de Identificación</h2>
@@ -2364,6 +2622,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/trabajos" element={<WorksPage />} />
+              <Route path="/prueba-de-mar" element={<PruebaMarPage />} />
               <Route path="/aviso-legal" element={<AvisoLegalPage />} />
               <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
               <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
