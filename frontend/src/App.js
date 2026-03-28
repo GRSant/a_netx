@@ -3180,7 +3180,7 @@ const TeamPage = () => {
       name: t.teamPage?.member3Name || "Markus Ruesseler",
       role: t.teamPage?.member3Role || "Especialista en Sistemas Náuticos",
       bio: t.teamPage?.member3Bio || "Técnico altamente cualificado especializado en sistemas avanzados...",
-      image: "https://images.unsplash.com/photo-1723537742563-15c3d351dbf2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMG1hbiUyMHBvcnRyYWl0JTIwaGVhZHNob3R8ZW58MHx8fHwxNzc0NjA5NTA4fDA&ixlib=rb-4.1.0&q=85"
+      image: "https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/it4u60e4_WhatsApp%20Image%202026-03-28%20at%2007.24.20.jpeg"
     }
   ];
 
