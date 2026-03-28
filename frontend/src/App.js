@@ -3174,7 +3174,7 @@ const TeamPage = () => {
       name: t.teamPage?.member2Name || "Miriam Cirella",
       role: t.teamPage?.member2Role || "Coordinadora y Administración",
       bio: t.teamPage?.member2Bio || "Miriam lleva muchos años navegando...",
-      image: "https://images.pexels.com/photos/36363694/pexels-photo-36363694.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      image: "https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/0gy96rvh_WhatsApp%20Image%202026-03-28%20at%2008.50.31.jpeg"
     },
     {
       name: t.teamPage?.member3Name || "Miguel Fernández",
