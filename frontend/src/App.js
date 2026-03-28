@@ -3216,15 +3216,15 @@ const TeamPage = () => {
             </h1>
           </div>
 
-          {/* Team Members - Horizontal Cards 2:1 ratio */}
-          <div className="space-y-8">
+          {/* Team Members - Horizontal Cards */}
+          <div className="space-y-16 max-w-4xl mx-auto">
             {teamMembers.map((member, index) => (
               <div 
                 key={index}
                 className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row"
               >
-                {/* Image - Left side (1/3 width) */}
-                <div className="md:w-1/3 aspect-[2/1] md:aspect-auto" style={{ minHeight: '200px' }}>
+                {/* Image - Left side (smaller) */}
+                <div className="md:w-1/4 aspect-square md:aspect-auto" style={{ minHeight: '180px' }}>
                   <img 
                     src={member.image} 
                     alt={member.name}
@@ -3232,13 +3232,13 @@ const TeamPage = () => {
                   />
                 </div>
                 
-                {/* Text - Right side (2/3 width) */}
-                <div className="md:w-2/3 p-6 md:p-8 flex flex-col justify-center">
+                {/* Text - Right side */}
+                <div className="md:w-3/4 p-6 md:p-8 flex flex-col justify-center">
                   <h3 className="text-2xl font-bold text-[#003399] mb-1" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                     {member.name}
                   </h3>
                   <p className="text-[#15BABD] font-semibold mb-4">{member.role}</p>
-                  <p className="text-gray-600 leading-relaxed">{member.bio}</p>
+                  <p className="text-gray-600 leading-relaxed text-sm">{member.bio}</p>
                 </div>
               </div>
             ))}
