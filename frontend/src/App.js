@@ -3217,23 +3217,23 @@ const TeamPage = () => {
           </div>
 
           {/* Team Members - Horizontal Cards */}
-          <div className="space-y-16 max-w-4xl mx-auto">
+          <div className="space-y-20 max-w-4xl mx-auto">
             {teamMembers.map((member, index) => (
               <div 
                 key={index}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row"
+                className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row items-center"
               >
-                {/* Image - Left side (smaller) */}
-                <div className="md:w-1/4 aspect-square md:aspect-auto" style={{ minHeight: '180px' }}>
+                {/* Image - Left side (proportional, not cropped) */}
+                <div className="p-6 md:p-8 flex-shrink-0">
                   <img 
                     src={member.image} 
                     alt={member.name}
-                    className="w-full h-full object-cover"
+                    className="w-48 h-48 md:w-56 md:h-56 object-cover rounded-xl"
                   />
                 </div>
                 
                 {/* Text - Right side */}
-                <div className="md:w-3/4 p-6 md:p-8 flex flex-col justify-center">
+                <div className="flex-1 p-6 md:p-8 md:pl-0 flex flex-col justify-center">
                   <h3 className="text-2xl font-bold text-[#003399] mb-1" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                     {member.name}
                   </h3>
