@@ -3168,7 +3168,7 @@ const TeamPage = () => {
       name: t.teamPage?.member1Name || "Jaime Capell",
       role: t.teamPage?.member1Role || "Responsable de Ventas",
       bio: t.teamPage?.member1Bio || "Ingeniero Mecánico y experto en estructuras e instalaciones industriales...",
-      image: "https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/5xtvu9fu_image.png"
+      image: "https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/l0naiksm_WhatsApp%20Image%202026-03-27%20at%2022.27.08.jpeg"
     },
     {
       name: t.teamPage?.member2Name || "Miriam Cirella",
