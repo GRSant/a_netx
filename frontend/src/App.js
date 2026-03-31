@@ -1484,17 +1484,15 @@ const AboutSection = () => {
   );
 };
 
-// Team Member Photo Component with grayscale effect
+// Team Member Photo Component with grayscale effect on hover
 const TeamMemberPhoto = ({ src, name }) => {
-  const [isColored, setIsColored] = useState(false);
-  
   return (
-    <div className="flex flex-col items-center cursor-pointer" onClick={() => setIsColored(!isColored)}>
-      <div className="w-20 h-20 rounded-xl overflow-hidden mb-2 transition-all duration-300 shadow-md hover:shadow-lg">
+    <div className="flex flex-col items-center">
+      <div className="w-20 h-20 rounded-xl overflow-hidden mb-2 transition-all duration-300 shadow-md hover:shadow-lg group">
         <img 
           src={src} 
           alt={name}
-          className={`w-full h-full object-cover transition-all duration-300 ${isColored ? '' : 'grayscale'}`}
+          className="w-full h-full object-cover transition-all duration-300 grayscale hover:grayscale-0"
         />
       </div>
       <span className="text-sm font-semibold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{name}</span>
