@@ -213,7 +213,7 @@ const translations = {
       backHome: "Volver al inicio",
       member1Name: "Jaime Capell",
       member1Role: "Responsable de Ventas",
-      member1Bio: "Ingeniero Mecánico y experto en estructuras e instalaciones industriales. Es también Capitán de Yate y un apasionado del mar y de los barcos. Lleva más de 40 años trabajando en la venta de proyectos y productos técnicos. Después de seguir el proyecto de lanzamiento de Seakeeper en EE.UU. en 2008, cuando se fue a vivir a Mallorca decidió montar una de los primeros SK2 en su propio barco y posteriormente Juan le convenció para unirse al equipo de BCS como responsable de ventas y ayudar así a la consolidación de la empresa y a la expansión de Seakeeper, Opacmare y Dockmate en las Islas Baleares y el resto de España.",
+      member1Bio: "Ingeniero Mecánico y experto en estructuras e instalaciones industriales. Es también Capitán de Yate, un apasionado del mar y de los barcos. Lleva más de 40 años trabajando en la venta de proyectos y productos técnicos. Después de conocer el lanzamiento de Seakeeper en EE.UU., se fue a vivir a Mallorca y compró un barco en 2018 - un Beneteau Antares 9 – en el que montó uno de los primeros SK2, siendo el barco más pequeño de Europa con Seakeeper; posteriormente se unió al equipo del distribuidor, como responsable de ventas y proyectos, para ayudar a la consolidación de la empresa y a la expansión de Seakeeper, Dockmate y Opacmare en las Islas Baleares y el resto de España. En 2021 compró un Beneteau Swift Trawler 41 Fly – el actual barco demo de NextWave Marine – y lo equipó con toda la tecnología que la empresa recomienda a sus clientes (estabilizador Seakeeper 6, mando de control sin cables Dockmate, banco de Litio, potabilizadora, generador, etc) Aporta a NextWave Marine su experiencia, conocimiento técnico, capacidad de comunicación y entusiasmo contagioso.",
       member2Name: "Miriam Cirella",
       member2Role: "Coordinadora y Administración",
       member2Bio: "Miriam lleva muchos años navegando y desde hace unos cuantos, se dedica al mundo náutico a nivel profesional, donde ha descubierto una pasión que no deja de crecer. Lo que empezó como una oportunidad se ha convertido en una vocación que vive con entusiasmo día a día. Graduada en Economía, combina su afinidad por los números con una gran capacidad de organización y planificación. Le gusta tener todo bajo control y encontrar el equilibrio perfecto en cada detalle. En el día a día, es quien hace que todo fluya: agenda, tiempos y coordinación. Como un auténtico Seakeeper, aporta estabilidad al equipo y garantiza que todo funcione como un reloj suizo. Su objetivo es claro: cuidar cada detalle y asegurar una experiencia impecable y una satisfacción máxima de nuestros clientes.",
@@ -3173,7 +3173,7 @@ const TeamPage = () => {
     {
       name: t.teamPage?.member1Name || "Jaime Capell",
       role: t.teamPage?.member1Role || "Responsable de Ventas",
-      bio: t.teamPage?.member1Bio || "Ingeniero Mecánico y experto en estructuras e instalaciones industriales...",
+      bio: t.teamPage?.member1Bio || "Ingeniero Mecánico y experto en estructuras e instalaciones industriales. Es también Capitán de Yate, un apasionado del mar y de los barcos. Lleva más de 40 años trabajando en la venta de proyectos y productos técnicos. Después de conocer el lanzamiento de Seakeeper en EE.UU., se fue a vivir a Mallorca y compró un barco en 2018 - un Beneteau Antares 9 – en el que montó uno de los primeros SK2, siendo el barco más pequeño de Europa con Seakeeper; posteriormente se unió al equipo del distribuidor, como responsable de ventas y proyectos, para ayudar a la consolidación de la empresa y a la expansión de Seakeeper, Dockmate y Opacmare en las Islas Baleares y el resto de España. En 2021 compró un Beneteau Swift Trawler 41 Fly – el actual barco demo de NextWave Marine – y lo equipó con toda la tecnología que la empresa recomienda a sus clientes (estabilizador Seakeeper 6, mando de control sin cables Dockmate, banco de Litio, potabilizadora, generador, etc) Aporta a NextWave Marine su experiencia, conocimiento técnico, capacidad de comunicación y entusiasmo contagioso.",
       image: "https://customer-assets.emergentagent.com/job_netx-launch/artifacts/9mmia5cc_jaime.jpg"
     },
     {
@@ -3227,14 +3227,14 @@ const TeamPage = () => {
             {teamMembers.map((member, index) => (
               <div 
                 key={index}
-                className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col md:flex-row"
+                className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col md:flex-row md:items-center"
               >
-                {/* Image - Left side (smaller) */}
-                <div className="md:w-1/4 aspect-square md:aspect-auto" style={{ minHeight: '150px', maxHeight: '200px' }}>
+                {/* Image - Left side (smaller, centered) */}
+                <div className="md:w-1/4 flex-shrink-0 flex items-center justify-center p-4">
                   <img 
                     src={member.image} 
                     alt={member.name}
-                    className="w-full h-full object-cover"
+                    className="w-32 h-32 md:w-40 md:h-40 object-cover rounded-xl"
                   />
                 </div>
                 
