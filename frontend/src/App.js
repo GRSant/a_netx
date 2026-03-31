@@ -1484,6 +1484,24 @@ const AboutSection = () => {
   );
 };
 
+// Team Member Photo Component with grayscale effect
+const TeamMemberPhoto = ({ src, name }) => {
+  const [isColored, setIsColored] = useState(false);
+  
+  return (
+    <div className="flex flex-col items-center cursor-pointer" onClick={() => setIsColored(!isColored)}>
+      <div className="w-20 h-20 rounded-xl overflow-hidden mb-2 transition-all duration-300 shadow-md hover:shadow-lg">
+        <img 
+          src={src} 
+          alt={name}
+          className={`w-full h-full object-cover transition-all duration-300 ${isColored ? '' : 'grayscale'}`}
+        />
+      </div>
+      <span className="text-sm font-semibold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{name}</span>
+    </div>
+  );
+};
+
 // Quienes Somos Section (replaces old Services cards)
 const QuienesSomosSection = () => {
   const { t } = useLanguage();
@@ -1540,32 +1558,20 @@ const QuienesSomosSection = () => {
                 </Link>
               </div>
               
-              {/* Team Icons */}
+              {/* Team Photos */}
               <div className="flex items-center gap-6">
-                <div className="flex flex-col items-center">
-                  <div className="w-16 h-16 rounded-full bg-[#003399]/10 flex items-center justify-center mb-2">
-                    <svg className="w-10 h-10 text-[#003399]" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                    </svg>
-                  </div>
-                  <span className="text-sm font-semibold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Jaime</span>
-                </div>
-                <div className="flex flex-col items-center">
-                  <div className="w-16 h-16 rounded-full bg-[#15BABD]/10 flex items-center justify-center mb-2">
-                    <svg className="w-10 h-10 text-[#15BABD]" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                    </svg>
-                  </div>
-                  <span className="text-sm font-semibold text-[#15BABD]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Miriam</span>
-                </div>
-                <div className="flex flex-col items-center">
-                  <div className="w-16 h-16 rounded-full bg-[#003399]/10 flex items-center justify-center mb-2">
-                    <svg className="w-10 h-10 text-[#003399]" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                    </svg>
-                  </div>
-                  <span className="text-sm font-semibold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Marcus</span>
-                </div>
+                <TeamMemberPhoto 
+                  src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/pleki8yx_jaime.jpg"
+                  name="Jaime"
+                />
+                <TeamMemberPhoto 
+                  src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/xrlsh9uc_miriam.jpg"
+                  name="Miriam"
+                />
+                <TeamMemberPhoto 
+                  src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/t83kqdti_marcus.jpg"
+                  name="Marcus"
+                />
               </div>
             </div>
           </div>
