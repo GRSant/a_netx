@@ -217,9 +217,9 @@ const translations = {
       member2Name: "Miriam Cirella",
       member2Role: "Coordinadora y Administración",
       member2Bio: "Miriam lleva muchos años navegando y desde hace unos cuantos, se dedica al mundo náutico a nivel profesional, donde ha descubierto una pasión que no deja de crecer. Lo que empezó como una oportunidad se ha convertido en una vocación que vive con entusiasmo día a día. Graduada en Economía, combina su afinidad por los números con una gran capacidad de organización y planificación. Le gusta tener todo bajo control y encontrar el equilibrio perfecto en cada detalle. En el día a día, es quien hace que todo fluya: agenda, tiempos y coordinación. Como un auténtico Seakeeper, aporta estabilidad al equipo y garantiza que todo funcione como un reloj suizo. Su objetivo es claro: cuidar cada detalle y asegurar una experiencia impecable y una satisfacción máxima de nuestros clientes.",
-      member3Name: "Miguel Fernández",
-      member3Role: "Director Técnico",
-      member3Bio: "Ingeniero naval con certificaciones oficiales de Seakeeper y Dockmate, Miguel dirige nuestro equipo técnico. Su experiencia en instalaciones complejas y resolución de problemas lo convierte en un referente en el sector."
+      member3Name: "Markus Ruesseler",
+      member3Role: "Especialista en Sistemas Náuticos",
+      member3Bio: "Especialista en Sistemas Náuticos de Alta Gama. Con años de experiencia en el sector náutico, Markus Ruesseler es un técnico altamente cualificado especializado en la instalación y mantenimiento de sistemas avanzados para embarcaciones. Su trabajo se centra principalmente en soluciones de alto rendimiento como estabilizadores giroscópicos Seakeeper, mandos de control sin cables Dockmate y equipos premium de Opacmare. La pasión por la náutica y la precisión técnica definen cada uno de sus proyectos. Markus destaca por ofrecer instalaciones limpias, seguras y perfectamente integradas, siempre adaptadas a las exigencias específicas de cada cliente y embarcación. Cuenta con el título de Maestro de Seakeeper, la certificación más avanzada que avala su profundo conocimiento y experiencia en uno de los sistemas más innovadores del sector. Como técnico, Markus combina experiencia práctica, compromiso y una constante búsqueda de la excelencia, posicionándose como un profesional de la máxima confianza dentro de la industria náutica."
     },
     homepage: {
       watchVideo: "Ver video",
@@ -1570,7 +1570,7 @@ const QuienesSomosSection = () => {
                 />
                 <TeamMemberPhoto 
                   src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/cawxlqna_marcus.jpg"
-                  name="Marcus"
+                  name="Markus"
                 />
               </div>
             </div>
@@ -3183,9 +3183,9 @@ const TeamPage = () => {
       image: "https://customer-assets.emergentagent.com/job_netx-launch/artifacts/g1lya1ef_miriam.jpg"
     },
     {
-      name: t.teamPage?.member3Name || "Marcus",
-      role: t.teamPage?.member3Role || "Director Técnico",
-      bio: t.teamPage?.member3Bio || "Ingeniero naval con certificaciones oficiales...",
+      name: t.teamPage?.member3Name || "Markus Ruesseler",
+      role: t.teamPage?.member3Role || "Especialista en Sistemas Náuticos",
+      bio: t.teamPage?.member3Bio || "Especialista en Sistemas Náuticos de Alta Gama. Con años de experiencia en el sector náutico, Markus Ruesseler es un técnico altamente cualificado especializado en la instalación y mantenimiento de sistemas avanzados para embarcaciones. Su trabajo se centra principalmente en soluciones de alto rendimiento como estabilizadores giroscópicos Seakeeper, mandos de control sin cables Dockmate y equipos premium de Opacmare. La pasión por la náutica y la precisión técnica definen cada uno de sus proyectos. Markus destaca por ofrecer instalaciones limpias, seguras y perfectamente integradas, siempre adaptadas a las exigencias específicas de cada cliente y embarcación. Cuenta con el título de Maestro de Seakeeper, la certificación más avanzada que avala su profundo conocimiento y experiencia en uno de los sistemas más innovadores del sector. Como técnico, Markus combina experiencia práctica, compromiso y una constante búsqueda de la excelencia, posicionándose como un profesional de la máxima confianza dentro de la industria náutica.",
       image: "https://customer-assets.emergentagent.com/job_netx-launch/artifacts/cawxlqna_marcus.jpg"
     }
   ];
