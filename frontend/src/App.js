@@ -1465,7 +1465,7 @@ const AboutSection = () => {
       <div className="h-12 bg-white"></div>
 
       {/* Prueba de Mar Section - Full Width */}
-      <div className="relative w-full h-80 md:h-96">
+      <div className="relative w-full h-96 md:h-[460px]">
         <img 
           src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/9g8w3dad_prueba%20de%20mar%20foto%20a%20web.jpg" 
           alt="Prueba de Mar Seakeeper" 
