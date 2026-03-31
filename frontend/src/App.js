@@ -3174,19 +3174,19 @@ const TeamPage = () => {
       name: t.teamPage?.member1Name || "Jaime Capell",
       role: t.teamPage?.member1Role || "Responsable de Ventas",
       bio: t.teamPage?.member1Bio || "Ingeniero Mecánico y experto en estructuras e instalaciones industriales...",
-      image: "https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/5xtvu9fu_image.png"
+      image: "https://customer-assets.emergentagent.com/job_netx-launch/artifacts/9mmia5cc_jaime.jpg"
     },
     {
       name: t.teamPage?.member2Name || "Miriam Cirella",
       role: t.teamPage?.member2Role || "Coordinadora y Administración",
       bio: t.teamPage?.member2Bio || "Miriam lleva muchos años navegando...",
-      image: "https://images.pexels.com/photos/36363694/pexels-photo-36363694.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      image: "https://customer-assets.emergentagent.com/job_netx-launch/artifacts/g1lya1ef_miriam.jpg"
     },
     {
-      name: t.teamPage?.member3Name || "Miguel Fernández",
+      name: t.teamPage?.member3Name || "Marcus",
       role: t.teamPage?.member3Role || "Director Técnico",
       bio: t.teamPage?.member3Bio || "Ingeniero naval con certificaciones oficiales...",
-      image: "https://images.unsplash.com/photo-1723537742563-15c3d351dbf2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMG1hbiUyMHBvcnRyYWl0JTIwaGVhZHNob3R8ZW58MHx8fHwxNzc0NjA5NTA4fDA&ixlib=rb-4.1.0&q=85"
+      image: "https://customer-assets.emergentagent.com/job_netx-launch/artifacts/cawxlqna_marcus.jpg"
     }
   ];
 
