@@ -1561,15 +1561,15 @@ const QuienesSomosSection = () => {
               {/* Team Photos */}
               <div className="flex items-center gap-6">
                 <TeamMemberPhoto 
-                  src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/pleki8yx_jaime.jpg"
+                  src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/9mmia5cc_jaime.jpg"
                   name="Jaime"
                 />
                 <TeamMemberPhoto 
-                  src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/xrlsh9uc_miriam.jpg"
+                  src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/g1lya1ef_miriam.jpg"
                   name="Miriam"
                 />
                 <TeamMemberPhoto 
-                  src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/t83kqdti_marcus.jpg"
+                  src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/cawxlqna_marcus.jpg"
                   name="Marcus"
                 />
               </div>
