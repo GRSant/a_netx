@@ -1,0 +1,3986 @@
+import { useState, useEffect, useRef, createContext, useContext, useCallback } from "react";
+import "@/App.css";
+import axios from "axios";
+import { BrowserRouter, Routes, Route, Link, useNavigate, useLocation } from "react-router-dom";
+import { 
+  Anchor,
+  Ship,
+  Wrench,
+  Shield,
+  Radio,
+  Package,
+  Phone,
+  Mail,
+  MapPin,
+  Menu,
+  X,
+  ChevronRight,
+  ChevronLeft,
+  ChevronDown,
+  Send,
+  MessageCircle,
+  Image,
+  Plus,
+  Trash2,
+  LogIn,
+  LogOut,
+  Calendar,
+  Instagram,
+  Facebook,
+  Youtube,
+  Globe,
+  Users,
+  Briefcase,
+  Award,
+  Home
+} from "lucide-react";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
+
+// Translations
+const translations = {
+  es: {
+    nav: {
+      home: "Inicio",
+      about: "Quiénes Somos",
+      services: "Qué Hacemos",
+      brands: "Marcas",
+      works: "Trabajos",
+      contact: "Contacto"
+    },
+    hero: {
+      subtitle: "Productos y Servicios Náuticos",
+      title: "Tu pasión por el mar,",
+      highlight: "nuestra especialidad",
+      description: "Más de 35 años equipando embarcaciones con los mejores productos y servicios náuticos del mercado.",
+      cta1: "Ver Trabajos",
+      cta2: "Contactar"
+    },
+    about: {
+      subtitle: "Quiénes Somos",
+      title: "DISTRIBUIDOR Y SERVICIO OFICIAL",
+      title2: "NUESTROS",
+      highlight: "SERVICIOS",
+      description1: "Mextwave Marine es una empresa líder en el sector náutico, dedicada a proporcionar productos y servicios de la más alta calidad para embarcaciones de todo tipo.",
+      description2: "Nuestro equipo de profesionales cuenta con amplia experiencia en el sector, garantizando soluciones efectivas y un servicio personalizado para cada cliente.",
+      stats: {
+        years: "Años de Experiencia",
+        projects: "Proyectos Completados",
+        clients: "Clientes Satisfechos",
+        brands: "Marcas Asociadas"
+      }
+    },
+    services: {
+      subtitle: "Qué Hacemos",
+      title: "NUESTROS",
+      highlight: "SERVICIOS",
+      description: "Ofrecemos soluciones integrales para tu embarcación.",
+      items: [
+        { title: "Venta de Embarcaciones", description: "Amplio catálogo de embarcaciones nuevas y de ocasión de las mejores marcas." },
+        { title: "Mantenimiento Náutico", description: "Servicio técnico especializado para el mantenimiento y reparación de tu embarcación." },
+        { title: "Accesorios y Recambios", description: "Todo lo que necesitas: cabos, defensas, anclas, pinturas y más." },
+        { title: "Electrónica Marina", description: "Equipos de navegación, sondas, GPS, radares y sistemas de comunicación." },
+        { title: "Equipamiento de Seguridad", description: "Chalecos, balsas, bengalas y todo el equipamiento homologado." },
+        { title: "Invernaje y Varadero", description: "Servicios de almacenamiento, invernaje y puesta a punto de temporada." }
+      ],
+      more: "Más información"
+    },
+    brands: {
+      subtitle: "Marcas",
+      title: "TRABAJAMOS CON LAS",
+      highlight: "MEJORES MARCAS",
+      description: "Distribuimos productos de las marcas más reconocidas del sector náutico."
+    },
+    works: {
+      subtitle: "Trabajos",
+      title: "NUESTROS",
+      highlight: "PROYECTOS",
+      description: "Algunos de los trabajos que hemos realizado para nuestros clientes.",
+      empty: "Aún no hay trabajos publicados",
+      addWork: "Añadir Trabajo",
+      viewAll: "Ver todos los trabajos",
+      login: "Iniciar Sesión",
+      logout: "Cerrar Sesión",
+      delete: "Eliminar",
+      edit: "Editar"
+    },
+    contact: {
+      subtitle: "Contacto",
+      title: "¿TIENES UN PROYECTO",
+      highlight: "EN MENTE",
+      description: "Contacta con nosotros y te asesoraremos sin compromiso.",
+      form: {
+        name: "Nombre completo",
+        email: "Email",
+        phone: "Teléfono",
+        message: "Mensaje",
+        send: "Enviar Mensaje",
+        success: "¡Mensaje enviado correctamente!",
+        error: "Error al enviar. Inténtalo de nuevo."
+      }
+    },
+    footer: {
+      description: "Tu socio de confianza en productos y servicios náuticos desde 1992.",
+      slogan: "Tu pasión por el mar, nuestra especialidad.",
+      services: "Servicios",
+      company: "Compañía",
+      contact: "Contacto",
+      legal: "Aviso Legal",
+      privacy: "Política de Privacidad",
+      cookies: "Política de Cookies",
+      rights: "Todos los derechos reservados."
+    },
+    legalModal: {
+      title: "AVISO LEGAL",
+      section1Title: "1. Datos Identificativos",
+      company: "Empresa",
+      address: "Dirección",
+      phone: "Teléfono",
+      email: "Correo electrónico",
+      section2Title: "2. Objeto",
+      section2Text: "El presente aviso legal regula el uso del sitio web www.nextwave-marine.com, del que es titular NextWave Marine SL. La navegación por el sitio web atribuye la condición de usuario e implica la aceptación plena y sin reservas de todas las disposiciones incluidas en este Aviso Legal.",
+      section3Title: "3. Propiedad Intelectual",
+      section3Text: "Todos los contenidos del sitio web (textos, fotografías, gráficos, imágenes, tecnología, software, diseño gráfico, etc.) son propiedad intelectual de NextWave Marine SL o de terceros, sin que puedan entenderse cedidos al usuario ninguno de los derechos de explotación reconocidos por la normativa vigente.",
+      section4Title: "4. Condiciones de Uso",
+      section4Text: "El usuario se compromete a hacer un uso adecuado de los contenidos y servicios que NextWave Marine SL ofrece a través de su sitio web, absteniéndose de emplearlos para actividades ilícitas o contrarias a la buena fe.",
+      section5Title: "5. Protección de Datos",
+      section5Text: "De conformidad con lo establecido en el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales, le informamos que los datos personales que nos proporcione serán tratados con la finalidad de gestionar su consulta y mantenerle informado de nuestros servicios.",
+      section6Title: "6. Legislación Aplicable",
+      section6Text: "Las presentes condiciones se rigen por la legislación española. Para cualquier controversia que pudiera derivarse del acceso o uso de este sitio web, las partes se someten a los Juzgados y Tribunales de Palma de Mallorca."
+    },
+    privacyModal: {
+      title: "POLÍTICA DE PRIVACIDAD",
+      section1Title: "1. Responsable del Tratamiento",
+      section1Text: "NextWave Marine SL, con CIF B26952044 y domicilio en Son Puig 19, Palma (07011), es el responsable del tratamiento de sus datos personales.",
+      section2Title: "2. Finalidad del Tratamiento",
+      section2Text: "Los datos que nos facilite serán tratados con las siguientes finalidades: Gestionar las consultas realizadas a través del formulario de contacto. Enviar información comercial sobre nuestros productos y servicios, siempre que haya dado su consentimiento.",
+      section3Title: "3. Legitimación",
+      section3Text: "La base legal para el tratamiento de sus datos es: El consentimiento del interesado. La ejecución de un contrato o medidas precontractuales. El interés legítimo del responsable.",
+      section4Title: "4. Destinatarios",
+      section4Text: "No se cederán datos a terceros, salvo obligación legal o para la prestación del servicio contratado.",
+      section5Title: "5. Derechos",
+      section5Text: "Puede ejercer sus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición enviando un correo a info@nextwave-marine.com.",
+      section6Title: "6. Conservación",
+      section6Text: "Sus datos se conservarán mientras se mantenga la relación comercial y durante el tiempo necesario para cumplir con las obligaciones legales."
+    },
+    cookiesModal: {
+      title: "POLÍTICA DE COOKIES",
+      section1Title: "1. ¿Qué son las cookies?",
+      section1Text: "Las cookies son pequeños archivos de texto que se almacenan en su dispositivo cuando visita un sitio web. Permiten que el sitio recuerde sus acciones y preferencias durante un período de tiempo.",
+      section2Title: "2. Tipos de cookies que utilizamos",
+      technicalCookies: "Cookies técnicas",
+      technicalCookiesText: "Necesarias para el funcionamiento básico del sitio web.",
+      analyticsCookies: "Cookies analíticas",
+      analyticsCookiesText: "Nos permiten analizar el uso del sitio para mejorar nuestros servicios.",
+      section3Title: "3. Gestión de cookies",
+      section3Text: "Puede configurar su navegador para rechazar cookies o para que le avise cuando se envían. Sin embargo, algunas funciones del sitio podrían no funcionar correctamente.",
+      section4Title: "4. Más información",
+      section4Text: "Para más información sobre el uso de cookies, puede contactarnos en info@nextwave-marine.com."
+    },
+    login: {
+      title: "ACCESO ADMINISTRADOR",
+      email: "Email",
+      password: "Contraseña",
+      submit: "Acceder",
+      cancel: "Cancelar",
+      error: "Credenciales incorrectas"
+    },
+    addWork: {
+      title: "AÑADIR TRABAJO",
+      editTitle: "EDITAR TRABAJO",
+      name: "Título del trabajo",
+      description: "Descripción",
+      date: "Fecha",
+      images: "Imágenes (máx. 5, formato cuadrado)",
+      add: "Añadir",
+      save: "Guardar Cambios",
+      cancel: "Cancelar"
+    },
+    quienesSomos: {
+      title: "QUIÉNES",
+      highlight: "SOMOS",
+      description1: "En Next Wave Marine somos distribuidores oficiales de Seakeeper y Dockmate, marcas líderes en estabilización giroscópica y sistemas de control remoto para maniobras de atraque.",
+      description2: "Contamos con un equipo técnico de primer nivel, con la máxima cualificación y habilitación oficial en ambas firmas. Esta especialización nos permite desde el diseño técnico y la ejecución de instalaciones personalizadas, hasta la resolución experta de cualquier incidencia en sistemas instalados por los astilleros.",
+      description3: "Nos mueve la pasión por la náutica; tratamos cada proyecto con la dedicación y el cuidado que pondríamos en nuestro propio barco. Para ofrecer un servicio llave en mano, realizamos todos los trabajos complementarios de hidráulica, mecánica, electricidad y fibra necesarios para que la integración sea impecable.",
+      description4: "Estaremos encantados de visitar tu embarcación y diseñar un proyecto a tu medida.",
+      description5: "¡Contacta con nosotros y solicita tu presupuesto sin compromiso!",
+      button: "Conózcanos mejor"
+    },
+    teamPage: {
+      title: "NUESTRO",
+      titleHighlight: "EQUIPO",
+      backHome: "Volver al inicio",
+      member1Name: "Jaime Capell",
+      member1Role: "Responsable de Ventas",
+      member1Bio: "Ingeniero Mecánico y experto en estructuras e instalaciones industriales. Es también Capitán de Yate y un apasionado del mar y de los barcos. Lleva más de 40 años trabajando en la venta de proyectos y productos técnicos. Después de seguir el proyecto de lanzamiento de Seakeeper en EE.UU. en 2008, cuando se fue a vivir a Mallorca decidió montar una de los primeros SK2 en su propio barco y posteriormente Juan le convenció para unirse al equipo de BCS como responsable de ventas y ayudar así a la consolidación de la empresa y a la expansión de Seakeeper, Opacmare y Dockmate en las Islas Baleares y el resto de España.",
+      member2Name: "Miriam Cirella",
+      member2Role: "Coordinadora y Administración",
+      member2Bio: "Miriam lleva muchos años navegando y desde hace unos cuantos, se dedica al mundo náutico a nivel profesional, donde ha descubierto una pasión que no deja de crecer. Lo que empezó como una oportunidad se ha convertido en una vocación que vive con entusiasmo día a día. Graduada en Economía, combina su afinidad por los números con una gran capacidad de organización y planificación. Le gusta tener todo bajo control y encontrar el equilibrio perfecto en cada detalle. En el día a día, es quien hace que todo fluya: agenda, tiempos y coordinación. Como un auténtico Seakeeper, aporta estabilidad al equipo y garantiza que todo funcione como un reloj suizo. Su objetivo es claro: cuidar cada detalle y asegurar una experiencia impecable y una satisfacción máxima de nuestros clientes.",
+      member3Name: "Miguel Fernández",
+      member3Role: "Director Técnico",
+      member3Bio: "Ingeniero naval con certificaciones oficiales de Seakeeper y Dockmate, Miguel dirige nuestro equipo técnico. Su experiencia en instalaciones complejas y resolución de problemas lo convierte en un referente en el sector."
+    },
+    homepage: {
+      watchVideo: "Ver video",
+      products: "Productos",
+      officialService: "Servicio Oficial",
+      officialServiceDesc: "Comprometidos con los clientes",
+      experience: "+35 Años",
+      experienceDesc: "De experiencia en el sector",
+      quality: "Calidad-Precio",
+      qualityDesc: "Excelente relación coste-calidad",
+      otherBrands: "OTRAS",
+      otherBrandsHighlight: "MARCAS",
+      visitOpacmare: "Visitar Opacmare",
+      otherServices: "OTROS",
+      otherServicesHighlight: "SERVICIOS",
+      viewServices: "Ver Servicios",
+      comingSoon: "Próximamente",
+      seaTrialTitle: "SOLICITE UNA PRUEBA DE MAR",
+      seaTrialButton: "Solicitar",
+      requestSeaTrial: "Solicitar Prueba de Mar"
+    },
+    seaTrial: {
+      backHome: "Volver al inicio",
+      title: "SOLICITE UNA",
+      titleHighlight: "PRUEBA DE MAR",
+      formName: "Nombre completo *",
+      formNamePlaceholder: "Su nombre",
+      formEmail: "Email *",
+      formEmailPlaceholder: "correo@ejemplo.com",
+      formPhone: "Teléfono",
+      formPhonePlaceholder: "+34 600 000 000",
+      formBoat: "Modelo de embarcación",
+      formBoatPlaceholder: "Ej: Princess 62, Sunseeker 50...",
+      formMessage: "Mensaje o comentarios",
+      formMessagePlaceholder: "Cuéntenos más sobre su embarcación...",
+      submitButton: "Solicitar Prueba",
+      successMessage: "¡Solicitud enviada correctamente!",
+      errorMessage: "Error al enviar. Inténtelo de nuevo.",
+      infoTitle: "Prueba de Mar en Palma",
+      infoDesc1: "Ven a comprobar la eficacia de Seakeeper en la bahía de Palma. Realizaremos pruebas en estático y dinámico (entre 3 y 10 nudos), buscando siempre el peor ángulo de oleaje —o usando la estela de los ferrys— para que veas cómo desaparece el balanceo.",
+      infoDesc2: "Nuestras unidades de prueba usan baterías de litio, permitiéndote experimentar el confort de un fondeo silencioso, sin ruidos de motor ni generador. Este sistema de bajo consumo es aplicable a cualquier eslora, desde barcos ligeros hasta grandes yates como el SK 35.",
+      logisticsTitle: "Logística",
+      logisticsDesc: "Palma está perfectamente conectada con vuelos diarios desde España y Europa. Nos adaptamos a tu agenda y organizamos la prueba cualquier día, incluyendo fines de semana.",
+      location: "Bahía de Palma de Mallorca"
+    }
+  },
+  en: {
+    nav: {
+      home: "Home",
+      about: "About Us",
+      services: "Services",
+      brands: "Brands",
+      works: "Works",
+      contact: "Contact"
+    },
+    hero: {
+      subtitle: "Nautical Products & Services",
+      title: "Your passion for the sea,",
+      highlight: "our specialty",
+      description: "Over 35 years equipping boats with the best nautical products and services on the market.",
+      cta1: "View Works",
+      cta2: "Contact Us"
+    },
+    about: {
+      subtitle: "About Us",
+      title: "OFFICIAL DISTRIBUTOR AND SERVICE",
+      title2: "EXPERTS IN",
+      highlight: "NAUTICAL",
+      description1: "Mextwave Marine is a leading company in the nautical sector, dedicated to providing the highest quality products and services for all types of vessels.",
+      description2: "Our team of professionals has extensive experience in the sector, guaranteeing effective solutions and personalized service for each client.",
+      stats: {
+        years: "Years of Experience",
+        projects: "Completed Projects",
+        clients: "Satisfied Clients",
+        brands: "Partner Brands"
+      }
+    },
+    services: {
+      subtitle: "Services",
+      title: "OUR",
+      highlight: "SERVICES",
+      description: "We offer comprehensive solutions for your boat.",
+      items: [
+        { title: "Boat Sales", description: "Wide catalog of new and used boats from the best brands." },
+        { title: "Nautical Maintenance", description: "Specialized technical service for maintenance and repair of your boat." },
+        { title: "Accessories & Parts", description: "Everything you need: ropes, fenders, anchors, paints and more." },
+        { title: "Marine Electronics", description: "Navigation equipment, sounders, GPS, radars and communication systems." },
+        { title: "Safety Equipment", description: "Life jackets, rafts, flares and all approved equipment." },
+        { title: "Winterization & Boatyard", description: "Storage, winterization and seasonal preparation services." }
+      ],
+      more: "More information"
+    },
+    brands: {
+      subtitle: "Brands",
+      title: "WE WORK WITH THE",
+      highlight: "BEST BRANDS",
+      description: "We distribute products from the most recognized brands in the nautical sector."
+    },
+    works: {
+      subtitle: "Works",
+      title: "OUR",
+      highlight: "PROJECTS",
+      description: "Some of the work we have done for our clients.",
+      empty: "No works published yet",
+      addWork: "Add Work",
+      viewAll: "View all works",
+      login: "Login",
+      logout: "Logout",
+      delete: "Delete",
+      edit: "Edit"
+    },
+    contact: {
+      subtitle: "Contact",
+      title: "DO YOU HAVE A PROJECT",
+      highlight: "IN MIND",
+      description: "Contact us and we will advise you without obligation.",
+      form: {
+        name: "Full name",
+        email: "Email",
+        phone: "Phone",
+        message: "Message",
+        send: "Send Message",
+        success: "Message sent successfully!",
+        error: "Error sending. Please try again."
+      }
+    },
+    footer: {
+      description: "Your trusted partner in nautical products and services since 1992.",
+      slogan: "Your passion for the sea, our specialty.",
+      services: "Services",
+      company: "Company",
+      contact: "Contact",
+      legal: "Legal Notice",
+      privacy: "Privacy Policy",
+      cookies: "Cookie Policy",
+      rights: "All rights reserved."
+    },
+    legalModal: {
+      title: "LEGAL NOTICE",
+      section1Title: "1. Identification Data",
+      company: "Company",
+      address: "Address",
+      phone: "Phone",
+      email: "Email",
+      section2Title: "2. Purpose",
+      section2Text: "This legal notice regulates the use of the website www.nextwave-marine.com, owned by NextWave Marine SL. Browsing the website grants the status of user and implies full and unreserved acceptance of all provisions included in this Legal Notice.",
+      section3Title: "3. Intellectual Property",
+      section3Text: "All website content (texts, photographs, graphics, images, technology, software, graphic design, etc.) is the intellectual property of NextWave Marine SL or third parties, and none of the exploitation rights recognized by current regulations may be understood as transferred to the user.",
+      section4Title: "4. Terms of Use",
+      section4Text: "The user agrees to make appropriate use of the content and services that NextWave Marine SL offers through its website, refraining from using them for illegal activities or activities contrary to good faith.",
+      section5Title: "5. Data Protection",
+      section5Text: "In accordance with Regulation (EU) 2016/679 (GDPR) and Organic Law 3/2018 on Personal Data Protection, we inform you that the personal data you provide will be processed for the purpose of managing your inquiry and keeping you informed of our services.",
+      section6Title: "6. Applicable Law",
+      section6Text: "These conditions are governed by Spanish law. For any dispute that may arise from access to or use of this website, the parties submit to the Courts and Tribunals of Palma de Mallorca."
+    },
+    privacyModal: {
+      title: "PRIVACY POLICY",
+      section1Title: "1. Data Controller",
+      section1Text: "NextWave Marine SL, with CIF B26952044 and address at Son Puig 19, Palma (07011), is the controller responsible for your personal data.",
+      section2Title: "2. Purpose of Processing",
+      section2Text: "The data you provide will be processed for the following purposes: Managing inquiries made through the contact form. Sending commercial information about our products and services, provided you have given your consent.",
+      section3Title: "3. Legal Basis",
+      section3Text: "The legal basis for processing your data is: The consent of the data subject. The execution of a contract or pre-contractual measures. The legitimate interest of the controller.",
+      section4Title: "4. Recipients",
+      section4Text: "Data will not be transferred to third parties, except by legal obligation or for the provision of the contracted service.",
+      section5Title: "5. Rights",
+      section5Text: "You may exercise your rights of access, rectification, erasure, restriction, portability and objection by sending an email to info@nextwave-marine.com.",
+      section6Title: "6. Retention",
+      section6Text: "Your data will be kept as long as the commercial relationship is maintained and for the time necessary to comply with legal obligations."
+    },
+    cookiesModal: {
+      title: "COOKIE POLICY",
+      section1Title: "1. What are cookies?",
+      section1Text: "Cookies are small text files that are stored on your device when you visit a website. They allow the site to remember your actions and preferences over a period of time.",
+      section2Title: "2. Types of cookies we use",
+      technicalCookies: "Technical cookies",
+      technicalCookiesText: "Necessary for the basic functioning of the website.",
+      analyticsCookies: "Analytics cookies",
+      analyticsCookiesText: "Allow us to analyze the use of the site to improve our services.",
+      section3Title: "3. Cookie management",
+      section3Text: "You can configure your browser to reject cookies or to notify you when they are sent. However, some site features may not work properly.",
+      section4Title: "4. More information",
+      section4Text: "For more information about the use of cookies, you can contact us at info@nextwave-marine.com."
+    },
+    login: {
+      title: "ADMIN ACCESS",
+      email: "Email",
+      password: "Password",
+      submit: "Login",
+      cancel: "Cancel",
+      error: "Invalid credentials"
+    },
+    addWork: {
+      title: "ADD WORK",
+      editTitle: "EDIT WORK",
+      name: "Work title",
+      description: "Description",
+      date: "Date",
+      images: "Images (max. 5, square format)",
+      add: "Add",
+      save: "Save Changes",
+      cancel: "Cancel"
+    },
+    quienesSomos: {
+      title: "ABOUT",
+      highlight: "US",
+      description1: "At Next Wave Marine, we are official distributors of Seakeeper and Dockmate, leading brands in gyroscopic stabilization and remote control systems for docking maneuvers.",
+      description2: "We have a top-level technical team, with the highest qualification and official authorization in both brands. This specialization allows us to handle everything from technical design and execution of custom installations, to expert resolution of any issues in systems installed by shipyards.",
+      description3: "We are driven by our passion for nautical; we treat each project with the dedication and care we would put into our own boat. To offer a turnkey service, we carry out all complementary hydraulic, mechanical, electrical, and fiberglass work necessary for impeccable integration.",
+      description4: "We will be happy to visit your boat and design a project tailored to your needs.",
+      description5: "Contact us and request your no-obligation quote!",
+      button: "Get to know us better"
+    },
+    teamPage: {
+      title: "OUR",
+      titleHighlight: "TEAM",
+      backHome: "Back to home",
+      member1Name: "Jaime Capell",
+      member1Role: "Sales Manager",
+      member1Bio: "Mechanical Engineer and expert in industrial structures and installations. He is also a Yacht Captain and passionate about the sea and boats. He has over 40 years of experience in selling technical projects and products. After following the Seakeeper launch project in the USA in 2008, when he moved to Mallorca he decided to install one of the first SK2 units on his own boat, and later Juan convinced him to join the BCS team as sales manager to help consolidate the company and expand Seakeeper, Opacmare and Dockmate in the Balearic Islands and the rest of Spain.",
+      member2Name: "Miriam Cirella",
+      member2Role: "Coordinator & Administration",
+      member2Bio: "Miriam has been sailing for many years and for several years now has been dedicated to the nautical world professionally, where she has discovered a passion that continues to grow. What started as an opportunity has become a vocation she lives with enthusiasm every day. With a degree in Economics, she combines her affinity for numbers with great organizational and planning skills. She likes to have everything under control and find the perfect balance in every detail. In day-to-day operations, she's the one who makes everything flow: schedules, timing, and coordination. Like a true Seakeeper, she brings stability to the team and ensures everything runs like a Swiss watch. Her goal is clear: take care of every detail and ensure an impeccable experience and maximum customer satisfaction.",
+      member3Name: "Miguel Fernández",
+      member3Role: "Technical Director",
+      member3Bio: "Naval engineer with official Seakeeper and Dockmate certifications, Miguel leads our technical team. His experience in complex installations and problem-solving makes him a reference in the sector."
+    },
+    homepage: {
+      watchVideo: "Watch video",
+      products: "Products",
+      officialService: "Official Service",
+      officialServiceDesc: "Committed to customers",
+      experience: "+35 Years",
+      experienceDesc: "Of experience in the sector",
+      quality: "Quality-Price",
+      qualityDesc: "Excellent value for money",
+      otherBrands: "OTHER",
+      otherBrandsHighlight: "BRANDS",
+      visitOpacmare: "Visit Opacmare",
+      otherServices: "OTHER",
+      otherServicesHighlight: "SERVICES",
+      viewServices: "View Services",
+      comingSoon: "Coming Soon",
+      seaTrialTitle: "REQUEST A SEA TRIAL",
+      seaTrialButton: "Request",
+      requestSeaTrial: "Request Sea Trial"
+    },
+    seaTrial: {
+      backHome: "Back to home",
+      title: "REQUEST A",
+      titleHighlight: "SEA TRIAL",
+      formName: "Full name *",
+      formNamePlaceholder: "Your name",
+      formEmail: "Email *",
+      formEmailPlaceholder: "email@example.com",
+      formPhone: "Phone",
+      formPhonePlaceholder: "+34 600 000 000",
+      formBoat: "Boat model",
+      formBoatPlaceholder: "Ex: Princess 62, Sunseeker 50...",
+      formMessage: "Message or comments",
+      formMessagePlaceholder: "Tell us more about your boat...",
+      submitButton: "Request Trial",
+      successMessage: "Request sent successfully!",
+      errorMessage: "Error sending. Please try again.",
+      infoTitle: "Sea Trial in Palma",
+      infoDesc1: "Come and experience the effectiveness of Seakeeper in Palma Bay. We will conduct static and dynamic tests (between 3 and 10 knots), always seeking the worst wave angle —or using the ferry wake— so you can see how the rolling disappears.",
+      infoDesc2: "Our test units use lithium batteries, allowing you to experience the comfort of a silent anchorage, without engine or generator noise. This low-consumption system is applicable to any length, from light boats to large yachts like the SK 35.",
+      logisticsTitle: "Logistics",
+      logisticsDesc: "Palma is perfectly connected with daily flights from Spain and Europe. We adapt to your schedule and organize the trial any day, including weekends.",
+      location: "Palma de Mallorca Bay"
+    }
+  },
+  de: {
+    nav: {
+      home: "Startseite",
+      about: "Über Uns",
+      services: "Dienstleistungen",
+      brands: "Marken",
+      works: "Arbeiten",
+      contact: "Kontakt"
+    },
+    hero: {
+      subtitle: "Nautische Produkte & Dienstleistungen",
+      title: "Ihre Leidenschaft für das Meer,",
+      highlight: "unsere Spezialität",
+      description: "Über 35 Jahre Ausstattung von Booten mit den besten nautischen Produkten und Dienstleistungen.",
+      cta1: "Arbeiten Ansehen",
+      cta2: "Kontaktieren"
+    },
+    about: {
+      subtitle: "Über Uns",
+      title: "OFFIZIELLER VERTRIEB UND SERVICE",
+      title2: "EXPERTEN IN",
+      highlight: "NAUTIK",
+      description1: "Mextwave Marine ist ein führendes Unternehmen im nautischen Sektor, das sich der Bereitstellung von Produkten und Dienstleistungen höchster Qualität für alle Arten von Schiffen widmet.",
+      description2: "Unser Team von Fachleuten verfügt über umfangreiche Erfahrung in der Branche und garantiert effektive Lösungen und persönlichen Service für jeden Kunden.",
+      stats: {
+        years: "Jahre Erfahrung",
+        projects: "Abgeschlossene Projekte",
+        clients: "Zufriedene Kunden",
+        brands: "Partnermarken"
+      }
+    },
+    services: {
+      subtitle: "Dienstleistungen",
+      title: "UNSERE",
+      highlight: "SERVICES",
+      description: "Wir bieten umfassende Lösungen für Ihr Boot.",
+      items: [
+        { title: "Bootsverkauf", description: "Breiter Katalog neuer und gebrauchter Boote der besten Marken." },
+        { title: "Nautische Wartung", description: "Spezialisierter technischer Service für Wartung und Reparatur Ihres Bootes." },
+        { title: "Zubehör & Ersatzteile", description: "Alles was Sie brauchen: Seile, Fender, Anker, Farben und mehr." },
+        { title: "Meereslelektronik", description: "Navigationsausrüstung, Echolote, GPS, Radare und Kommunikationssysteme." },
+        { title: "Sicherheitsausrüstung", description: "Schwimmwesten, Rettungsinseln, Signalraketen und alle zugelassenen Ausrüstungen." },
+        { title: "Einwinterung & Werft", description: "Lagerung, Einwinterung und saisonale Vorbereitungsdienste." }
+      ],
+      more: "Mehr Informationen"
+    },
+    brands: {
+      subtitle: "Marken",
+      title: "WIR ARBEITEN MIT DEN",
+      highlight: "BESTEN MARKEN",
+      description: "Wir vertreiben Produkte der anerkanntesten Marken im nautischen Sektor."
+    },
+    works: {
+      subtitle: "Arbeiten",
+      title: "UNSERE",
+      highlight: "PROJEKTE",
+      description: "Einige der Arbeiten, die wir für unsere Kunden durchgeführt haben.",
+      empty: "Noch keine Arbeiten veröffentlicht",
+      addWork: "Arbeit Hinzufügen",
+      viewAll: "Alle Arbeiten anzeigen",
+      login: "Anmelden",
+      logout: "Abmelden",
+      delete: "Löschen",
+      edit: "Bearbeiten"
+    },
+    contact: {
+      subtitle: "Kontakt",
+      title: "HABEN SIE EIN PROJEKT",
+      highlight: "IM SINN",
+      description: "Kontaktieren Sie uns und wir beraten Sie unverbindlich.",
+      form: {
+        name: "Vollständiger Name",
+        email: "E-Mail",
+        phone: "Telefon",
+        message: "Nachricht",
+        send: "Nachricht Senden",
+        success: "Nachricht erfolgreich gesendet!",
+        error: "Fehler beim Senden. Bitte versuchen Sie es erneut."
+      }
+    },
+    footer: {
+      description: "Ihr vertrauenswürdiger Partner für nautische Produkte und Dienstleistungen seit 1992.",
+      slogan: "Ihre Leidenschaft für das Meer, unsere Spezialität.",
+      services: "Dienstleistungen",
+      company: "Unternehmen",
+      contact: "Kontakt",
+      legal: "Impressum",
+      privacy: "Datenschutz",
+      cookies: "Cookie-Richtlinie",
+      rights: "Alle Rechte vorbehalten."
+    },
+    legalModal: {
+      title: "IMPRESSUM",
+      section1Title: "1. Identifikationsdaten",
+      company: "Unternehmen",
+      address: "Adresse",
+      phone: "Telefon",
+      email: "E-Mail",
+      section2Title: "2. Gegenstand",
+      section2Text: "Dieses Impressum regelt die Nutzung der Website www.nextwave-marine.com, deren Eigentümer NextWave Marine SL ist. Das Surfen auf der Website verleiht den Status eines Nutzers und impliziert die vollständige und vorbehaltlose Annahme aller in diesem Impressum enthaltenen Bestimmungen.",
+      section3Title: "3. Geistiges Eigentum",
+      section3Text: "Alle Inhalte der Website (Texte, Fotos, Grafiken, Bilder, Technologie, Software, Grafikdesign usw.) sind geistiges Eigentum von NextWave Marine SL oder Dritten, und keines der nach geltendem Recht anerkannten Verwertungsrechte gilt als an den Nutzer übertragen.",
+      section4Title: "4. Nutzungsbedingungen",
+      section4Text: "Der Nutzer verpflichtet sich, die Inhalte und Dienste, die NextWave Marine SL über seine Website anbietet, angemessen zu nutzen und von deren Verwendung für rechtswidrige oder gegen Treu und Glauben verstoßende Aktivitäten abzusehen.",
+      section5Title: "5. Datenschutz",
+      section5Text: "Gemäß der Verordnung (EU) 2016/679 (DSGVO) und dem Organgesetz 3/2018 zum Schutz personenbezogener Daten informieren wir Sie, dass die von Ihnen bereitgestellten personenbezogenen Daten zum Zweck der Verwaltung Ihrer Anfrage und zur Information über unsere Dienstleistungen verarbeitet werden.",
+      section6Title: "6. Anwendbares Recht",
+      section6Text: "Diese Bedingungen unterliegen spanischem Recht. Für alle Streitigkeiten, die sich aus dem Zugang oder der Nutzung dieser Website ergeben können, unterwerfen sich die Parteien den Gerichten von Palma de Mallorca."
+    },
+    privacyModal: {
+      title: "DATENSCHUTZERKLÄRUNG",
+      section1Title: "1. Verantwortlicher",
+      section1Text: "NextWave Marine SL, mit CIF B26952044 und Sitz in Son Puig 19, Palma (07011), ist der für Ihre personenbezogenen Daten Verantwortliche.",
+      section2Title: "2. Zweck der Verarbeitung",
+      section2Text: "Die von Ihnen bereitgestellten Daten werden für folgende Zwecke verarbeitet: Verwaltung von Anfragen über das Kontaktformular. Versand von kommerziellen Informationen über unsere Produkte und Dienstleistungen, sofern Sie Ihre Einwilligung erteilt haben.",
+      section3Title: "3. Rechtsgrundlage",
+      section3Text: "Die Rechtsgrundlage für die Verarbeitung Ihrer Daten ist: Die Einwilligung der betroffenen Person. Die Durchführung eines Vertrags oder vorvertraglicher Maßnahmen. Das berechtigte Interesse des Verantwortlichen.",
+      section4Title: "4. Empfänger",
+      section4Text: "Daten werden nicht an Dritte weitergegeben, außer aufgrund gesetzlicher Verpflichtung oder zur Erbringung der vertraglich vereinbarten Leistung.",
+      section5Title: "5. Rechte",
+      section5Text: "Sie können Ihre Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit und Widerspruch ausüben, indem Sie eine E-Mail an info@nextwave-marine.com senden.",
+      section6Title: "6. Aufbewahrung",
+      section6Text: "Ihre Daten werden aufbewahrt, solange die Geschäftsbeziehung besteht und für die zur Erfüllung gesetzlicher Verpflichtungen erforderliche Zeit."
+    },
+    cookiesModal: {
+      title: "COOKIE-RICHTLINIE",
+      section1Title: "1. Was sind Cookies?",
+      section1Text: "Cookies sind kleine Textdateien, die auf Ihrem Gerät gespeichert werden, wenn Sie eine Website besuchen. Sie ermöglichen es der Website, sich Ihre Aktionen und Einstellungen über einen bestimmten Zeitraum zu merken.",
+      section2Title: "2. Arten von Cookies, die wir verwenden",
+      technicalCookies: "Technische Cookies",
+      technicalCookiesText: "Notwendig für die grundlegende Funktion der Website.",
+      analyticsCookies: "Analyse-Cookies",
+      analyticsCookiesText: "Ermöglichen uns die Analyse der Nutzung der Website zur Verbesserung unserer Dienste.",
+      section3Title: "3. Cookie-Verwaltung",
+      section3Text: "Sie können Ihren Browser so konfigurieren, dass Cookies abgelehnt werden oder Sie benachrichtigt werden, wenn sie gesendet werden. Einige Funktionen der Website funktionieren jedoch möglicherweise nicht ordnungsgemäß.",
+      section4Title: "4. Weitere Informationen",
+      section4Text: "Für weitere Informationen zur Verwendung von Cookies können Sie uns unter info@nextwave-marine.com kontaktieren."
+    },
+    login: {
+      title: "ADMIN-ZUGANG",
+      email: "E-Mail",
+      password: "Passwort",
+      submit: "Anmelden",
+      cancel: "Abbrechen",
+      error: "Ungültige Anmeldedaten"
+    },
+    addWork: {
+      title: "ARBEIT HINZUFÜGEN",
+      editTitle: "ARBEIT BEARBEITEN",
+      name: "Arbeitstitel",
+      description: "Beschreibung",
+      date: "Datum",
+      images: "Bilder (max. 5, quadratisches Format)",
+      add: "Hinzufügen",
+      save: "Änderungen Speichern",
+      cancel: "Abbrechen"
+    },
+    quienesSomos: {
+      title: "ÜBER",
+      highlight: "UNS",
+      description1: "Bei Next Wave Marine sind wir offizielle Distributoren von Seakeeper und Dockmate, führende Marken in gyroskopischer Stabilisierung und Fernsteuerungssystemen für Anlegemanöver.",
+      description2: "Wir verfügen über ein erstklassiges technisches Team mit höchster Qualifikation und offizieller Zulassung beider Marken. Diese Spezialisierung ermöglicht uns alles von der technischen Planung und Durchführung kundenspezifischer Installationen bis hin zur fachkundigen Lösung von Problemen bei von Werften installierten Systemen.",
+      description3: "Uns treibt die Leidenschaft für die Nautik an; wir behandeln jedes Projekt mit der Hingabe und Sorgfalt, die wir auch unserem eigenen Boot widmen würden. Um einen schlüsselfertigen Service zu bieten, führen wir alle ergänzenden Hydraulik-, Mechanik-, Elektro- und Glasfaserarbeiten durch, die für eine einwandfreie Integration erforderlich sind.",
+      description4: "Wir freuen uns, Ihr Boot zu besuchen und ein auf Ihre Bedürfnisse zugeschnittenes Projekt zu entwerfen.",
+      description5: "Kontaktieren Sie uns und fordern Sie Ihr unverbindliches Angebot an!",
+      button: "Lernen Sie uns besser kennen"
+    },
+    teamPage: {
+      title: "UNSER",
+      titleHighlight: "TEAM",
+      backHome: "Zurück zur Startseite",
+      member1Name: "Jaime Capell",
+      member1Role: "Vertriebsleiter",
+      member1Bio: "Maschinenbauingenieur und Experte für industrielle Strukturen und Anlagen. Er ist auch Yachtkapitän und leidenschaftlich für das Meer und Boote begeistert. Er hat über 40 Jahre Erfahrung im Verkauf technischer Projekte und Produkte. Nachdem er 2008 das Seakeeper-Startprojekt in den USA verfolgt hatte, entschied er sich beim Umzug nach Mallorca, eine der ersten SK2-Einheiten auf seinem eigenen Boot zu installieren. Später überzeugte Juan ihn, dem BCS-Team als Vertriebsleiter beizutreten, um bei der Konsolidierung des Unternehmens und der Expansion von Seakeeper, Opacmare und Dockmate auf den Balearen und im restlichen Spanien zu helfen.",
+      member2Name: "Miriam Cirella",
+      member2Role: "Koordinatorin & Verwaltung",
+      member2Bio: "Miriam segelt seit vielen Jahren und widmet sich seit einigen Jahren beruflich der nautischen Welt, wo sie eine Leidenschaft entdeckt hat, die nicht aufhört zu wachsen. Was als Gelegenheit begann, ist zu einer Berufung geworden, die sie jeden Tag mit Begeisterung lebt. Mit einem Abschluss in Wirtschaftswissenschaften verbindet sie ihre Affinität zu Zahlen mit großartigen Organisations- und Planungsfähigkeiten. Sie hat gerne alles unter Kontrolle und findet die perfekte Balance in jedem Detail. Im Alltag ist sie diejenige, die alles zum Laufen bringt: Termine, Zeiten und Koordination. Wie ein echter Seakeeper bringt sie Stabilität ins Team und sorgt dafür, dass alles wie ein Schweizer Uhrwerk läuft. Ihr Ziel ist klar: auf jedes Detail achten und ein einwandfreies Erlebnis sowie maximale Kundenzufriedenheit gewährleisten.",
+      member3Name: "Miguel Fernández",
+      member3Role: "Technischer Leiter",
+      member3Bio: "Schiffsingenieur mit offiziellen Seakeeper- und Dockmate-Zertifizierungen, Miguel leitet unser technisches Team. Seine Erfahrung in komplexen Installationen und Problemlösung macht ihn zu einer Referenz in der Branche."
+    },
+    homepage: {
+      watchVideo: "Video ansehen",
+      products: "Produkte",
+      officialService: "Offizieller Service",
+      officialServiceDesc: "Engagiert für Kunden",
+      experience: "+35 Jahre",
+      experienceDesc: "Erfahrung in der Branche",
+      quality: "Preis-Leistung",
+      qualityDesc: "Hervorragendes Preis-Leistungs-Verhältnis",
+      otherBrands: "ANDERE",
+      otherBrandsHighlight: "MARKEN",
+      visitOpacmare: "Opacmare besuchen",
+      otherServices: "ANDERE",
+      otherServicesHighlight: "DIENSTLEISTUNGEN",
+      viewServices: "Dienste anzeigen",
+      comingSoon: "Demnächst",
+      seaTrialTitle: "PROBEFAHRT AUF SEE ANFRAGEN",
+      seaTrialButton: "Anfragen",
+      requestSeaTrial: "Probefahrt anfragen"
+    },
+    seaTrial: {
+      backHome: "Zurück zur Startseite",
+      title: "PROBEFAHRT",
+      titleHighlight: "AUF SEE ANFRAGEN",
+      formName: "Vollständiger Name *",
+      formNamePlaceholder: "Ihr Name",
+      formEmail: "E-Mail *",
+      formEmailPlaceholder: "email@beispiel.com",
+      formPhone: "Telefon",
+      formPhonePlaceholder: "+34 600 000 000",
+      formBoat: "Bootsmodell",
+      formBoatPlaceholder: "Z.B.: Princess 62, Sunseeker 50...",
+      formMessage: "Nachricht oder Kommentare",
+      formMessagePlaceholder: "Erzählen Sie uns mehr über Ihr Boot...",
+      submitButton: "Probefahrt anfragen",
+      successMessage: "Anfrage erfolgreich gesendet!",
+      errorMessage: "Fehler beim Senden. Bitte versuchen Sie es erneut.",
+      infoTitle: "Probefahrt in Palma",
+      infoDesc1: "Kommen Sie und erleben Sie die Wirksamkeit von Seakeeper in der Bucht von Palma. Wir führen statische und dynamische Tests durch (zwischen 3 und 10 Knoten), immer auf der Suche nach dem schlechtesten Wellenwinkel —oder mit dem Kielwasser der Fähren— damit Sie sehen können, wie das Rollen verschwindet.",
+      infoDesc2: "Unsere Testeinheiten verwenden Lithiumbatterien, so dass Sie den Komfort eines ruhigen Ankerplatzes erleben können, ohne Motor- oder Generatorgeräusche. Dieses verbrauchsarme System ist für jede Länge geeignet, von leichten Booten bis zu großen Yachten wie der SK 35.",
+      logisticsTitle: "Logistik",
+      logisticsDesc: "Palma ist perfekt mit täglichen Flügen aus Spanien und Europa verbunden. Wir passen uns Ihrem Zeitplan an und organisieren die Probefahrt an jedem Tag, auch am Wochenende.",
+      location: "Bucht von Palma de Mallorca"
+    }
+  },
+  it: {
+    nav: {
+      home: "Home",
+      about: "Chi Siamo",
+      services: "Servizi",
+      brands: "Marchi",
+      works: "Lavori",
+      contact: "Contatto"
+    },
+    hero: {
+      subtitle: "Prodotti e Servizi Nautici",
+      title: "La tua passione per il mare,",
+      highlight: "la nostra specialità",
+      description: "Oltre 35 anni di equipaggiamento di barche con i migliori prodotti e servizi nautici sul mercato.",
+      cta1: "Vedi Lavori",
+      cta2: "Contattaci"
+    },
+    about: {
+      subtitle: "Chi Siamo",
+      title: "DISTRIBUTORE E SERVIZIO UFFICIALE",
+      title2: "ESPERTI IN",
+      highlight: "NAUTICA",
+      description1: "Mextwave Marine è un'azienda leader nel settore nautico, dedicata a fornire prodotti e servizi della massima qualità per tutti i tipi di imbarcazioni.",
+      description2: "Il nostro team di professionisti ha una vasta esperienza nel settore, garantendo soluzioni efficaci e un servizio personalizzato per ogni cliente.",
+      stats: {
+        years: "Anni di Esperienza",
+        projects: "Progetti Completati",
+        clients: "Clienti Soddisfatti",
+        brands: "Marchi Partner"
+      }
+    },
+    services: {
+      subtitle: "Servizi",
+      title: "I NOSTRI",
+      highlight: "SERVIZI",
+      description: "Offriamo soluzioni complete per la tua barca.",
+      items: [
+        { title: "Vendita Barche", description: "Ampio catalogo di barche nuove e usate delle migliori marche." },
+        { title: "Manutenzione Nautica", description: "Servizio tecnico specializzato per la manutenzione e riparazione della tua barca." },
+        { title: "Accessori e Ricambi", description: "Tutto ciò di cui hai bisogno: cime, parabordi, ancore, vernici e altro." },
+        { title: "Elettronica Marina", description: "Apparecchiature di navigazione, ecoscandagli, GPS, radar e sistemi di comunicazione." },
+        { title: "Equipaggiamento di Sicurezza", description: "Giubbotti, zattere, razzi e tutte le attrezzature omologate." },
+        { title: "Rimessaggio e Cantiere", description: "Servizi di deposito, rimessaggio invernale e preparazione stagionale." }
+      ],
+      more: "Maggiori informazioni"
+    },
+    brands: {
+      subtitle: "Marchi",
+      title: "LAVORIAMO CON I",
+      highlight: "MIGLIORI MARCHI",
+      description: "Distribuiamo prodotti dei marchi più riconosciuti nel settore nautico."
+    },
+    works: {
+      subtitle: "Lavori",
+      title: "I NOSTRI",
+      highlight: "PROGETTI",
+      description: "Alcuni dei lavori che abbiamo realizzato per i nostri clienti.",
+      empty: "Nessun lavoro pubblicato ancora",
+      addWork: "Aggiungi Lavoro",
+      viewAll: "Vedi tutti i lavori",
+      login: "Accedi",
+      logout: "Esci",
+      delete: "Elimina",
+      edit: "Modifica"
+    },
+    contact: {
+      subtitle: "Contatto",
+      title: "HAI UN PROGETTO",
+      highlight: "IN MENTE",
+      description: "Contattaci e ti consiglieremo senza impegno.",
+      form: {
+        name: "Nome completo",
+        email: "Email",
+        phone: "Telefono",
+        message: "Messaggio",
+        send: "Invia Messaggio",
+        success: "Messaggio inviato con successo!",
+        error: "Errore nell'invio. Riprova."
+      }
+    },
+    footer: {
+      description: "Il tuo partner di fiducia in prodotti e servizi nautici dal 1992.",
+      slogan: "La tua passione per il mare, la nostra specialità.",
+      services: "Servizi",
+      company: "Azienda",
+      contact: "Contatto",
+      legal: "Note Legali",
+      privacy: "Informativa sulla Privacy",
+      cookies: "Politica dei Cookie",
+      rights: "Tutti i diritti riservati."
+    },
+    legalModal: {
+      title: "NOTE LEGALI",
+      section1Title: "1. Dati Identificativi",
+      company: "Azienda",
+      address: "Indirizzo",
+      phone: "Telefono",
+      email: "Email",
+      section2Title: "2. Oggetto",
+      section2Text: "Il presente avviso legale regola l'uso del sito web www.nextwave-marine.com, di proprietà di NextWave Marine SL. La navigazione nel sito web attribuisce la condizione di utente e implica l'accettazione piena e senza riserve di tutte le disposizioni incluse in questo Avviso Legale.",
+      section3Title: "3. Proprietà Intellettuale",
+      section3Text: "Tutti i contenuti del sito web (testi, fotografie, grafica, immagini, tecnologia, software, design grafico, ecc.) sono proprietà intellettuale di NextWave Marine SL o di terzi, senza che possano intendersi ceduti all'utente alcuno dei diritti di sfruttamento riconosciuti dalla normativa vigente.",
+      section4Title: "4. Condizioni d'Uso",
+      section4Text: "L'utente si impegna a fare un uso adeguato dei contenuti e dei servizi che NextWave Marine SL offre attraverso il suo sito web, astenendosi dall'utilizzarli per attività illecite o contrarie alla buona fede.",
+      section5Title: "5. Protezione dei Dati",
+      section5Text: "In conformità con il Regolamento (UE) 2016/679 (GDPR) e la Legge Organica 3/2018 sulla Protezione dei Dati Personali, La informiamo che i dati personali che ci fornirà saranno trattati al fine di gestire la Sua richiesta e tenerLa informato sui nostri servizi.",
+      section6Title: "6. Legislazione Applicabile",
+      section6Text: "Le presenti condizioni sono regolate dalla legislazione spagnola. Per qualsiasi controversia che possa derivare dall'accesso o dall'uso di questo sito web, le parti si sottopongono ai Tribunali di Palma di Maiorca."
+    },
+    privacyModal: {
+      title: "INFORMATIVA SULLA PRIVACY",
+      section1Title: "1. Titolare del Trattamento",
+      section1Text: "NextWave Marine SL, con CIF B26952044 e sede in Son Puig 19, Palma (07011), è il titolare del trattamento dei Suoi dati personali.",
+      section2Title: "2. Finalità del Trattamento",
+      section2Text: "I dati che ci fornirà saranno trattati per le seguenti finalità: Gestire le richieste effettuate tramite il modulo di contatto. Inviare informazioni commerciali sui nostri prodotti e servizi, sempre che abbia dato il Suo consenso.",
+      section3Title: "3. Base Giuridica",
+      section3Text: "La base giuridica per il trattamento dei Suoi dati è: Il consenso dell'interessato. L'esecuzione di un contratto o di misure precontrattuali. L'interesse legittimo del titolare.",
+      section4Title: "4. Destinatari",
+      section4Text: "I dati non saranno ceduti a terzi, salvo obbligo legale o per la prestazione del servizio contrattato.",
+      section5Title: "5. Diritti",
+      section5Text: "Può esercitare i Suoi diritti di accesso, rettifica, cancellazione, limitazione, portabilità e opposizione inviando un'email a info@nextwave-marine.com.",
+      section6Title: "6. Conservazione",
+      section6Text: "I Suoi dati saranno conservati finché si mantiene il rapporto commerciale e per il tempo necessario ad adempiere agli obblighi legali."
+    },
+    cookiesModal: {
+      title: "POLITICA DEI COOKIE",
+      section1Title: "1. Cosa sono i cookie?",
+      section1Text: "I cookie sono piccoli file di testo che vengono memorizzati sul Suo dispositivo quando visita un sito web. Permettono al sito di ricordare le Sue azioni e preferenze per un periodo di tempo.",
+      section2Title: "2. Tipi di cookie che utilizziamo",
+      technicalCookies: "Cookie tecnici",
+      technicalCookiesText: "Necessari per il funzionamento di base del sito web.",
+      analyticsCookies: "Cookie analitici",
+      analyticsCookiesText: "Ci permettono di analizzare l'uso del sito per migliorare i nostri servizi.",
+      section3Title: "3. Gestione dei cookie",
+      section3Text: "Può configurare il Suo browser per rifiutare i cookie o per essere avvisato quando vengono inviati. Tuttavia, alcune funzioni del sito potrebbero non funzionare correttamente.",
+      section4Title: "4. Maggiori informazioni",
+      section4Text: "Per maggiori informazioni sull'uso dei cookie, può contattarci a info@nextwave-marine.com."
+    },
+    login: {
+      title: "ACCESSO ADMIN",
+      email: "Email",
+      password: "Password",
+      submit: "Accedi",
+      cancel: "Annulla",
+      error: "Credenziali non valide"
+    },
+    addWork: {
+      title: "AGGIUNGI LAVORO",
+      editTitle: "MODIFICA LAVORO",
+      name: "Titolo del lavoro",
+      description: "Descrizione",
+      date: "Data",
+      images: "Immagini (max. 5, formato quadrato)",
+      add: "Aggiungi",
+      save: "Salva Modifiche",
+      cancel: "Annulla"
+    },
+    quienesSomos: {
+      title: "CHI",
+      highlight: "SIAMO",
+      description1: "In Next Wave Marine siamo distributori ufficiali di Seakeeper e Dockmate, marchi leader nella stabilizzazione giroscopica e nei sistemi di controllo remoto per le manovre di ormeggio.",
+      description2: "Abbiamo un team tecnico di primo livello, con la massima qualificazione e abilitazione ufficiale in entrambi i marchi. Questa specializzazione ci permette di occuparci dalla progettazione tecnica e l'esecuzione di installazioni personalizzate, alla risoluzione esperta di qualsiasi problema nei sistemi installati dai cantieri navali.",
+      description3: "Ci muove la passione per la nautica; trattiamo ogni progetto con la dedizione e la cura che metteremmo nella nostra barca. Per offrire un servizio chiavi in mano, realizziamo tutti i lavori complementari di idraulica, meccanica, elettricità e fibra necessari per un'integrazione impeccabile.",
+      description4: "Saremo lieti di visitare la tua imbarcazione e progettare un progetto su misura per te.",
+      description5: "Contattaci e richiedi il tuo preventivo senza impegno!",
+      button: "Conoscici meglio"
+    },
+    teamPage: {
+      title: "IL NOSTRO",
+      titleHighlight: "TEAM",
+      backHome: "Torna alla home",
+      member1Name: "Jaime Capell",
+      member1Role: "Responsabile Vendite",
+      member1Bio: "Ingegnere Meccanico ed esperto in strutture e impianti industriali. È anche Capitano di Yacht e un appassionato del mare e delle barche. Ha oltre 40 anni di esperienza nella vendita di progetti e prodotti tecnici. Dopo aver seguito il progetto di lancio di Seakeeper negli USA nel 2008, quando si è trasferito a Maiorca ha deciso di installare una delle prime unità SK2 sulla propria barca, e successivamente Juan lo ha convinto a unirsi al team BCS come responsabile vendite per aiutare a consolidare l'azienda e ad espandere Seakeeper, Opacmare e Dockmate nelle Isole Baleari e nel resto della Spagna.",
+      member2Name: "Miriam Cirella",
+      member2Role: "Coordinatrice e Amministrazione",
+      member2Bio: "Miriam naviga da molti anni e da alcuni anni si dedica al mondo nautico a livello professionale, dove ha scoperto una passione che non smette di crescere. Quello che è iniziato come un'opportunità è diventato una vocazione che vive con entusiasmo ogni giorno. Laureata in Economia, combina la sua affinità per i numeri con grandi capacità organizzative e di pianificazione. Le piace avere tutto sotto controllo e trovare l'equilibrio perfetto in ogni dettaglio. Nel quotidiano, è lei che fa fluire tutto: agenda, tempi e coordinamento. Come un autentico Seakeeper, apporta stabilità al team e garantisce che tutto funzioni come un orologio svizzero. Il suo obiettivo è chiaro: curare ogni dettaglio e assicurare un'esperienza impeccabile e la massima soddisfazione dei nostri clienti.",
+      member3Name: "Miguel Fernández",
+      member3Role: "Direttore Tecnico",
+      member3Bio: "Ingegnere navale con certificazioni ufficiali Seakeeper e Dockmate, Miguel dirige il nostro team tecnico. La sua esperienza in installazioni complesse e risoluzione di problemi lo rende un punto di riferimento nel settore."
+    },
+    homepage: {
+      watchVideo: "Guarda video",
+      products: "Prodotti",
+      officialService: "Servizio Ufficiale",
+      officialServiceDesc: "Impegnati con i clienti",
+      experience: "+35 Anni",
+      experienceDesc: "Di esperienza nel settore",
+      quality: "Qualità-Prezzo",
+      qualityDesc: "Eccellente rapporto qualità-prezzo",
+      otherBrands: "ALTRI",
+      otherBrandsHighlight: "MARCHI",
+      visitOpacmare: "Visita Opacmare",
+      otherServices: "ALTRI",
+      otherServicesHighlight: "SERVIZI",
+      viewServices: "Vedi Servizi",
+      comingSoon: "Prossimamente",
+      seaTrialTitle: "RICHIEDI UNA PROVA IN MARE",
+      seaTrialButton: "Richiedi",
+      requestSeaTrial: "Richiedi Prova in Mare"
+    },
+    seaTrial: {
+      backHome: "Torna alla home",
+      title: "RICHIEDI UNA",
+      titleHighlight: "PROVA IN MARE",
+      formName: "Nome completo *",
+      formNamePlaceholder: "Il tuo nome",
+      formEmail: "Email *",
+      formEmailPlaceholder: "email@esempio.com",
+      formPhone: "Telefono",
+      formPhonePlaceholder: "+34 600 000 000",
+      formBoat: "Modello barca",
+      formBoatPlaceholder: "Es: Princess 62, Sunseeker 50...",
+      formMessage: "Messaggio o commenti",
+      formMessagePlaceholder: "Raccontaci di più sulla tua imbarcazione...",
+      submitButton: "Richiedi Prova",
+      successMessage: "Richiesta inviata con successo!",
+      errorMessage: "Errore nell'invio. Riprova.",
+      infoTitle: "Prova in Mare a Palma",
+      infoDesc1: "Vieni a provare l'efficacia di Seakeeper nella baia di Palma. Effettueremo test statici e dinamici (tra 3 e 10 nodi), cercando sempre il peggior angolo d'onda —o usando la scia dei traghetti— per farti vedere come scompare il rollio.",
+      infoDesc2: "Le nostre unità di prova utilizzano batterie al litio, permettendoti di sperimentare il comfort di un ancoraggio silenzioso, senza rumori di motore o generatore. Questo sistema a basso consumo è applicabile a qualsiasi lunghezza, dalle barche leggere ai grandi yacht come l'SK 35.",
+      logisticsTitle: "Logistica",
+      logisticsDesc: "Palma è perfettamente collegata con voli giornalieri dalla Spagna e dall'Europa. Ci adattiamo alla tua agenda e organizziamo la prova qualsiasi giorno, compresi i fine settimana.",
+      location: "Baia di Palma di Maiorca"
+    }
+  }
+};
+
+// Language Context
+const LanguageContext = createContext();
+
+const useLanguage = () => useContext(LanguageContext);
+
+const LanguageProvider = ({ children }) => {
+  const [language, setLanguage] = useState('es');
+  const t = translations[language];
+  
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+};
+
+// Auth Context
+const AuthContext = createContext();
+
+const useAuth = () => useContext(AuthContext);
+
+const AuthProvider = ({ children }) => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [token, setToken] = useState(null);
+
+  useEffect(() => {
+    const savedToken = localStorage.getItem('mextwave_token');
+    if (savedToken) {
+      verifyToken(savedToken);
+    }
+  }, []);
+
+  const verifyToken = async (savedToken) => {
+    try {
+      await axios.get(`${API}/auth/verify`, {
+        headers: { Authorization: `Bearer ${savedToken}` }
+      });
+      setToken(savedToken);
+      setIsAuthenticated(true);
+    } catch {
+      localStorage.removeItem('mextwave_token');
+      setIsAuthenticated(false);
+      setToken(null);
+    }
+  };
+
+  const login = async (email, password) => {
+    const response = await axios.post(`${API}/auth/login`, { email, password });
+    const newToken = response.data.token;
+    localStorage.setItem('mextwave_token', newToken);
+    setToken(newToken);
+    setIsAuthenticated(true);
+    return true;
+  };
+
+  const logout = () => {
+    localStorage.removeItem('mextwave_token');
+    setToken(null);
+    setIsAuthenticated(false);
+  };
+
+  return (
+    <AuthContext.Provider value={{ isAuthenticated, token, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+// Flag component with actual images
+const Flag = ({ country, size = 20 }) => {
+  const flagUrls = {
+    es: "https://flagcdn.com/w40/es.png",
+    en: "https://flagcdn.com/w40/gb.png",
+    de: "https://flagcdn.com/w40/de.png",
+    it: "https://flagcdn.com/w40/it.png"
+  };
+  return (
+    <img 
+      src={flagUrls[country]} 
+      alt={country} 
+      style={{ width: size, height: size * 0.67, objectFit: 'cover', borderRadius: 2 }}
+    />
+  );
+};
+
+// Language Selector
+const LanguageSelector = ({ isLight = false }) => {
+  const { language, setLanguage } = useLanguage();
+  const [isOpen, setIsOpen] = useState(false);
+  
+  const languages = [
+    { code: 'es', name: 'Español' },
+    { code: 'en', name: 'English' },
+    { code: 'de', name: 'Deutsch' },
+    { code: 'it', name: 'Italiano' }
+  ];
+
+  return (
+    <div className="relative">
+      <button 
+        onClick={() => setIsOpen(!isOpen)}
+        className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
+          isLight ? 'hover:bg-gray-100' : 'hover:bg-white/10'
+        }`}
+        data-testid="language-selector"
+      >
+        <Flag country={language} />
+        <span className={`text-sm font-medium ${isLight ? 'text-gray-700' : 'text-white'}`}>
+          {language.toUpperCase()}
+        </span>
+        <ChevronDown size={16} className={`transition-transform ${isLight ? 'text-gray-700' : 'text-white'} ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
+      
+      {isOpen && (
+        <div className="absolute right-0 top-full mt-2 bg-white rounded-lg shadow-xl py-2 min-w-[160px] z-50">
+          {languages.map((lang) => (
+            <button
+              key={lang.code}
+              onClick={() => {
+                setLanguage(lang.code);
+                setIsOpen(false);
+              }}
+              className={`w-full flex items-center gap-3 px-4 py-2 hover:bg-gray-100 transition-colors ${
+                language === lang.code ? 'bg-blue-50 text-[#003399]' : 'text-gray-700'
+              }`}
+              data-testid={`lang-${lang.code}`}
+            >
+              <Flag country={lang.code} />
+              <span className="text-sm">{lang.name}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+// Navigation
+const Navigation = ({ isScrolled: propIsScrolled }) => {
+  const { t } = useLanguage();
+  const [isScrolled, setIsScrolled] = useState(propIsScrolled || false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navLinks = [
+    { href: '/#about', label: t.nav.services },
+    { href: '/#services', label: t.nav.about },
+    { href: '/trabajos', label: t.nav.works, isRoute: true },
+    { href: '/#contact', label: t.nav.contact },
+  ];
+
+  return (
+    <>
+      <nav 
+        data-testid="main-navigation"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled || propIsScrolled ? 'bg-white shadow-lg py-3' : 'bg-transparent py-5'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+          <Link to="/" className="flex items-center" data-testid="logo-link">
+            <img 
+              src={isScrolled || propIsScrolled 
+                ? "https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png"
+                : "https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/jl3s23q0_Next_Wave_Marine_con%20blanco_logo_final.png"
+              }
+              alt="Nextwave Marine" 
+              className="h-16"
+            />
+          </Link>
+
+          <div className="hidden md:flex items-center gap-6">
+            {navLinks.map((link) => (
+              link.isRoute ? (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`font-medium transition-colors ${
+                    isScrolled || propIsScrolled ? 'text-gray-700 hover:text-[#003399]' : 'text-white hover:text-[#15BABD]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`font-medium transition-colors ${
+                    isScrolled || propIsScrolled ? 'text-gray-700 hover:text-[#003399]' : 'text-white hover:text-[#15BABD]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              )
+            ))}
+            <LanguageSelector isLight={isScrolled || propIsScrolled} />
+          </div>
+
+          <button className="md:hidden p-2" onClick={() => setMobileMenuOpen(true)}>
+            <Menu className={isScrolled || propIsScrolled ? 'text-gray-900' : 'text-white'} size={28} />
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Menu */}
+      <div className={`fixed inset-0 bg-black/50 z-50 transition-opacity ${mobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => setMobileMenuOpen(false)} />
+      
+      <div className={`fixed top-0 right-0 h-full w-80 bg-white z-50 transform transition-transform ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+        <div className="p-6">
+          <div className="flex justify-between items-center mb-8">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png" 
+              alt="Nextwave Marine" 
+              className="h-10"
+            />
+            <button onClick={() => setMobileMenuOpen(false)}>
+              <X size={24} />
+            </button>
+          </div>
+          <div className="flex flex-col gap-4">
+            {navLinks.map((link) => (
+              link.isRoute ? (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className="text-lg font-medium text-gray-700 hover:text-[#003399] py-2"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-lg font-medium text-gray-700 hover:text-[#003399] py-2"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {link.label}
+                </a>
+              )
+            ))}
+            <div className="pt-4 border-t">
+              <LanguageSelector isLight={true} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+// Hero Section
+const HeroSection = () => {
+  const { t } = useLanguage();
+  
+  return (
+    <section 
+      id="home"
+      className="min-h-screen flex items-center relative overflow-hidden"
+    >
+      <div 
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage: `url('https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/4hp7mysg_sleek-motor-yacht-cruises-across-deep-blue-water-bright-sunlight.jpg')`,
+          transform: 'scaleX(1.25)',
+          transformOrigin: 'center',
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#001a4d]/95 via-[#002266]/85 to-[#003399]/60" />
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-32">
+        <div className="max-w-2xl">
+          <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.hero.subtitle}</p>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.hero.title}{' '}
+            <span className="text-[#15BABD]">{t.hero.highlight}</span>
+          </h1>
+          <p className="text-lg md:text-xl text-gray-200 mb-10 max-w-xl">
+            {t.hero.description}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <a href="#works" className="btn-primary-marine inline-flex items-center justify-center gap-2">
+              {t.hero.cta1}
+              <ChevronRight size={20} />
+            </a>
+            <a href="#contact" className="btn-secondary-marine inline-flex items-center justify-center gap-2">
+              {t.hero.cta2}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// About Section
+// Animated Counter Component
+const AnimatedCounter = ({ end, duration = 2000, prefix = '', suffix = '' }) => {
+  const [count, setCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const counterRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isVisible) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    if (counterRef.current) {
+      observer.observe(counterRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isVisible]);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    let startTime;
+    const startValue = 0;
+    const endValue = end;
+
+    const animate = (currentTime) => {
+      if (!startTime) startTime = currentTime;
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      
+      // Easing function for smooth animation
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      const currentCount = Math.floor(startValue + (endValue - startValue) * easeOutQuart);
+      
+      setCount(currentCount);
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [isVisible, end, duration]);
+
+  return (
+    <span ref={counterRef}>
+      {prefix}{count}{suffix}
+    </span>
+  );
+};
+
+const AboutSection = () => {
+  const { t } = useLanguage();
+
+  return (
+    <section id="about" className="py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="text-center">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.about.title2}{' '}
+            <span className="text-[#003399]">{t.about.highlight}</span>
+          </h2>
+          <p className="text-[#15BABD] font-bold uppercase tracking-wider text-xl mb-8 mt-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.about.title}</p>
+          
+          {/* 2 Cuadros de marcas - centrados */}
+          <div className="flex justify-center mb-10 w-full">
+            <div className="flex flex-col md:flex-row gap-10 md:gap-16 justify-center items-start">
+              {/* Dockmate */}
+              <div className="flex flex-col items-center justify-center w-72 md:w-96">
+                <div className="flex items-center justify-center h-28 md:h-36 w-full">
+                  <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 md:max-h-28 max-w-full object-contain" />
+                </div>
+                {/* Dockmate video thumbnail with overlay */}
+                <a href="https://www.youtube.com/watch?v=e1Hc7lXuCDk" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                  <img 
+                    src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/ke1eyl1v_foto%20dockmate.jpg" 
+                    alt="Dockmate Video" 
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black/0 flex items-center justify-center">
+                    <span className="text-white text-xl font-semibold flex items-center gap-2 drop-shadow-lg">
+                      {t.homepage.watchVideo}
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </span>
+                  </div>
+                </a>
+                <Link to="/dockmate" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
+                  {t.homepage.products}
+                </Link>
+              </div>
+              
+              {/* Seakeeper */}
+              <div className="flex flex-col items-center justify-center w-72 md:w-96">
+                <div className="flex items-center justify-center h-28 md:h-36 w-full">
+                  <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-20 md:max-h-28 max-w-full object-contain" />
+                </div>
+                {/* Seakeeper video thumbnail with overlay */}
+                <a href="https://www.youtube.com/watch?v=hFl7v7s4w24" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                  <img 
+                    src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ekozjao_foto%20seakeeper.jpg" 
+                    alt="Seakeeper Video" 
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black/0 flex items-center justify-center">
+                    <span className="text-white text-xl font-semibold flex items-center gap-2 drop-shadow-lg">
+                      {t.homepage.watchVideo}
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </span>
+                  </div>
+                </a>
+                <Link to="/seakeeper" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
+                  {t.homepage.products}
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* 3 Cuadros de características */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+            <div className="bg-[#003399] text-white p-5 rounded-xl text-center">
+              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Shield className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.homepage.officialService}</h4>
+              <p className="text-xs text-blue-200 mt-1">{t.homepage.officialServiceDesc}</p>
+            </div>
+            <div className="bg-[#003399] text-white p-5 rounded-xl text-center">
+              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Award className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.homepage.experience}</h4>
+              <p className="text-xs text-blue-200 mt-1">{t.homepage.experienceDesc}</p>
+            </div>
+            <div className="bg-[#003399] text-white p-5 rounded-xl text-center">
+              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Briefcase className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-base" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.homepage.quality}</h4>
+              <p className="text-xs text-blue-200 mt-1">{t.homepage.qualityDesc}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Espacio antes de la línea */}
+      <div className="h-12 bg-white"></div>
+
+      {/* Línea turquesa separadora - ancho completo */}
+      <div className="w-full h-[3px] bg-[#15BABD]"></div>
+
+      {/* Otras Marcas */}
+      <div className="bg-white py-10">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+            {/* Otros Servicios - Izquierda */}
+            <div className="text-center">
+              <h3 className="text-2xl md:text-3xl font-bold mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {t.homepage?.otherServices || "OTROS"} <span className="text-[#003399]">{t.homepage?.otherServicesHighlight || "SERVICIOS"}</span>
+              </h3>
+              <button 
+                onClick={() => alert(t.homepage?.comingSoon || 'Próximamente')}
+                className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
+              >
+                {t.homepage?.viewServices || "Ver Servicios"}
+              </button>
+            </div>
+
+            {/* Opacmare - Centro */}
+            <div className="text-center">
+              <div className="flex flex-col justify-center items-center gap-6">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/qmsqxsuy_logo%20opacmare.png" 
+                  alt="Opacmare" 
+                  className="h-16 md:h-20 object-contain opacity-40 grayscale"
+                />
+                <a 
+                  href="https://www.opacmare.it" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
+                >
+                  {t.homepage?.visitOpacmare || "Visitar Opacmare"}
+                </a>
+              </div>
+            </div>
+
+            {/* Otras Marcas - Derecha */}
+            <div className="text-center">
+              <h3 className="text-2xl md:text-3xl font-bold mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {t.homepage.otherBrands} <span className="text-[#003399]">{t.homepage.otherBrandsHighlight}</span>
+              </h3>
+              <button 
+                onClick={() => alert(t.homepage?.comingSoon || 'Próximamente')}
+                className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
+              >
+                {t.homepage?.viewServices || "Ver Servicios"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Línea turquesa separadora inferior - ancho completo */}
+      <div className="w-full h-[3px] bg-[#15BABD]"></div>
+
+      {/* Espacio después de la línea */}
+      <div className="h-12 bg-white"></div>
+
+      {/* Prueba de Mar Section - Full Width */}
+      <div className="relative w-full h-80 md:h-96">
+        <img 
+          src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/3b5wek1u_image.png" 
+          alt="Prueba de Mar Seakeeper" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-[#003399]/60 flex flex-col items-center justify-center">
+          <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-8 text-center px-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.homepage.seaTrialTitle}
+          </h3>
+          <Link to="/prueba-de-mar" className="px-10 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-colors duration-300 inline-block">
+            {t.homepage.seaTrialButton}
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Quienes Somos Section (replaces old Services cards)
+const QuienesSomosSection = () => {
+  const { t } = useLanguage();
+
+  return (
+    <section id="services" className="bg-gray-50">
+      {/* Línea separadora azul */}
+      <div className="w-full h-[3px] bg-[#003399]"></div>
+      
+      <div className="flex flex-col lg:flex-row">
+        {/* Image - Full height on left */}
+        <div className="lg:w-1/2 h-[500px] lg:h-auto">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/wcfmu6xt_yate%20.jpg" 
+            alt="Nextwave Marine Yacht" 
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        {/* Text Content - Right side */}
+        <div className="lg:w-1/2 py-16 px-8 md:px-16 flex flex-col justify-center">
+          <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.nav.about}</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.quienesSomos?.title || "QUIÉNES"}{' '}
+            <span className="text-[#003399]">{t.quienesSomos?.highlight || "SOMOS"}</span>
+          </h2>
+          
+          <div className="space-y-4">
+            <p className="text-gray-700 text-base leading-relaxed">
+              {t.quienesSomos?.description1}
+            </p>
+            <p className="text-gray-700 text-base leading-relaxed">
+              {t.quienesSomos?.description2}
+            </p>
+            <p className="text-gray-700 text-base leading-relaxed">
+              {t.quienesSomos?.description3}
+            </p>
+            <p className="text-gray-700 text-base leading-relaxed">
+              {t.quienesSomos?.description4}
+            </p>
+            <p className="text-gray-700 text-base leading-relaxed font-semibold text-[#003399]">
+              {t.quienesSomos?.description5}
+            </p>
+            
+            {/* Button and Team Icons in same row */}
+            <div className="flex flex-col md:flex-row items-center justify-between gap-8 pt-8">
+              <div>
+                <Link 
+                  to="/equipo" 
+                  className="inline-flex items-center gap-2 px-8 py-3 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors"
+                >
+                  {t.quienesSomos?.button || "Conózcanos mejor"}
+                  <ChevronRight size={20} />
+                </Link>
+              </div>
+              
+              {/* Team Icons */}
+              <div className="flex items-center gap-6">
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-full bg-[#003399]/10 flex items-center justify-center mb-2">
+                    <svg className="w-10 h-10 text-[#003399]" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                  </div>
+                  <span className="text-sm font-semibold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Jaime</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-full bg-[#15BABD]/10 flex items-center justify-center mb-2">
+                    <svg className="w-10 h-10 text-[#15BABD]" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                  </div>
+                  <span className="text-sm font-semibold text-[#15BABD]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Miriam</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-full bg-[#003399]/10 flex items-center justify-center mb-2">
+                    <svg className="w-10 h-10 text-[#003399]" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                  </div>
+                  <span className="text-sm font-semibold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Marcus</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Brands Section
+const BrandsSection = () => {
+  const { t } = useLanguage();
+  
+  const brands = [
+    "YAMAHA", "MERCURY", "GARMIN", "RAYMARINE", "SUZUKI", 
+    "VOLVO PENTA", "QUICKSILVER", "LOWRANCE", "SIMRAD", "PLASTIMO"
+  ];
+
+  return (
+    <section id="brands" className="py-24 bg-[#003399]">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="text-center mb-16">
+          <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.brands.subtitle}</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.brands.title}{' '}
+            <span className="text-[#15BABD]">{t.brands.highlight}</span>
+          </h2>
+          <p className="text-gray-300 text-lg max-w-2xl mx-auto">{t.brands.description}</p>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+          {brands.map((brand, index) => (
+            <div key={index} className="bg-white/10 backdrop-blur rounded-xl p-6 flex items-center justify-center hover:bg-white/20 transition-colors">
+              <span className="text-white font-bold text-lg" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{brand}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Image Carousel for Works
+const WorkImageCarousel = ({ images }) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  if (!images || images.length === 0) return null;
+
+  return (
+    <div className="relative w-full aspect-square overflow-hidden rounded-xl group">
+      {images.map((img, idx) => (
+        <img
+          key={idx}
+          src={img}
+          alt={`Imagen ${idx + 1}`}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+            idx === currentIndex ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      ))}
+      {images.length > 1 && (
+        <>
+          <button
+            onClick={() => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)}
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <button
+            onClick={() => setCurrentIndex((prev) => (prev + 1) % images.length)}
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            <ChevronRight size={18} />
+          </button>
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
+            {images.map((_, idx) => (
+              <span
+                key={idx}
+                className={`w-2 h-2 rounded-full transition-colors ${
+                  idx === currentIndex ? 'bg-[#15BABD]' : 'bg-white/50'
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+// Login Modal
+const LoginModal = ({ onClose, onSuccess }) => {
+  const { t } = useLanguage();
+  const { login } = useAuth();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(false);
+    try {
+      await login(email, password);
+      onSuccess();
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl">
+        <div className="flex items-center justify-center w-16 h-16 bg-[#003399]/10 rounded-full mx-auto mb-6">
+          <LogIn className="text-[#003399]" size={32} />
+        </div>
+        <h3 className="text-2xl font-bold text-center mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          {t.login.title}
+        </h3>
+        <form onSubmit={handleSubmit}>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t.login.email}</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="form-input-marine"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t.login.password}</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="form-input-marine"
+                required
+              />
+            </div>
+            {error && <p className="text-red-500 text-center text-sm">{t.login.error}</p>}
+            <div className="flex gap-4 pt-4">
+              <button type="button" onClick={onClose} className="btn-secondary-marine flex-1">
+                {t.login.cancel}
+              </button>
+              <button type="submit" disabled={loading} className="btn-primary-marine flex-1">
+                {loading ? '...' : t.login.submit}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+// Add/Edit Work Modal
+const WorkModal = ({ work, onClose, onSuccess }) => {
+  const { t, language } = useLanguage();
+  const { token } = useAuth();
+  const [title, setTitle] = useState(work?.title || '');
+  const [description, setDescription] = useState(work?.description || '');
+  const [date, setDate] = useState(work?.date || new Date().toISOString().split('T')[0]);
+  const [images, setImages] = useState(work?.images || []);
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const fileInputRef = useRef(null);
+
+  const handleFileSelect = async (e) => {
+    const files = Array.from(e.target.files);
+    if (images.length + files.length > 5) {
+      alert(language === 'es' ? 'Máximo 5 imágenes' : 'Maximum 5 images');
+      return;
+    }
+
+    for (const file of files) {
+      if (images.length >= 5) break;
+      setUploading(true);
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        const response = await axios.post(`${API}/upload-image`, formData);
+        setImages(prev => [...prev, response.data.url]);
+      } catch (error) {
+        console.error('Error uploading:', error);
+      }
+    }
+    setUploading(false);
+    e.target.value = '';
+  };
+
+  const removeImage = (index) => {
+    setImages(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (images.length === 0) {
+      alert(language === 'es' ? 'Añade al menos una imagen' : 'Add at least one image');
+      return;
+    }
+    setSaving(true);
+
+    try {
+      const payload = { title, description, date, images };
+      if (work) {
+        await axios.put(`${API}/works/${work.id}`, payload, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+      } else {
+        await axios.post(`${API}/works`, payload, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+      }
+      onSuccess();
+    } catch (error) {
+      console.error('Error saving work:', error);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl p-8 max-w-2xl w-full shadow-2xl my-8">
+        <h3 className="text-2xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          {work ? t.addWork.editTitle : t.addWork.title}
+        </h3>
+        
+        <form onSubmit={handleSubmit}>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t.addWork.name}</label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="form-input-marine"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t.addWork.description}</label>
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="form-input-marine resize-none"
+                rows={3}
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t.addWork.date}</label>
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="form-input-marine"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t.addWork.images}</label>
+              <div className="grid grid-cols-5 gap-3 mb-3">
+                {images.map((img, index) => (
+                  <div key={index} className="relative aspect-square rounded-lg overflow-hidden bg-gray-100">
+                    <img src={img} alt="" className="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => removeImage(index)}
+                      className="absolute top-1 right-1 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                ))}
+                {uploading && (
+                  <div className="aspect-square rounded-lg bg-gray-100 flex items-center justify-center">
+                    <div className="loading-spinner" />
+                  </div>
+                )}
+                {images.length < 5 && !uploading && (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="aspect-square rounded-lg border-2 border-dashed border-gray-300 flex flex-col items-center justify-center gap-1 hover:border-[#003399] hover:bg-blue-50 transition-colors"
+                  >
+                    <Plus size={24} className="text-gray-400" />
+                  </button>
+                )}
+              </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleFileSelect}
+                className="hidden"
+              />
+            </div>
+
+            <div className="flex gap-4 pt-4">
+              <button type="button" onClick={onClose} className="btn-secondary-marine flex-1">
+                {t.addWork.cancel}
+              </button>
+              <button type="submit" disabled={saving} className="btn-primary-marine flex-1">
+                {saving ? '...' : (work ? t.addWork.save : t.addWork.add)}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+// Works Section (Homepage - shows only last 2 works)
+const WorksSection = () => {
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+  const [works, setWorks] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const fetchWorks = async () => {
+    try {
+      const response = await axios.get(`${API}/works`);
+      setWorks(response.data.slice(0, 2)); // Only show last 2
+    } catch (error) {
+      console.error('Error fetching works:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchWorks();
+  }, []);
+
+  return (
+    <section id="works" className="py-24 bg-white">
+      <div className="max-w-6xl mx-auto px-6 md:px-12">
+        <div className="text-center mb-12">
+          <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.works.subtitle}</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.works.title}{' '}
+            <span className="text-[#003399]">{t.works.highlight}</span>
+          </h2>
+          <p className="text-gray-600 text-lg max-w-xl mx-auto">{t.works.description}</p>
+        </div>
+
+        {loading ? (
+          <div className="flex justify-center py-12">
+            <div className="loading-spinner" />
+          </div>
+        ) : works.length === 0 ? (
+          <div className="text-center py-16 bg-gray-50 rounded-2xl">
+            <Image size={48} className="mx-auto text-gray-300 mb-4" />
+            <p className="text-gray-500 mb-6">{t.works.empty}</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {works.map((work) => (
+              <WorkCardSimple key={work.id} work={work} />
+            ))}
+          </div>
+        )}
+
+        {/* View All Works Button */}
+        <div className="flex justify-center mt-12">
+          <Link 
+            to="/trabajos"
+            className="btn-primary-marine inline-flex items-center gap-2"
+          >
+            {t.works.viewAll || 'Ver todos los trabajos'}
+            <ChevronRight size={20} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Simple Work Card (no delete/edit buttons - for homepage)
+const WorkCardSimple = ({ work }) => {
+  const { language } = useLanguage();
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const images = work.images || [];
+  
+  // Get translated content based on current language
+  const getTranslatedField = (field) => {
+    if (work.translations && work.translations[language] && work.translations[language][field]) {
+      return work.translations[language][field];
+    }
+    return work[field];
+  };
+  
+  const displayTitle = getTranslatedField('title');
+  const displayDescription = getTranslatedField('description');
+
+  return (
+    <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+      <div className="relative aspect-square bg-gray-100 overflow-hidden">
+        {images.length > 0 ? (
+          <>
+            {images.map((img, idx) => (
+              <img
+                key={idx}
+                src={img}
+                alt={`${displayTitle} - ${idx + 1}`}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+                  idx === currentIndex ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+            {images.length > 1 && (
+              <>
+                <button
+                  onClick={() => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-[#003399] rounded-full flex items-center justify-center shadow-lg transition-all"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  onClick={() => setCurrentIndex((prev) => (prev + 1) % images.length)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-[#003399] rounded-full flex items-center justify-center shadow-lg transition-all"
+                >
+                  <ChevronRight size={20} />
+                </button>
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+                  {images.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setCurrentIndex(idx)}
+                      className={`w-2 h-2 rounded-full transition-colors ${
+                        idx === currentIndex ? 'bg-[#15BABD]' : 'bg-white/60'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <Image size={48} className="text-gray-300" />
+          </div>
+        )}
+      </div>
+      <div className="p-5">
+        <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
+          <Calendar size={14} />
+          {work.date}
+        </div>
+        {displayTitle && (
+          <h4 className="font-bold text-gray-800 mb-3">{displayTitle}</h4>
+        )}
+        <div className="bg-gray-50 rounded-lg p-4 min-h-[80px]">
+          <p className="text-gray-700 text-sm leading-relaxed">{displayDescription}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Works Page (shows all works with admin functionality)
+const WorksPage = () => {
+  const { t, language } = useLanguage();
+  const navigate = useNavigate();
+  const [works, setWorks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [showCodeModal, setShowCodeModal] = useState(false);
+  const [codeAction, setCodeAction] = useState(null);
+  const [pendingWorkId, setPendingWorkId] = useState(null);
+  const [editingWork, setEditingWork] = useState(null);
+
+  const ADMIN_CODE = "6792";
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    fetchWorks();
+  }, []);
+
+  const fetchWorks = async () => {
+    try {
+      const response = await axios.get(`${API}/works`);
+      setWorks(response.data);
+    } catch (error) {
+      console.error('Error fetching works:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCodeSuccess = () => {
+    setShowCodeModal(false);
+    if (codeAction === 'add') {
+      setShowAddModal(true);
+    } else if (codeAction === 'delete' && pendingWorkId) {
+      performDelete(pendingWorkId);
+    } else if (codeAction === 'edit' && editingWork) {
+      setShowAddModal(true);
+    }
+    setCodeAction(null);
+    setPendingWorkId(null);
+  };
+
+  const performDelete = async (workId) => {
+    try {
+      await axios.delete(`${API}/works/${workId}`);
+      fetchWorks();
+    } catch (error) {
+      console.error('Error deleting work:', error);
+    }
+  };
+
+  const requestAdd = () => {
+    setCodeAction('add');
+    setShowCodeModal(true);
+  };
+
+  const requestDelete = (workId) => {
+    setPendingWorkId(workId);
+    setCodeAction('delete');
+    setShowCodeModal(true);
+  };
+
+  const handleWorkSuccess = () => {
+    setShowAddModal(false);
+    setEditingWork(null);
+    fetchWorks();
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Navigation isScrolled={true} />
+      
+      {/* Hero */}
+      <div className="pt-24 pb-16 bg-[#003399] relative overflow-hidden">
+        <div 
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: `url('https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/4hp7mysg_sleek-motor-yacht-cruises-across-deep-blue-water-bright-sunlight.jpg')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+        <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 py-16">
+          <button 
+            onClick={() => navigate('/')}
+            className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-8 transition-colors"
+          >
+            <ChevronLeft size={20} />
+            {t.nav.home}
+          </button>
+          <h1 
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          >
+            {t.works.title} <span className="text-[#15BABD]">{t.works.highlight}</span>
+          </h1>
+          <p className="text-xl text-gray-300 max-w-2xl">
+            {t.works.description}
+          </p>
+        </div>
+      </div>
+
+      {/* Works Grid */}
+      <div className="max-w-6xl mx-auto px-6 md:px-12 py-16">
+        {loading ? (
+          <div className="flex justify-center py-12">
+            <div className="loading-spinner" />
+          </div>
+        ) : works.length === 0 ? (
+          <div className="text-center py-16 bg-gray-50 rounded-2xl">
+            <Image size={48} className="mx-auto text-gray-300 mb-4" />
+            <p className="text-gray-500 mb-6">{t.works.empty}</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {works.map((work) => (
+              <WorkCard 
+                key={work.id} 
+                work={work} 
+                onDelete={() => requestDelete(work.id)}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Add Work Button */}
+        <div className="flex justify-center mt-12">
+          <button 
+            onClick={requestAdd}
+            className="text-gray-400 hover:text-[#003399] text-sm flex items-center gap-2 transition-colors"
+          >
+            <Plus size={16} />
+            {t.works.addWork}
+          </button>
+        </div>
+      </div>
+
+      {/* Code Modal */}
+      {showCodeModal && (
+        <CodeModal 
+          onSuccess={handleCodeSuccess}
+          onClose={() => {
+            setShowCodeModal(false);
+            setCodeAction(null);
+            setPendingWorkId(null);
+            setEditingWork(null);
+          }}
+          adminCode={ADMIN_CODE}
+        />
+      )}
+
+      {/* Add/Edit Work Modal */}
+      {showAddModal && (
+        <SimpleWorkModal
+          work={editingWork}
+          onClose={() => {
+            setShowAddModal(false);
+            setEditingWork(null);
+          }}
+          onSuccess={handleWorkSuccess}
+        />
+      )}
+
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
+};
+
+// Code Modal Component
+const CodeModal = ({ onSuccess, onClose, adminCode }) => {
+  const { language } = useLanguage();
+  const [code, setCode] = useState('');
+  const [error, setError] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (code === adminCode) {
+      onSuccess();
+    } else {
+      setError(true);
+      setTimeout(() => setError(false), 2000);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl">
+        <h3 className="text-xl font-bold text-center mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          {language === 'es' ? 'CÓDIGO DE ACCESO' : language === 'de' ? 'ZUGANGSCODE' : language === 'it' ? 'CODICE DI ACCESSO' : 'ACCESS CODE'}
+        </h3>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="password"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            placeholder="****"
+            className={`form-input-marine text-center text-2xl tracking-widest ${error ? 'border-red-500' : ''}`}
+            maxLength={4}
+            autoFocus
+          />
+          {error && (
+            <p className="text-red-500 text-center text-sm mt-2">
+              {language === 'es' ? 'Código incorrecto' : language === 'de' ? 'Falscher Code' : language === 'it' ? 'Codice errato' : 'Wrong code'}
+            </p>
+          )}
+          <div className="flex gap-4 mt-6">
+            <button type="button" onClick={onClose} className="btn-secondary-marine flex-1 !border-gray-300 !text-gray-600">
+              {language === 'es' ? 'Cancelar' : language === 'de' ? 'Abbrechen' : language === 'it' ? 'Annulla' : 'Cancel'}
+            </button>
+            <button type="submit" className="btn-primary-marine flex-1">
+              {language === 'es' ? 'Acceder' : language === 'de' ? 'Zugang' : language === 'it' ? 'Accedi' : 'Enter'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+// Work Card Component
+const WorkCard = ({ work, onDelete, onEdit }) => {
+  const { language } = useLanguage();
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const images = work.images || [];
+  
+  // Get translated content based on current language
+  const getTranslatedField = (field) => {
+    if (work.translations && work.translations[language] && work.translations[language][field]) {
+      return work.translations[language][field];
+    }
+    return work[field];
+  };
+  
+  const displayTitle = getTranslatedField('title');
+  const displayDescription = getTranslatedField('description');
+
+  return (
+    <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+      {/* Square Image Container */}
+      <div className="relative aspect-square bg-gray-100 overflow-hidden">
+        {images.length > 0 ? (
+          <>
+            {images.map((img, idx) => (
+              <img
+                key={idx}
+                src={img}
+                alt={`${displayTitle} - ${idx + 1}`}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+                  idx === currentIndex ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+            {/* Navigation Arrows */}
+            {images.length > 1 && (
+              <>
+                <button
+                  onClick={() => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-[#003399] rounded-full flex items-center justify-center shadow-lg transition-all"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  onClick={() => setCurrentIndex((prev) => (prev + 1) % images.length)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-[#003399] rounded-full flex items-center justify-center shadow-lg transition-all"
+                >
+                  <ChevronRight size={20} />
+                </button>
+                {/* Dots indicator */}
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+                  {images.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setCurrentIndex(idx)}
+                      className={`w-2 h-2 rounded-full transition-colors ${
+                        idx === currentIndex ? 'bg-[#15BABD]' : 'bg-white/60'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <Image size={48} className="text-gray-300" />
+          </div>
+        )}
+        
+        {/* Delete button */}
+        <button
+          onClick={onDelete}
+          className="absolute top-3 right-3 w-10 h-10 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center shadow-lg transition-all opacity-70 hover:opacity-100"
+        >
+          <Trash2 size={18} />
+        </button>
+      </div>
+
+      {/* Info Section */}
+      <div className="p-5">
+        {/* Date */}
+        <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
+          <Calendar size={14} />
+          {work.date}
+        </div>
+        
+        {/* Title */}
+        {displayTitle && (
+          <h4 className="font-bold text-gray-800 mb-3">{displayTitle}</h4>
+        )}
+        
+        {/* Description Box */}
+        <div className="bg-gray-50 rounded-lg p-4 min-h-[80px]">
+          <p className="text-gray-700 text-sm leading-relaxed">{displayDescription}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Simple Work Modal (Add/Edit)
+const SimpleWorkModal = ({ work, onClose, onSuccess }) => {
+  const { t, language } = useLanguage();
+  const [title, setTitle] = useState(work?.title || '');
+  const [description, setDescription] = useState(work?.description || '');
+  const [date, setDate] = useState(work?.date || new Date().toISOString().split('T')[0]);
+  const [images, setImages] = useState(work?.images || []);
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const fileInputRef = useRef(null);
+
+  const handleFileSelect = async (e) => {
+    const files = Array.from(e.target.files);
+    if (images.length + files.length > 5) {
+      alert(language === 'es' ? 'Máximo 5 imágenes' : 'Maximum 5 images');
+      return;
+    }
+
+    for (const file of files) {
+      if (images.length >= 5) break;
+      setUploading(true);
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        const response = await axios.post(`${API}/upload-image`, formData);
+        setImages(prev => [...prev, response.data.url]);
+      } catch (error) {
+        console.error('Error uploading:', error);
+      }
+    }
+    setUploading(false);
+    e.target.value = '';
+  };
+
+  const removeImage = (index) => {
+    setImages(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (images.length === 0) {
+      alert(language === 'es' ? 'Añade al menos una imagen' : 'Add at least one image');
+      return;
+    }
+    setSaving(true);
+
+    try {
+      const token = localStorage.getItem('mextwave_token');
+      const payload = { 
+        title: title || 'Trabajo', 
+        description, 
+        date, 
+        images 
+      };
+      
+      if (work) {
+        await axios.put(`${API}/works/${work.id}`, payload, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {}
+        });
+      } else {
+        await axios.post(`${API}/works`, payload, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {}
+        });
+      }
+      onSuccess();
+    } catch (error) {
+      console.error('Error saving work:', error);
+      // Try without auth header
+      try {
+        const payload = { 
+          title: title || 'Trabajo', 
+          description, 
+          date, 
+          images 
+        };
+        if (work) {
+          await axios.put(`${API}/works/${work.id}`, payload);
+        } else {
+          await axios.post(`${API}/works`, payload);
+        }
+        onSuccess();
+      } catch (err) {
+        alert(language === 'es' ? 'Error al guardar' : 'Error saving');
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const labels = {
+    es: { modalTitle: work ? 'EDITAR TRABAJO' : 'AÑADIR TRABAJO', date: 'Fecha', workTitle: 'Título (máx. 100 caracteres)', desc: 'Descripción (máx. 500 caracteres)', images: 'Imágenes (máx. 5, cuadradas)', cancel: 'Cancelar', save: 'Guardar' },
+    en: { modalTitle: work ? 'EDIT WORK' : 'ADD WORK', date: 'Date', workTitle: 'Title (max. 100 characters)', desc: 'Description (max. 500 characters)', images: 'Images (max. 5, square)', cancel: 'Cancel', save: 'Save' },
+    de: { modalTitle: work ? 'ARBEIT BEARBEITEN' : 'ARBEIT HINZUFÜGEN', date: 'Datum', workTitle: 'Titel (max. 100 Zeichen)', desc: 'Beschreibung (max. 500 Zeichen)', images: 'Bilder (max. 5, quadratisch)', cancel: 'Abbrechen', save: 'Speichern' },
+    it: { modalTitle: work ? 'MODIFICA LAVORO' : 'AGGIUNGI LAVORO', date: 'Data', workTitle: 'Titolo (max. 100 caratteri)', desc: 'Descrizione (max. 500 caratteri)', images: 'Immagini (max. 5, quadrate)', cancel: 'Annulla', save: 'Salva' }
+  };
+  const l = labels[language] || labels.en;
+
+  return (
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl p-8 max-w-lg w-full shadow-2xl my-8">
+        <h3 className="text-2xl font-bold mb-6 text-center" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          {l.modalTitle}
+        </h3>
+        
+        <form onSubmit={handleSubmit}>
+          <div className="space-y-5">
+            {/* Images */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{l.images}</label>
+              <div className="grid grid-cols-5 gap-2">
+                {images.map((img, index) => (
+                  <div key={index} className="relative aspect-square rounded-lg overflow-hidden bg-gray-100">
+                    <img src={img} alt="" className="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => removeImage(index)}
+                      className="absolute top-1 right-1 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center"
+                    >
+                      <X size={12} />
+                    </button>
+                  </div>
+                ))}
+                {uploading && (
+                  <div className="aspect-square rounded-lg bg-gray-100 flex items-center justify-center">
+                    <div className="loading-spinner !w-4 !h-4 !border-[#003399]" />
+                  </div>
+                )}
+                {images.length < 5 && !uploading && (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="aspect-square rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center hover:border-[#003399] hover:bg-blue-50 transition-colors"
+                  >
+                    <Plus size={20} className="text-gray-400" />
+                  </button>
+                )}
+              </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleFileSelect}
+                className="hidden"
+              />
+            </div>
+
+            {/* Date */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{l.date}</label>
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="form-input-marine"
+                required
+              />
+            </div>
+
+            {/* Title */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{l.workTitle}</label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value.slice(0, 100))}
+                className="form-input-marine"
+                maxLength={100}
+                placeholder={language === 'es' ? 'Título del trabajo...' : 'Work title...'}
+                required
+              />
+              <p className="text-xs text-gray-400 mt-1 text-right">{title.length}/100</p>
+            </div>
+
+            {/* Description */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{l.desc}</label>
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value.slice(0, 500))}
+                className="form-input-marine resize-none"
+                rows={3}
+                maxLength={500}
+                placeholder={language === 'es' ? 'Breve descripción del trabajo...' : 'Brief work description...'}
+                required
+              />
+              <p className="text-xs text-gray-400 mt-1 text-right">{description.length}/500</p>
+            </div>
+
+            <div className="flex gap-4 pt-2">
+              <button type="button" onClick={onClose} className="btn-secondary-marine flex-1 !border-gray-300 !text-gray-600">
+                {l.cancel}
+              </button>
+              <button type="submit" disabled={saving} className="btn-primary-marine flex-1">
+                {saving ? '...' : l.save}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+// Contact Section
+const ContactSection = () => {
+  const { t } = useLanguage();
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      await axios.post(`${API}/contact`, formData);
+      setSubmitStatus('success');
+      setFormData({ name: '', email: '', phone: '', message: '' });
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <section id="contact" className="py-24 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid lg:grid-cols-2 gap-16">
+          <div>
+            <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.contact.subtitle}</p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              {t.contact.title}{' '}
+              <span className="text-[#003399]">{t.contact.highlight}</span>?
+            </h2>
+            <p className="text-gray-600 text-lg mb-8">{t.contact.description}</p>
+
+            <div className="space-y-6">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-[#003399]/10 rounded-xl flex items-center justify-center">
+                  <Phone className="text-[#003399]" size={24} />
+                </div>
+                <div>
+                  <p className="text-gray-500 text-sm">{t.contact.form.phone}</p>
+                  <a href="tel:+34600956792" className="font-semibold text-gray-900 hover:text-[#003399]">+34 600 95 67 92</a>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-[#003399]/10 rounded-xl flex items-center justify-center">
+                  <Mail className="text-[#003399]" size={24} />
+                </div>
+                <div>
+                  <p className="text-gray-500 text-sm">Email</p>
+                  <a href="mailto:info@mextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399]">info@mextwave-marine.com</a>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-[#003399]/10 rounded-xl flex items-center justify-center">
+                  <MapPin className="text-[#003399]" size={24} />
+                </div>
+                <div>
+                  <p className="text-gray-500 text-sm">Ubicación</p>
+                  <p className="font-semibold text-gray-900">Puerto de Mallorca, Baleares</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl p-8 shadow-lg">
+            <form onSubmit={handleSubmit}>
+              <div className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">{t.contact.form.name}</label>
+                  <input
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    required
+                    className="form-input-marine"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">{t.contact.form.email}</label>
+                  <input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    required
+                    className="form-input-marine"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">{t.contact.form.phone}</label>
+                  <input
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                    className="form-input-marine"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">{t.contact.form.message}</label>
+                  <textarea
+                    value={formData.message}
+                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    required
+                    rows={4}
+                    className="form-input-marine resize-none"
+                  />
+                </div>
+
+                <button type="submit" disabled={isSubmitting} className="btn-primary-marine w-full flex items-center justify-center gap-2">
+                  {isSubmitting ? <div className="loading-spinner" /> : <><Send size={20} /> {t.contact.form.send}</>}
+                </button>
+
+                {submitStatus === 'success' && <p className="text-green-600 text-center">{t.contact.form.success}</p>}
+                {submitStatus === 'error' && <p className="text-red-600 text-center">{t.contact.form.error}</p>}
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Footer
+const Footer = () => {
+  const { t } = useLanguage();
+  const { openModal } = useLegalModal();
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="relative text-white py-16 overflow-hidden">
+      {/* Background image - rough sea */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage: `url('https://images.pexels.com/photos/1426718/pexels-photo-1426718.jpeg?auto=compress&cs=tinysrgb&w=1920')`,
+        }}
+      />
+      {/* Dark blue overlay */}
+      <div className="absolute inset-0 bg-[#001a4d]/90" />
+      
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+          <div>
+            <div className="mb-4">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/jl3s23q0_Next_Wave_Marine_con%20blanco_logo_final.png" 
+                alt="Nextwave Marine" 
+                className="h-16"
+              />
+            </div>
+            <p className="text-blue-200 mb-4">{t.footer.description}</p>
+            <p className="text-[#15BABD] font-medium">{t.footer.slogan}</p>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.footer.services}</h4>
+            <ul className="space-y-2">
+              <li><a href="#home" className="text-blue-200 hover:text-white transition-colors">{t.nav.home}</a></li>
+              <li><a href="#about" className="text-blue-200 hover:text-white transition-colors">{t.nav.services}</a></li>
+              <li><a href="#services" className="text-blue-200 hover:text-white transition-colors">{t.nav.about}</a></li>
+              <li><a href="#brands" className="text-blue-200 hover:text-white transition-colors">{t.nav.brands}</a></li>
+              <li><a href="#works" className="text-blue-200 hover:text-white transition-colors">{t.nav.works}</a></li>
+              <li><a href="#contact" className="text-blue-200 hover:text-white transition-colors">{t.nav.contact}</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.footer.company}</h4>
+            <ul className="space-y-2">
+              <li><button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button></li>
+              <li><button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</button></li>
+              <li><button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button></li>
+            </ul>
+            <div className="flex gap-4 mt-6">
+              <a href="https://instagram.com/mextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
+                <Instagram size={20} />
+              </a>
+              <a href="https://facebook.com/mextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
+                <Facebook size={20} />
+              </a>
+              <a href="https://youtube.com/@nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
+                <Youtube size={20} />
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.footer.contact}</h4>
+            <ul className="space-y-3">
+              <li className="flex items-center gap-3">
+                <Phone size={18} className="text-[#15BABD]" />
+                <a href="tel:+34600956792" className="text-blue-200 hover:text-white">+34 600 95 67 92</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail size={18} className="text-[#15BABD]" />
+                <a href="mailto:info@mextwave-marine.com" className="text-blue-200 hover:text-white">info@mextwave-marine.com</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <MapPin size={18} className="text-[#15BABD]" />
+                <span className="text-blue-200">Puerto de Mallorca</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-blue-400/30 pt-8 text-center">
+          <p className="text-blue-200 text-sm">© {currentYear} Mextwave Marine. {t.footer.rights}</p>
+          <p className="text-blue-300/70 text-xs mt-2">
+            Web desarrollada por{' '}
+            <a 
+              href="https://www.pxs.es" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-[#15BABD] hover:text-white transition-colors"
+            >
+              PXS Comunicación
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+// WhatsApp Button
+const WhatsAppButton = () => {
+  return (
+    <a
+      href="https://wa.me/34600956792?text=Hola%20Mextwave%20Marine.%20Necesito%20información"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-40"
+      data-testid="whatsapp-btn"
+    >
+      <MessageCircle size={28} className="text-white" />
+    </a>
+  );
+};
+
+// Cookie Consent Banner
+const CookieBanner = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  useEffect(() => {
+    const cookieConsent = localStorage.getItem('cookieConsent');
+    if (!cookieConsent) {
+      setTimeout(() => {
+        setIsVisible(true);
+        setTimeout(() => setIsAnimating(true), 50);
+      }, 1000);
+    }
+  }, []);
+
+  const handleAccept = () => {
+    localStorage.setItem('cookieConsent', 'accepted');
+    setIsAnimating(false);
+    setTimeout(() => setIsVisible(false), 300);
+  };
+
+  const handleReject = () => {
+    localStorage.setItem('cookieConsent', 'rejected');
+    setIsAnimating(false);
+    setTimeout(() => setIsVisible(false), 300);
+  };
+
+  const handleCustomize = () => {
+    // Por ahora, redirigir a la política de cookies
+    window.location.href = '/politica-cookies';
+  };
+
+  if (!isVisible) return null;
+
+  return (
+    <div className={`fixed bottom-0 left-0 right-0 z-50 flex justify-center pointer-events-none transition-opacity duration-300 ${isAnimating ? 'opacity-100' : 'opacity-0'}`}>
+      {/* Banner - solo este elemento captura eventos */}
+      <div className={`pointer-events-auto w-full max-w-2xl mx-4 mb-6 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl p-6 md:p-8 transform transition-transform duration-300 ${isAnimating ? 'translate-y-0' : 'translate-y-full'}`}>
+        <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          Valoramos tu privacidad
+        </h3>
+        <p className="text-gray-600 text-sm md:text-base mb-6 leading-relaxed">
+          Usamos cookies para mejorar su experiencia de navegación, mostrarle anuncios o contenidos personalizados y analizar nuestro tráfico. Al hacer clic en "Aceptar todo" usted da su consentimiento a nuestro uso de las cookies.
+        </p>
+        
+        <div className="flex flex-col sm:flex-row gap-3">
+          <button
+            onClick={handleCustomize}
+            className="px-6 py-3 border-2 border-[#003399] text-[#003399] font-semibold rounded-lg hover:bg-[#003399]/10 transition-colors"
+          >
+            Personalizar
+          </button>
+          <button
+            onClick={handleReject}
+            className="px-6 py-3 border-2 border-[#003399] text-[#003399] font-semibold rounded-lg hover:bg-[#003399]/10 transition-colors"
+          >
+            Rechazar todo
+          </button>
+          <button
+            onClick={handleAccept}
+            className="px-6 py-3 bg-[#003399] text-white font-semibold rounded-lg hover:bg-[#002266] transition-colors"
+          >
+            Aceptar todo
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Legal Modal Context
+const LegalModalContext = createContext();
+
+const LegalModalProvider = ({ children }) => {
+  const [activeModal, setActiveModal] = useState(null);
+  
+  const openModal = (modalType) => setActiveModal(modalType);
+  const closeModal = () => setActiveModal(null);
+  
+  return (
+    <LegalModalContext.Provider value={{ activeModal, openModal, closeModal }}>
+      {children}
+    </LegalModalContext.Provider>
+  );
+};
+
+const useLegalModal = () => useContext(LegalModalContext);
+
+// Aviso Legal Modal
+const AvisoLegalModal = () => {
+  const { activeModal, closeModal } = useLegalModal();
+  const { t } = useLanguage();
+  
+  if (activeModal !== 'avisoLegal') return null;
+  
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeModal} />
+      <div className="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden">
+        {/* Header */}
+        <div className="bg-[#003399] text-white p-6 flex justify-between items-center">
+          <h2 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.legalModal.title}
+          </h2>
+          <button 
+            onClick={closeModal}
+            className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+          >
+            <X size={24} />
+          </button>
+        </div>
+        
+        {/* Content */}
+        <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(85vh-100px)]">
+          <div className="space-y-6">
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section1Title}</h3>
+              <div className="bg-gray-50 rounded-xl p-4 space-y-2">
+                <p><strong>{t.legalModal.company}:</strong> NextWave Marine SL</p>
+                <p><strong>CIF:</strong> B26952044</p>
+                <p><strong>{t.legalModal.address}:</strong> Son Puig 19, Palma (07011), Illes Balears, España</p>
+                <p><strong>{t.legalModal.phone}:</strong> <a href="tel:+34600956792" className="text-[#15BABD] hover:underline">+34 600 95 67 92</a></p>
+                <p><strong>{t.legalModal.email}:</strong> <a href="mailto:info@nextwave-marine.com" className="text-[#15BABD] hover:underline">info@nextwave-marine.com</a></p>
+              </div>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section2Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.legalModal.section2Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section3Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.legalModal.section3Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section4Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.legalModal.section4Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section5Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.legalModal.section5Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.legalModal.section6Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.legalModal.section6Text}
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Política de Privacidad Modal
+const PrivacidadModal = () => {
+  const { activeModal, closeModal } = useLegalModal();
+  const { t } = useLanguage();
+  
+  if (activeModal !== 'privacidad') return null;
+  
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeModal} />
+      <div className="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden">
+        {/* Header */}
+        <div className="bg-[#003399] text-white p-6 flex justify-between items-center">
+          <h2 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.privacyModal.title}
+          </h2>
+          <button 
+            onClick={closeModal}
+            className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+          >
+            <X size={24} />
+          </button>
+        </div>
+        
+        {/* Content */}
+        <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(85vh-100px)]">
+          <div className="space-y-6">
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section1Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.privacyModal.section1Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section2Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.privacyModal.section2Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section3Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.privacyModal.section3Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section4Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.privacyModal.section4Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section5Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.privacyModal.section5Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.privacyModal.section6Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.privacyModal.section6Text}
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Política de Cookies Modal
+const CookiesModal = () => {
+  const { activeModal, closeModal } = useLegalModal();
+  const { t } = useLanguage();
+  
+  if (activeModal !== 'cookies') return null;
+  
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeModal} />
+      <div className="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden">
+        {/* Header */}
+        <div className="bg-[#003399] text-white p-6 flex justify-between items-center">
+          <h2 className="text-2xl font-bold" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {t.cookiesModal.title}
+          </h2>
+          <button 
+            onClick={closeModal}
+            className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+          >
+            <X size={24} />
+          </button>
+        </div>
+        
+        {/* Content */}
+        <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(85vh-100px)]">
+          <div className="space-y-6">
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.cookiesModal.section1Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.cookiesModal.section1Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.cookiesModal.section2Title}</h3>
+              <div className="space-y-3">
+                <div className="bg-gray-50 rounded-xl p-4">
+                  <h4 className="font-semibold text-gray-800">{t.cookiesModal.technicalCookies}</h4>
+                  <p className="text-gray-600 text-sm">{t.cookiesModal.technicalCookiesText}</p>
+                </div>
+                <div className="bg-gray-50 rounded-xl p-4">
+                  <h4 className="font-semibold text-gray-800">{t.cookiesModal.analyticsCookies}</h4>
+                  <p className="text-gray-600 text-sm">{t.cookiesModal.analyticsCookiesText}</p>
+                </div>
+              </div>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.cookiesModal.section3Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.cookiesModal.section3Text}
+              </p>
+            </section>
+            
+            <section>
+              <h3 className="text-lg font-bold text-[#003399] mb-3">{t.cookiesModal.section4Title}</h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.cookiesModal.section4Text}
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Legal Pages
+const LegalPage = ({ title, children }) => {
+  const { t } = useLanguage();
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Navigation isScrolled={true} />
+      
+      <div className="pt-24 pb-16 bg-[#003399]">
+        <div className="max-w-4xl mx-auto px-6 md:px-12 py-16">
+          <Link to="/" className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-8">
+            <ChevronLeft size={20} />
+            {t.nav.home}
+          </Link>
+          <h1 className="text-4xl sm:text-5xl font-bold text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            {title}
+          </h1>
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-6 md:px-12 py-16">
+        <div className="prose prose-lg max-w-none">
+          {children}
+        </div>
+      </div>
+
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
+};
+
+// Team Page
+const TeamPage = () => {
+  const { t } = useLanguage();
+  const { openModal } = useLegalModal();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const teamMembers = [
+    {
+      name: t.teamPage?.member1Name || "Jaime Capell",
+      role: t.teamPage?.member1Role || "Responsable de Ventas",
+      bio: t.teamPage?.member1Bio || "Ingeniero Mecánico y experto en estructuras e instalaciones industriales...",
+      image: "https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/5xtvu9fu_image.png"
+    },
+    {
+      name: t.teamPage?.member2Name || "Miriam Cirella",
+      role: t.teamPage?.member2Role || "Coordinadora y Administración",
+      bio: t.teamPage?.member2Bio || "Miriam lleva muchos años navegando...",
+      image: "https://images.pexels.com/photos/36363694/pexels-photo-36363694.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    },
+    {
+      name: t.teamPage?.member3Name || "Miguel Fernández",
+      role: t.teamPage?.member3Role || "Director Técnico",
+      bio: t.teamPage?.member3Bio || "Ingeniero naval con certificaciones oficiales...",
+      image: "https://images.unsplash.com/photo-1723537742563-15c3d351dbf2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMG1hbiUyMHBvcnRyYWl0JTIwaGVhZHNob3R8ZW58MHx8fHwxNzc0NjA5NTA4fDA&ixlib=rb-4.1.0&q=85"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white flex flex-col">
+      {/* Header */}
+      <header className="bg-white shadow-sm py-4 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <Link to="/">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png" 
+              alt="Nextwave Marine" 
+              className="h-12 object-contain"
+            />
+          </Link>
+          <Link 
+            to="/" 
+            className="text-[#003399] hover:text-[#15BABD] font-medium flex items-center gap-2"
+          >
+            <Home size={20} />
+            {t.teamPage?.backHome || "Volver al inicio"}
+          </Link>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-grow bg-gray-50 py-16">
+        <div className="max-w-6xl mx-auto px-6 md:px-12">
+          {/* Title */}
+          <div className="text-center mb-16">
+            <h1 className="text-4xl sm:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              {t.teamPage?.title || "NUESTRO"} <span className="text-[#003399]">{t.teamPage?.titleHighlight || "EQUIPO"}</span>
+            </h1>
+          </div>
+
+          {/* Team Members - Horizontal Cards 2:1 ratio */}
+          <div className="space-y-8">
+            {teamMembers.map((member, index) => (
+              <div 
+                key={index}
+                className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row"
+              >
+                {/* Image - Left side (1/3 width) */}
+                <div className="md:w-1/3 aspect-[2/1] md:aspect-auto" style={{ minHeight: '200px' }}>
+                  <img 
+                    src={member.image} 
+                    alt={member.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                
+                {/* Text - Right side (2/3 width) */}
+                <div className="md:w-2/3 p-6 md:p-8 flex flex-col justify-center">
+                  <h3 className="text-2xl font-bold text-[#003399] mb-1" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                    {member.name}
+                  </h3>
+                  <p className="text-[#15BABD] font-semibold mb-4">{member.role}</p>
+                  <p className="text-gray-600 leading-relaxed">{member.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-[#003399] text-white py-8">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
+          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. {t.footer?.rights}</p>
+          <div className="flex justify-center gap-6">
+            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.legal}</button>
+            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.privacy}</button>
+            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.cookies}</button>
+          </div>
+        </div>
+      </footer>
+      <WhatsAppButton />
+    </div>
+  );
+};
+
+// Otros Servicios Page (placeholder)
+const OtrosServiciosPage = () => {
+  const { t } = useLanguage();
+  const { openModal } = useLegalModal();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-white flex flex-col">
+      {/* Header */}
+      <header className="bg-white shadow-sm py-4 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <Link to="/">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png" 
+              alt="Nextwave Marine" 
+              className="h-12 object-contain"
+            />
+          </Link>
+          <Link 
+            to="/" 
+            className="text-[#003399] hover:text-[#15BABD] font-medium flex items-center gap-2"
+          >
+            <Home size={20} />
+            {t.seaTrial?.backHome || "Volver al inicio"}
+          </Link>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-grow bg-gray-50 py-16">
+        <div className="max-w-6xl mx-auto px-6 md:px-12">
+          {/* Title */}
+          <div className="text-center mb-16">
+            <h1 className="text-4xl sm:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              {t.homepage?.otherServices || "OTROS"} <span className="text-[#003399]">{t.homepage?.otherServicesHighlight || "SERVICIOS"}</span>
+            </h1>
+            <p className="text-gray-600 text-lg">Próximamente más información</p>
+          </div>
+
+          {/* Placeholder content */}
+          <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
+            <div className="text-gray-400 text-6xl mb-6">🚧</div>
+            <h2 className="text-2xl font-bold text-[#003399] mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              En construcción
+            </h2>
+            <p className="text-gray-600">
+              Estamos preparando nuevos servicios para ti. ¡Vuelve pronto!
+            </p>
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-[#003399] text-white py-8">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
+          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. {t.footer?.rights}</p>
+          <div className="flex justify-center gap-6">
+            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.legal}</button>
+            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.privacy}</button>
+            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer?.cookies}</button>
+          </div>
+        </div>
+      </footer>
+      <WhatsAppButton />
+    </div>
+  );
+};
+
+// Sea Trial Request Page
+const PruebaMarPage = () => {
+  const { t } = useLanguage();
+  const { openModal } = useLegalModal();
+  const [formData, setFormData] = useState({ 
+    name: '', 
+    email: '', 
+    phone: '', 
+    boat: '',
+    message: '' 
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      await axios.post(`${API}/contact`, {
+        ...formData,
+        message: `[SOLICITUD PRUEBA DE MAR]\nEmbarcación: ${formData.boat}\n\n${formData.message}`
+      });
+      setSubmitStatus('success');
+      setFormData({ name: '', email: '', phone: '', boat: '', message: '' });
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      {/* Header */}
+      <header className="bg-white shadow-sm py-4">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+          <Link to="/">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png" 
+              alt="Nextwave Marine" 
+              className="h-14"
+            />
+          </Link>
+          <Link 
+            to="/" 
+            className="text-[#003399] hover:text-[#15BABD] font-medium flex items-center gap-2"
+          >
+            <Home size={20} />
+            {t.seaTrial.backHome}
+          </Link>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-grow bg-gray-50 py-16">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl sm:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              {t.seaTrial.title} <span className="text-[#003399]">{t.seaTrial.titleHighlight}</span>
+            </h1>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 items-start">
+            {/* Form - Left Side */}
+            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-xl">
+              <form onSubmit={handleSubmit}>
+                <div className="space-y-5">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t.seaTrial.formName}</label>
+                    <input
+                      type="text"
+                      value={formData.name}
+                      onChange={(e) => setFormData({...formData, name: e.target.value})}
+                      required
+                      className="form-input-marine"
+                      placeholder={t.seaTrial.formNamePlaceholder}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t.seaTrial.formEmail}</label>
+                    <input
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({...formData, email: e.target.value})}
+                      required
+                      className="form-input-marine"
+                      placeholder={t.seaTrial.formEmailPlaceholder}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t.seaTrial.formPhone}</label>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                      className="form-input-marine"
+                      placeholder="+34 600 000 000"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t.seaTrial.formBoat}</label>
+                    <input
+                      type="text"
+                      value={formData.boat}
+                      onChange={(e) => setFormData({...formData, boat: e.target.value})}
+                      className="form-input-marine"
+                      placeholder={t.seaTrial.formBoatPlaceholder}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t.seaTrial.formMessage}</label>
+                    <textarea
+                      value={formData.message}
+                      onChange={(e) => setFormData({...formData, message: e.target.value})}
+                      rows={3}
+                      className="form-input-marine resize-none"
+                      placeholder={t.seaTrial.formMessagePlaceholder}
+                    />
+                  </div>
+
+                  <button 
+                    type="submit" 
+                    disabled={isSubmitting} 
+                    className="btn-primary-marine w-full flex items-center justify-center gap-2 py-3"
+                  >
+                    {isSubmitting ? (
+                      <div className="loading-spinner" />
+                    ) : (
+                      <>
+                        <Send size={20} /> 
+                        {t.seaTrial.submitButton}
+                      </>
+                    )}
+                  </button>
+
+                  {submitStatus === 'success' && (
+                    <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-center">
+                      <p className="text-green-700 font-medium text-sm">{t.seaTrial.successMessage}</p>
+                    </div>
+                  )}
+                  {submitStatus === 'error' && (
+                    <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-center">
+                      <p className="text-red-700 text-sm">{t.seaTrial.errorMessage}</p>
+                    </div>
+                  )}
+                </div>
+              </form>
+            </div>
+
+            {/* Info - Right Side */}
+            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-xl">
+              <h2 className="text-2xl font-bold text-[#003399] mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {t.seaTrial.infoTitle}
+              </h2>
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                {t.seaTrial.infoDesc1}
+              </p>
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                {t.seaTrial.infoDesc2}
+              </p>
+              
+              <h3 className="text-xl font-bold text-[#003399] mb-3 mt-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {t.seaTrial.logisticsTitle}
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                {t.seaTrial.logisticsDesc}
+              </p>
+
+              <div className="mt-6 pt-6 border-t border-gray-200">
+                <div className="flex items-center gap-3 text-gray-600">
+                  <MapPin className="text-[#15BABD]" size={20} />
+                  <span>{t.seaTrial.location}</span>
+                </div>
+                <div className="flex items-center gap-3 text-gray-600 mt-3">
+                  <Phone className="text-[#15BABD]" size={20} />
+                  <a href="tel:+34600956792" className="hover:text-[#003399]">+34 600 95 67 92</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="relative text-white py-16 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url('https://images.pexels.com/photos/1426718/pexels-photo-1426718.jpeg?auto=compress&cs=tinysrgb&w=1920')`,
+          }}
+        />
+        <div className="absolute inset-0 bg-[#001a4d]/90" />
+        
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div>
+              <div className="mb-4">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/jl3s23q0_Next_Wave_Marine_con%20blanco_logo_final.png" 
+                  alt="Nextwave Marine" 
+                  className="h-16"
+                />
+              </div>
+              <p className="text-blue-200 mb-4">Tu socio de confianza en productos y servicios náuticos desde 1992.</p>
+              <p className="text-[#15BABD] font-medium italic">Tu pasión por el mar, nuestra especialidad.</p>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>SERVICIOS</h4>
+              <ul className="space-y-2">
+                <li><Link to="/" className="text-blue-200 hover:text-white transition-colors">Inicio</Link></li>
+                <li><Link to="/#about" className="text-blue-200 hover:text-white transition-colors">Qué Hacemos</Link></li>
+                <li><Link to="/#services" className="text-blue-200 hover:text-white transition-colors">Quiénes Somos</Link></li>
+                <li><Link to="/trabajos" className="text-blue-200 hover:text-white transition-colors">Trabajos</Link></li>
+                <li><Link to="/#contact" className="text-blue-200 hover:text-white transition-colors">Contacto</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.footer.company.toUpperCase()}</h4>
+              <ul className="space-y-2">
+                <li><button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button></li>
+                <li><button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</button></li>
+                <li><button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button></li>
+              </ul>
+              <div className="flex gap-4 mt-6">
+                <a href="https://instagram.com/nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
+                  <Instagram size={20} />
+                </a>
+                <a href="https://facebook.com/nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
+                  <Facebook size={20} />
+                </a>
+                <a href="https://youtube.com/@nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
+                  <Youtube size={20} />
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>CONTACTO</h4>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <Phone size={18} className="text-[#15BABD]" />
+                  <a href="tel:+34600956792" className="text-blue-200 hover:text-white">+34 600 95 67 92</a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Mail size={18} className="text-[#15BABD]" />
+                  <a href="mailto:info@mextwave-marine.com" className="text-blue-200 hover:text-white">info@mextwave-marine.com</a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <MapPin size={18} className="text-[#15BABD]" />
+                  <span className="text-blue-200">Puerto de Mallorca</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-blue-400/30 pt-8 text-center">
+            <p className="text-blue-200 text-sm">© {new Date().getFullYear()} Nextwave Marine. Todos los derechos reservados.</p>
+            <p className="text-blue-300/70 text-xs mt-2">
+              Web desarrollada por{' '}
+              <a 
+                href="https://www.pxs.es" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-[#15BABD] hover:text-white transition-colors"
+              >
+                PXS Comunicación
+              </a>
+            </p>
+          </div>
+        </div>
+      </footer>
+      
+      <WhatsAppButton />
+    </div>
+  );
+};
+
+const AvisoLegalPage = () => (
+  <LegalPage title="AVISO LEGAL">
+    <h2 className="text-xl font-bold mt-8 mb-4">1. Datos de Identificación</h2>
+    <p className="text-gray-600 mb-4">
+      Mextwave Marine - Empresa dedicada a productos y servicios náuticos.
+    </p>
+    <ul className="list-disc pl-6 text-gray-600 mb-4">
+      <li>Dirección: Puerto de Mallorca, Baleares, España</li>
+      <li>Teléfono: +34 600 95 67 92</li>
+      <li>Email: info@mextwave-marine.com</li>
+    </ul>
+    <h2 className="text-xl font-bold mt-8 mb-4">2. Propiedad Intelectual</h2>
+    <p className="text-gray-600 mb-4">
+      Todos los derechos de propiedad intelectual sobre los contenidos de este sitio web están reservados.
+    </p>
+  </LegalPage>
+);
+
+const PoliticaPrivacidadPage = () => (
+  <LegalPage title="POLÍTICA DE PRIVACIDAD">
+    <h2 className="text-xl font-bold mt-8 mb-4">1. Responsable del Tratamiento</h2>
+    <p className="text-gray-600 mb-4">
+      Mextwave Marine es responsable del tratamiento de los datos personales proporcionados.
+    </p>
+    <h2 className="text-xl font-bold mt-8 mb-4">2. Finalidad del Tratamiento</h2>
+    <p className="text-gray-600 mb-4">
+      Los datos se utilizan para gestionar consultas y proporcionar información sobre nuestros servicios.
+    </p>
+  </LegalPage>
+);
+
+const PoliticaCookiesPage = () => (
+  <LegalPage title="POLÍTICA DE COOKIES">
+    <h2 className="text-xl font-bold mt-8 mb-4">1. ¿Qué son las Cookies?</h2>
+    <p className="text-gray-600 mb-4">
+      Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo.
+    </p>
+    <h2 className="text-xl font-bold mt-8 mb-4">2. Tipos de Cookies</h2>
+    <p className="text-gray-600 mb-4">
+      Utilizamos cookies técnicas y analíticas para mejorar tu experiencia.
+    </p>
+  </LegalPage>
+);
+
+// Seakeeper Products Page
+const SeakeeperPage = () => {
+  const { t } = useLanguage();
+  const { openModal } = useLegalModal();
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const ventajas = [
+    { title: "Libertad de fondeo", desc: "No dependes de calas protegidas; puedes tirar el ancla donde más te guste sin que el oleaje arruine el momento." },
+    { title: "Adiós al mareo", desc: "Eliminas el miedo de los invitados propensos a marearse, permitiendo que todos se relajen y disfruten de la jornada." },
+    { title: "Efectividad total", desc: "A diferencia de las aletas, funciona al 100% incluso cuando el barco está parado o navegando a baja velocidad." },
+    { title: "Navegación sin límites", desc: "Amplías tus días de salida al mar; condiciones que antes te dejarían en puerto ahora son perfectamente navegables." },
+    { title: "Seguridad en el traspaso", desc: "Facilitas el acceso desde la auxiliar (tender) al evitar que el barco principal oscile bruscamente." },
+    { title: "Plataforma de pesca estable", desc: "Fundamental para el curricán o pesca de fondo, permitiendo que los pescadores se concentren en la captura y no en mantener el equilibrio." },
+    { title: "Menos fatiga física", desc: "Evitas el cansancio extremo que produce el esfuerzo constante de los músculos para compensar el balanceo del barco." },
+    { title: "Maniobras de carga seguras", desc: "Iza o bota tu moto de agua o embarcación auxiliar con total estabilidad, reduciendo riesgos de golpes o accidentes." },
+    { title: "Inversión rentable", desc: "Un barco con Seakeeper tiene un valor de reventa mucho más alto y se vende en mucho menos tiempo que uno que no lo tiene." },
+    { title: "Confort en puerto", desc: "Incluso amarrado, neutraliza el molesto balanceo provocado por las estelas de otros barcos o puertos expuestos." }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <div className="relative h-[50vh] md:h-[60vh]">
+        <img 
+          src="https://images.pexels.com/photos/163236/luxury-yacht-boat-speed-water-163236.jpeg?auto=compress&cs=tinysrgb&w=1920" 
+          alt="Seakeeper" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#003399]/80 to-transparent" />
+        
+        {/* Volver al inicio - izquierda abajo */}
+        <div className="absolute bottom-6 left-6 md:left-12 z-10">
+          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors">
+            <ChevronLeft size={20} />
+            Volver al inicio
+          </Link>
+        </div>
+        
+        {/* Logo y botón Equipos - centro abajo */}
+        <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center text-center">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" 
+            alt="Seakeeper" 
+            className="h-16 md:h-24 bg-white/90 rounded-xl p-3 mb-4"
+          />
+          <a 
+            href="https://www.seakeeper.com/products/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="px-8 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-all duration-300"
+            style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.1em' }}
+          >
+            EQUIPOS
+          </a>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="max-w-5xl mx-auto px-6 md:px-12 py-16">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          VENTAJAS DE <span className="text-[#003399]">SEAKEEPER</span>
+        </h2>
+        <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+          Descubre por qué Seakeeper es la mejor inversión para tu embarcación
+        </p>
+
+        <div className="space-y-6">
+          {ventajas.map((ventaja, index) => (
+            <div key={index} className="flex gap-6 items-start bg-gray-50 rounded-2xl p-6 hover:shadow-lg transition-shadow">
+              <div className="flex-shrink-0 w-12 h-12 bg-[#003399] text-white rounded-full flex items-center justify-center font-bold text-xl" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {index + 1}
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                  {ventaja.title}
+                </h3>
+                <p className="text-gray-600">{ventaja.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <Link 
+            to="/prueba-de-mar" 
+            className="inline-flex items-center gap-2 px-8 py-4 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors"
+          >
+            Solicitar Prueba de Mar
+            <ChevronRight size={20} />
+          </Link>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="relative text-white py-12 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url('https://images.pexels.com/photos/1426718/pexels-photo-1426718.jpeg?auto=compress&cs=tinysrgb&w=1920')` }}
+        />
+        <div className="absolute inset-0 bg-[#001a4d]/90" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 text-center">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/jl3s23q0_Next_Wave_Marine_con%20blanco_logo_final.png" 
+            alt="Nextwave Marine" 
+            className="h-12 mx-auto mb-4"
+          />
+          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. {t.footer.rights}</p>
+          <div className="flex justify-center gap-6">
+            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button>
+            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</button>
+            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button>
+          </div>
+        </div>
+      </footer>
+      <WhatsAppButton />
+    </div>
+  );
+};
+
+// Dockmate Products Page
+const DockmatePage = () => {
+  const { t } = useLanguage();
+  const { openModal } = useLegalModal();
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const ventajas = [
+    { title: "Control total", desc: "Atraca y desatraca tu embarcación desde cualquier punto del barco con el mando inalámbrico." },
+    { title: "Maniobras sin estrés", desc: "Elimina la tensión de las maniobras en puerto, especialmente en espacios reducidos o con viento." },
+    { title: "Seguridad aumentada", desc: "Evita golpes y roces al poder controlar la embarcación con total precisión desde la proa o la popa." },
+    { title: "Navegación en solitario", desc: "Ideal para quienes navegan solos, sin necesidad de ayuda en los atraques." },
+    { title: "Compatible con tu barco", desc: "Se adapta a la mayoría de sistemas de propulsión: fuerabordas, intrabordas, cola y pod drives." },
+    { title: "Instalación profesional", desc: "Nuestro equipo técnico certificado garantiza una integración perfecta con tu embarcación." },
+    { title: "Facilidad de uso", desc: "Interfaz intuitiva que permite controlar tu barco con la máxima precisión desde el primer momento." },
+    { title: "Ahorro de tiempo", desc: "Reduce significativamente el tiempo necesario para las maniobras de atraque y desatraque." }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <div className="relative h-[50vh] md:h-[60vh]">
+        <img 
+          src="https://images.pexels.com/photos/1007836/pexels-photo-1007836.jpeg?auto=compress&cs=tinysrgb&w=1920" 
+          alt="Dockmate" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#003399]/80 to-transparent" />
+        
+        {/* Volver al inicio - izquierda abajo */}
+        <div className="absolute bottom-6 left-6 md:left-12 z-10">
+          <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors">
+            <ChevronLeft size={20} />
+            Volver al inicio
+          </Link>
+        </div>
+        
+        {/* Logo y título - centro abajo */}
+        <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center text-center pointer-events-none">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" 
+            alt="Dockmate" 
+            className="h-16 md:h-24 bg-white/90 rounded-xl p-3 mb-3"
+          />
+          <h1 className="text-2xl md:text-4xl font-bold text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            DOCKMATE
+          </h1>
+          <p className="text-white/80 text-sm md:text-base">Control remoto de maniobras</p>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="max-w-5xl mx-auto px-6 md:px-12 py-16">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+          VENTAJAS DE <span className="text-[#003399]">DOCKMATE</span>
+        </h2>
+        <p className="text-gray-600 text-center mb-8 max-w-2xl mx-auto">
+          Descubre por qué Dockmate revoluciona las maniobras de tu embarcación
+        </p>
+
+        {/* Video thumbnail */}
+        <a 
+          href="https://www.youtube.com/watch?v=e1Hc7lXuCDk" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="block w-full h-64 md:h-80 rounded-2xl overflow-hidden mb-12 relative group"
+        >
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/q545wa9f_image.png" 
+            alt="Dockmate Video - The Boat Show" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/50 transition-colors">
+            <span className="text-white text-2xl font-semibold flex items-center gap-3">
+              Ver video
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <div className="space-y-6">
+          {ventajas.map((ventaja, index) => (
+            <div key={index} className="flex gap-6 items-start bg-gray-50 rounded-2xl p-6 hover:shadow-lg transition-shadow">
+              <div className="flex-shrink-0 w-12 h-12 bg-[#003399] text-white rounded-full flex items-center justify-center font-bold text-xl" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                {index + 1}
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-[#003399] mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                  {ventaja.title}
+                </h3>
+                <p className="text-gray-600">{ventaja.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <Link 
+            to="/#contact" 
+            className="inline-flex items-center gap-2 px-8 py-4 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors"
+          >
+            Contactar
+            <ChevronRight size={20} />
+          </Link>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="relative text-white py-12 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url('https://images.pexels.com/photos/1426718/pexels-photo-1426718.jpeg?auto=compress&cs=tinysrgb&w=1920')` }}
+        />
+        <div className="absolute inset-0 bg-[#001a4d]/90" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 text-center">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/jl3s23q0_Next_Wave_Marine_con%20blanco_logo_final.png" 
+            alt="Nextwave Marine" 
+            className="h-12 mx-auto mb-4"
+          />
+          <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. {t.footer.rights}</p>
+          <div className="flex justify-center gap-6">
+            <button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button>
+            <button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</button>
+            <button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button>
+          </div>
+        </div>
+      </footer>
+      <WhatsAppButton />
+    </div>
+  );
+};
+
+// Home Page
+const HomePage = () => {
+  const location = useLocation();
+  
+  useEffect(() => {
+    // Check if there's a hash in the URL
+    if (location.hash) {
+      const element = document.querySelector(location.hash);
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
+
+  return (
+    <>
+      <Navigation />
+      <HeroSection />
+      <AboutSection />
+      <QuienesSomosSection />
+      <WorksSection />
+      <ContactSection />
+      <Footer />
+      <WhatsAppButton />
+    </>
+  );
+};
+
+// Main App
+function App() {
+  return (
+    <div className="App">
+      <LanguageProvider>
+        <AuthProvider>
+          <LegalModalProvider>
+            <BrowserRouter>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/trabajos" element={<WorksPage />} />
+                <Route path="/prueba-de-mar" element={<PruebaMarPage />} />
+                <Route path="/equipo" element={<TeamPage />} />
+                <Route path="/otros-servicios" element={<OtrosServiciosPage />} />
+                <Route path="/seakeeper" element={<SeakeeperPage />} />
+                <Route path="/dockmate" element={<DockmatePage />} />
+              </Routes>
+              <CookieBanner />
+              <AvisoLegalModal />
+              <PrivacidadModal />
+              <CookiesModal />
+            </BrowserRouter>
+          </LegalModalProvider>
+        </AuthProvider>
+      </LanguageProvider>
+    </div>
+  );
+}
+
+export default App;
