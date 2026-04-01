@@ -2567,9 +2567,37 @@ const SimpleWorkModal = ({ work, onClose, onSuccess }) => {
 // Contact Section
 const ContactSection = () => {
   const { t } = useLanguage();
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '', recipient: 'info' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [selectedRecipient, setSelectedRecipient] = useState(null);
+
+  const recipients = {
+    jaime: { name: 'Jaime Capell', email: 'jaime@nextwave-marine.com', role: 'Responsable de Ventas y Proyectos' },
+    miriam: { name: 'Miriam Cirella', email: 'miriam@nextwave-marine.com', role: 'Coordinadora de Operaciones y Administración' },
+    markus: { name: 'Markus Ruesseler', email: 'info@nextwave-marine.com', role: 'Responsable Técnico' },
+    info: { name: 'NextWave Marine', email: 'info@nextwave-marine.com', role: 'Equipo General' }
+  };
+
+  useEffect(() => {
+    const checkRecipient = () => {
+      const fullUrl = window.location.href;
+      const match = fullUrl.match(/[?&]to=([^&#]*)/);
+      if (match && match[1] && recipients[match[1]]) {
+        const to = match[1];
+        setSelectedRecipient(to);
+        setFormData(prev => ({ ...prev, recipient: to }));
+        // Scroll to contact section
+        setTimeout(() => {
+          const contactSection = document.getElementById('contact');
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 500);
+      }
+    };
+    checkRecipient();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -2577,9 +2605,15 @@ const ContactSection = () => {
     setSubmitStatus(null);
 
     try {
-      await axios.post(`${API}/contact`, formData);
+      const dataToSend = {
+        ...formData,
+        recipientEmail: recipients[formData.recipient]?.email || 'info@nextwave-marine.com',
+        recipientName: recipients[formData.recipient]?.name || 'NextWave Marine'
+      };
+      await axios.post(`${API}/contact`, dataToSend);
       setSubmitStatus('success');
-      setFormData({ name: '', email: '', phone: '', message: '' });
+      setFormData({ name: '', email: '', phone: '', message: '', recipient: 'info' });
+      setSelectedRecipient(null);
     } catch {
       setSubmitStatus('error');
     } finally {
@@ -2633,8 +2667,37 @@ const ContactSection = () => {
           </div>
 
           <div className="bg-white rounded-2xl p-8 shadow-lg">
+            {selectedRecipient && (
+              <div className="mb-6 p-4 bg-[#003399]/10 rounded-lg border border-[#003399]/20">
+                <p className="text-sm text-gray-600">Mensaje para:</p>
+                <p className="font-semibold text-[#003399]">{recipients[selectedRecipient]?.name}</p>
+                <p className="text-xs text-gray-500">{recipients[selectedRecipient]?.role}</p>
+                <button 
+                  type="button"
+                  onClick={() => { setSelectedRecipient(null); setFormData(prev => ({ ...prev, recipient: 'info' })); }}
+                  className="text-xs text-[#15BABD] hover:underline mt-1"
+                >
+                  Cambiar destinatario
+                </button>
+              </div>
+            )}
             <form onSubmit={handleSubmit}>
               <div className="space-y-6">
+                {!selectedRecipient && (
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Destinatario</label>
+                    <select
+                      value={formData.recipient}
+                      onChange={(e) => setFormData({...formData, recipient: e.target.value})}
+                      className="form-input-marine"
+                    >
+                      <option value="info">Equipo General</option>
+                      <option value="jaime">Jaime Capell - Ventas y Proyectos</option>
+                      <option value="miriam">Miriam Cirella - Operaciones</option>
+                      <option value="markus">Markus Ruesseler - Técnico</option>
+                    </select>
+                  </div>
+                )}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">{t.contact.form.name}</label>
                   <input
@@ -2767,35 +2830,35 @@ const Footer = () => {
             
             {/* Team contacts */}
             <div className="space-y-4">
-              <div>
+              <a href="/?to=jaime#contact" className="block p-3 border border-blue-400/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
                 <p className="text-white font-semibold text-sm">Jaime Capell</p>
                 <p className="text-[#15BABD] text-xs">Responsable de Ventas y Proyectos</p>
-                <a href="mailto:jaime@nextwave-marine.com" className="text-blue-200 hover:text-white text-sm">jaime@nextwave-marine.com</a>
+                <p className="text-blue-200 text-sm">jaime@nextwave-marine.com</p>
                 <p className="text-blue-200 text-sm">+34 600 95 67 92</p>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
                   <img src="https://flagcdn.com/w20/gb.png" alt="English" className="h-4" />
                 </div>
-              </div>
-              <div>
+              </a>
+              <a href="/?to=miriam#contact" className="block p-3 border border-blue-400/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
                 <p className="text-white font-semibold text-sm">Miriam Cirella</p>
                 <p className="text-[#15BABD] text-xs">Coordinadora de Operaciones y Administración</p>
-                <a href="mailto:miriam@nextwave-marine.com" className="text-blue-200 hover:text-white text-sm">miriam@nextwave-marine.com</a>
+                <p className="text-blue-200 text-sm">miriam@nextwave-marine.com</p>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/it.png" alt="Italiano" className="h-4" />
                   <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
                   <img src="https://flagcdn.com/w20/gb.png" alt="English" className="h-4" />
                 </div>
-              </div>
-              <div>
+              </a>
+              <a href="/?to=markus#contact" className="block p-3 border border-blue-400/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
                 <p className="text-white font-semibold text-sm">Markus Ruesseler</p>
                 <p className="text-[#15BABD] text-xs">Responsable Técnico</p>
-                <a href="mailto:info@nextwave-marine.com" className="text-blue-200 hover:text-white text-sm">info@nextwave-marine.com</a>
+                <p className="text-blue-200 text-sm">info@nextwave-marine.com</p>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/de.png" alt="Deutsch" className="h-4" />
                   <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </div>
