@@ -212,7 +212,7 @@ const translations = {
       titleHighlight: "EQUIPO",
       backHome: "Volver al inicio",
       member1Name: "Jaime Capell",
-      member1Role: "Responsable de Ventas",
+      member1Role: "Responsable de Ventas y Proyectos",
       member1Bio: "Ingeniero Mecánico y experto en estructuras e instalaciones industriales. Es también Capitán de Yate, un apasionado del mar y de los barcos. Lleva más de 40 años trabajando en la venta de proyectos y productos técnicos. Después de conocer el lanzamiento de Seakeeper en EE.UU., se fue a vivir a Mallorca y compró un barco en 2018 - un Beneteau Antares 9 – en el que montó uno de los primeros SK2, siendo el barco más pequeño de Europa con Seakeeper; posteriormente se unió al equipo del distribuidor, como responsable de ventas y proyectos, para ayudar a la consolidación de la empresa y a la expansión de Seakeeper, Dockmate y Opacmare en las Islas Baleares y el resto de España. En 2021 compró un Beneteau Swift Trawler 41 Fly – el actual barco demo de NextWave Marine – y lo equipó con toda la tecnología que la empresa recomienda a sus clientes (estabilizador Seakeeper 6, mando de control sin cables Dockmate, banco de Litio, potabilizadora, generador, etc) Aporta a NextWave Marine su experiencia, conocimiento técnico, capacidad de comunicación y entusiasmo contagioso.",
       member2Name: "Miriam Cirella",
       member2Role: "Coordinadora y Administración",
@@ -1323,7 +1323,7 @@ const AboutSection = () => {
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Dockmate video thumbnail with overlay */}
-                <a href="https://www.youtube.com/watch?v=e1Hc7lXuCDk" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                <a href="https://www.youtube-nocookie.com/embed/e1Hc7lXuCDk?playlist=e1Hc7lXuCDk&autoplay=1&iv_load_policy=3&loop=1&start=" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
                   <img 
                     src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/ke1eyl1v_foto%20dockmate.jpg" 
                     alt="Dockmate Video" 
@@ -1350,7 +1350,7 @@ const AboutSection = () => {
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Seakeeper video thumbnail with overlay */}
-                <a href="https://www.youtube.com/watch?v=hFl7v7s4w24" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                <a href="https://www.youtube-nocookie.com/embed/hFl7v7s4w24?playlist=hFl7v7s4w24&autoplay=1&iv_load_policy=3&loop=1&start=" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
                   <img 
                     src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ekozjao_foto%20seakeeper.jpg" 
                     alt="Seakeeper Video" 
@@ -3170,7 +3170,7 @@ const TeamPage = () => {
   const teamMembers = [
     {
       name: t.teamPage?.member1Name || "Jaime Capell",
-      role: t.teamPage?.member1Role || "Responsable de Ventas",
+      role: t.teamPage?.member1Role || "Responsable de Ventas y Proyectos",
       bio: t.teamPage?.member1Bio || "Ingeniero Mecánico y experto en estructuras e instalaciones industriales. Es también Capitán de Yate, un apasionado del mar y de los barcos. Lleva más de 40 años trabajando en la venta de proyectos y productos técnicos. Después de conocer el lanzamiento de Seakeeper en EE.UU., se fue a vivir a Mallorca y compró un barco en 2018 - un Beneteau Antares 9 – en el que montó uno de los primeros SK2, siendo el barco más pequeño de Europa con Seakeeper; posteriormente se unió al equipo del distribuidor, como responsable de ventas y proyectos, para ayudar a la consolidación de la empresa y a la expansión de Seakeeper, Dockmate y Opacmare en las Islas Baleares y el resto de España. En 2021 compró un Beneteau Swift Trawler 41 Fly – el actual barco demo de NextWave Marine – y lo equipó con toda la tecnología que la empresa recomienda a sus clientes (estabilizador Seakeeper 6, mando de control sin cables Dockmate, banco de Litio, potabilizadora, generador, etc) Aporta a NextWave Marine su experiencia, conocimiento técnico, capacidad de comunicación y entusiasmo contagioso.",
       image: "https://customer-assets.emergentagent.com/job_netx-launch/artifacts/9mmia5cc_jaime.jpg"
     },
@@ -3852,7 +3852,7 @@ const DockmatePage = () => {
 
         {/* Video thumbnail */}
         <a 
-          href="https://www.youtube.com/watch?v=e1Hc7lXuCDk" 
+          href="https://www.youtube-nocookie.com/embed/e1Hc7lXuCDk?playlist=e1Hc7lXuCDk&autoplay=1&iv_load_policy=3&loop=1&start=" 
           target="_blank" 
           rel="noopener noreferrer" 
           className="block w-full h-64 md:h-80 rounded-2xl overflow-hidden mb-12 relative group"
