@@ -2804,18 +2804,18 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-blue-400/30 pt-8 text-center">
-          <p className="text-blue-200 text-sm">© {currentYear} Mextwave Marine. {t.footer.rights}</p>
-          <p className="text-blue-300/70 text-xs mt-2">
-            Web desarrollada por{' '}
-            <a 
-              href="https://www.pxs.es" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-[#15BABD] hover:text-white transition-colors"
-            >
-              PXS Comunicación
-            </a>
+          <p className="text-blue-300/70 text-xs mb-2">
+            desarrollado por:
           </p>
+          <a 
+            href="https://www.pxs.es" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-orange-500 hover:text-orange-400 transition-colors font-semibold text-sm"
+          >
+            PXS Comunicación
+          </a>
+          <p className="text-blue-200 text-sm mt-4">© {currentYear} NextWave Marine. {t.footer.rights}</p>
         </div>
       </div>
     </footer>
