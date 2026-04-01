@@ -2746,6 +2746,10 @@ const Footer = () => {
               <li><button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button></li>
               <li><button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</button></li>
               <li><button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button></li>
+              <li className="flex items-center gap-2 mt-2">
+                <MapPin size={16} className="text-[#15BABD]" />
+                <span className="text-blue-200">Puerto de Mallorca</span>
+              </li>
             </ul>
             <div className="flex gap-4 mt-6">
               <a href="https://instagram.com/mextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
@@ -2762,22 +2766,14 @@ const Footer = () => {
 
           <div>
             <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.footer.contact}</h4>
-            <ul className="space-y-3">
-              <li className="flex items-center gap-3">
-                <Phone size={18} className="text-[#15BABD]" />
-                <a href="tel:+34600956792" className="text-blue-200 hover:text-white">+34 600 95 67 92</a>
-              </li>
-              <li className="flex items-center gap-3">
-                <MapPin size={18} className="text-[#15BABD]" />
-                <span className="text-blue-200">Puerto de Mallorca</span>
-              </li>
-            </ul>
             
             {/* Team contacts */}
-            <div className="mt-6 space-y-4">
+            <div className="space-y-4">
               <div>
                 <p className="text-white font-semibold text-sm">Jaime Capell</p>
+                <p className="text-[#15BABD] text-xs">Responsable de Ventas y Proyectos</p>
                 <a href="mailto:jaime@nextwave-marine.com" className="text-blue-200 hover:text-white text-sm">jaime@nextwave-marine.com</a>
+                <p className="text-blue-200 text-sm">+34 600 95 67 92</p>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
                   <img src="https://flagcdn.com/w20/gb.png" alt="English" className="h-4" />
@@ -2785,6 +2781,7 @@ const Footer = () => {
               </div>
               <div>
                 <p className="text-white font-semibold text-sm">Miriam Cirella</p>
+                <p className="text-[#15BABD] text-xs">Coordinadora de Operaciones y Administración</p>
                 <a href="mailto:miriam@nextwave-marine.com" className="text-blue-200 hover:text-white text-sm">miriam@nextwave-marine.com</a>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/it.png" alt="Italiano" className="h-4" />
@@ -2794,6 +2791,7 @@ const Footer = () => {
               </div>
               <div>
                 <p className="text-white font-semibold text-sm">Markus Ruesseler</p>
+                <p className="text-[#15BABD] text-xs">Responsable Técnico</p>
                 <a href="mailto:info@nextwave-marine.com" className="text-blue-200 hover:text-white text-sm">info@nextwave-marine.com</a>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/de.png" alt="Deutsch" className="h-4" />
