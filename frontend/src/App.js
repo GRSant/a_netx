@@ -1426,11 +1426,9 @@ const AboutSection = () => {
             {/* Opacmare - Centro */}
             <div className="text-center">
               <div className="flex flex-col justify-center items-center gap-6">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/qmsqxsuy_logo%20opacmare.png" 
-                  alt="Opacmare" 
-                  className="h-16 md:h-20 object-contain opacity-40 grayscale"
-                />
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-400 tracking-wider" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                  OPACMARE
+                </h2>
                 <a 
                   href="https://www.opacmare.it" 
                   target="_blank" 
