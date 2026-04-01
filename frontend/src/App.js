@@ -2650,7 +2650,9 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">Email</p>
-                  <a href="mailto:info@nextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399]">info@nextwave-marine.com</a>
+                  <a href="mailto:info@nextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399] block">info@nextwave-marine.com</a>
+                  <a href="mailto:jaime@nextwave-marine.com" className="text-gray-700 hover:text-[#003399] text-sm block">jaime@nextwave-marine.com</a>
+                  <a href="mailto:miriam@nextwave-marine.com" className="text-gray-700 hover:text-[#003399] text-sm block">miriam@nextwave-marine.com</a>
                 </div>
               </div>
 
@@ -2660,7 +2662,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">Ubicación</p>
-                  <p className="font-semibold text-gray-900">Puerto de Mallorca, Baleares</p>
+                  <p className="font-semibold text-gray-900">Mallorca / Baleares / España</p>
                 </div>
               </div>
             </div>
