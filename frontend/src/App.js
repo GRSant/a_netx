@@ -2575,7 +2575,7 @@ const ContactSection = () => {
   const recipients = {
     jaime: { name: 'Jaime Capell', email: 'jaime@nextwave-marine.com', role: 'Responsable de Ventas y Proyectos' },
     miriam: { name: 'Miriam Cirella', email: 'miriam@nextwave-marine.com', role: 'Coordinadora de Operaciones y Administración' },
-    markus: { name: 'Markus Ruesseler', email: 'info@nextwave-marine.com', role: 'Responsable Técnico' },
+    markus: { name: 'Markus Ruesseler', email: 'markus@nextwave-marine.com', role: 'Responsable Técnico' },
     info: { name: 'NextWave Marine', email: 'info@nextwave-marine.com', role: 'Equipo General' }
   };
 
@@ -2653,6 +2653,7 @@ const ContactSection = () => {
                   <a href="mailto:info@nextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399] block">info@nextwave-marine.com</a>
                   <a href="mailto:jaime@nextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399] block">jaime@nextwave-marine.com</a>
                   <a href="mailto:miriam@nextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399] block">miriam@nextwave-marine.com</a>
+                  <a href="mailto:markus@nextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399] block">markus@nextwave-marine.com</a>
                 </div>
               </div>
 
@@ -2855,7 +2856,7 @@ const Footer = () => {
               <a href="/?to=markus#contact" className="block p-3 border border-blue-400/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
                 <p className="text-white font-semibold text-sm">Markus Ruesseler</p>
                 <p className="text-[#15BABD] text-xs">Responsable Técnico</p>
-                <p className="text-blue-200 text-sm">info@nextwave-marine.com</p>
+                <p className="text-blue-200 text-sm">markus@nextwave-marine.com</p>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/de.png" alt="Deutsch" className="h-4" />
                   <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
