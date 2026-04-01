@@ -1323,7 +1323,7 @@ const AboutSection = () => {
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Dockmate video thumbnail with overlay */}
-                <a href="https://www.youtube-nocookie.com/embed/e1Hc7lXuCDk?playlist=e1Hc7lXuCDk&autoplay=1&iv_load_policy=3&loop=1&start=" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                <a href="https://www.youtube.com/watch?v=e1Hc7lXuCDk" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
                   <img 
                     src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/ke1eyl1v_foto%20dockmate.jpg" 
                     alt="Dockmate Video" 
@@ -1350,7 +1350,7 @@ const AboutSection = () => {
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Seakeeper video thumbnail with overlay */}
-                <a href="https://www.youtube-nocookie.com/embed/hFl7v7s4w24?playlist=hFl7v7s4w24&autoplay=1&iv_load_policy=3&loop=1&start=" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                <a href="https://www.youtube.com/watch?v=hFl7v7s4w24" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
                   <img 
                     src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ekozjao_foto%20seakeeper.jpg" 
                     alt="Seakeeper Video" 
@@ -3947,7 +3947,7 @@ const DockmatePage = () => {
 
         {/* Video thumbnail */}
         <a 
-          href="https://www.youtube-nocookie.com/embed/e1Hc7lXuCDk?playlist=e1Hc7lXuCDk&autoplay=1&iv_load_policy=3&loop=1&start=" 
+          href="https://www.youtube.com/watch?v=e1Hc7lXuCDk" 
           target="_blank" 
           rel="noopener noreferrer" 
           className="block w-full h-64 md:h-80 rounded-2xl overflow-hidden mb-12 relative group"
