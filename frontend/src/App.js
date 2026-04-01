@@ -2725,6 +2725,7 @@ const Footer = () => {
             </div>
             <p className="text-blue-200 mb-4">{t.footer.description}</p>
             <p className="text-[#15BABD] font-medium">{t.footer.slogan}</p>
+            <p className="text-blue-200 text-sm mt-4">Mallorca (Islas Baleares) España</p>
           </div>
 
           <div>
@@ -3573,6 +3574,7 @@ const PruebaMarPage = () => {
               </div>
               <p className="text-blue-200 mb-4">Tu socio de confianza en productos y servicios náuticos.</p>
               <p className="text-[#15BABD] font-medium italic">Tu pasión por el mar, nuestra especialidad.</p>
+              <p className="text-blue-200 text-sm mt-4">Mallorca (Islas Baleares) España</p>
             </div>
 
             <div>
