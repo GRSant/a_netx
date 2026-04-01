@@ -2651,8 +2651,8 @@ const ContactSection = () => {
                 <div>
                   <p className="text-gray-500 text-sm">Email</p>
                   <a href="mailto:info@nextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399] block">info@nextwave-marine.com</a>
-                  <a href="mailto:jaime@nextwave-marine.com" className="text-gray-700 hover:text-[#003399] text-sm block">jaime@nextwave-marine.com</a>
-                  <a href="mailto:miriam@nextwave-marine.com" className="text-gray-700 hover:text-[#003399] text-sm block">miriam@nextwave-marine.com</a>
+                  <a href="mailto:jaime@nextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399] block">jaime@nextwave-marine.com</a>
+                  <a href="mailto:miriam@nextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399] block">miriam@nextwave-marine.com</a>
                 </div>
               </div>
 
