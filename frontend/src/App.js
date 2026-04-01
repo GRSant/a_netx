@@ -2777,26 +2777,26 @@ const Footer = () => {
               <div>
                 <p className="text-white font-semibold text-sm">Jaime Capell</p>
                 <a href="mailto:jaime@nextwavemarine.com" className="text-blue-200 hover:text-white text-sm">jaime@nextwavemarine.com</a>
-                <div className="flex gap-1 mt-1">
-                  <span title="Español">🇪🇸</span>
-                  <span title="English">🇬🇧</span>
+                <div className="flex gap-2 mt-1">
+                  <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
+                  <img src="https://flagcdn.com/w20/gb.png" alt="English" className="h-4" />
                 </div>
               </div>
               <div>
                 <p className="text-white font-semibold text-sm">Miriam Cirella</p>
                 <a href="mailto:miriam@nextwavemarine.com" className="text-blue-200 hover:text-white text-sm">miriam@nextwavemarine.com</a>
-                <div className="flex gap-1 mt-1">
-                  <span title="Italiano">🇮🇹</span>
-                  <span title="Español">🇪🇸</span>
-                  <span title="English">🇬🇧</span>
+                <div className="flex gap-2 mt-1">
+                  <img src="https://flagcdn.com/w20/it.png" alt="Italiano" className="h-4" />
+                  <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
+                  <img src="https://flagcdn.com/w20/gb.png" alt="English" className="h-4" />
                 </div>
               </div>
               <div>
                 <p className="text-white font-semibold text-sm">Markus Ruesseler</p>
                 <a href="mailto:info@nextwavemarine.com" className="text-blue-200 hover:text-white text-sm">info@nextwavemarine.com</a>
-                <div className="flex gap-1 mt-1">
-                  <span title="Deutsch">🇩🇪</span>
-                  <span title="Español">🇪🇸</span>
+                <div className="flex gap-2 mt-1">
+                  <img src="https://flagcdn.com/w20/de.png" alt="Deutsch" className="h-4" />
+                  <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
                 </div>
               </div>
             </div>
