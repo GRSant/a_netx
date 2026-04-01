@@ -215,10 +215,10 @@ const translations = {
       member1Role: "Responsable de Ventas y Proyectos",
       member1Bio: "Ingeniero Mecánico y experto en estructuras e instalaciones industriales. Es también Capitán de Yate, un apasionado del mar y de los barcos. Lleva más de 40 años trabajando en la venta de proyectos y productos técnicos. Después de conocer el lanzamiento de Seakeeper en EE.UU., se fue a vivir a Mallorca y compró un barco en 2018 - un Beneteau Antares 9 – en el que montó uno de los primeros SK2, siendo el barco más pequeño de Europa con Seakeeper; posteriormente se unió al equipo del distribuidor, como responsable de ventas y proyectos, para ayudar a la consolidación de la empresa y a la expansión de Seakeeper, Dockmate y Opacmare en las Islas Baleares y el resto de España. En 2021 compró un Beneteau Swift Trawler 41 Fly – el actual barco demo de NextWave Marine – y lo equipó con toda la tecnología que la empresa recomienda a sus clientes (estabilizador Seakeeper 6, mando de control sin cables Dockmate, banco de Litio, potabilizadora, generador, etc) Aporta a NextWave Marine su experiencia, conocimiento técnico, capacidad de comunicación y entusiasmo contagioso.",
       member2Name: "Miriam Cirella",
-      member2Role: "Coordinadora y Administración",
+      member2Role: "Coordinadora de Operaciones y Administración",
       member2Bio: "Miriam lleva muchos años navegando y desde hace unos cuantos, se dedica al mundo náutico a nivel profesional, donde ha descubierto una pasión que no deja de crecer. Lo que empezó como una oportunidad se ha convertido en una vocación que vive con entusiasmo día a día. Graduada en Economía, combina su afinidad por los números con una gran capacidad de organización y planificación. Le gusta tener todo bajo control y encontrar el equilibrio perfecto en cada detalle. En el día a día, es quien hace que todo fluya: agenda, tiempos y coordinación. Como un auténtico Seakeeper, aporta estabilidad al equipo y garantiza que todo funcione como un reloj suizo. Su objetivo es claro: cuidar cada detalle y asegurar una experiencia impecable y una satisfacción máxima de nuestros clientes.",
       member3Name: "Markus Ruesseler",
-      member3Role: "Especialista en Sistemas Náuticos",
+      member3Role: "Responsable Técnico",
       member3Bio: "Especialista en Sistemas Náuticos de Alta Gama. Con años de experiencia en el sector náutico, Markus Ruesseler es un técnico altamente cualificado especializado en la instalación y mantenimiento de sistemas avanzados para embarcaciones. Su trabajo se centra principalmente en soluciones de alto rendimiento como estabilizadores giroscópicos Seakeeper, mandos de control sin cables Dockmate y equipos premium de Opacmare. La pasión por la náutica y la precisión técnica definen cada uno de sus proyectos. Markus destaca por ofrecer instalaciones limpias, seguras y perfectamente integradas, siempre adaptadas a las exigencias específicas de cada cliente y embarcación. Cuenta con el título de Maestro de Seakeeper, la certificación más avanzada que avala su profundo conocimiento y experiencia en uno de los sistemas más innovadores del sector. Como técnico, Markus combina experiencia práctica, compromiso y una constante búsqueda de la excelencia, posicionándose como un profesional de la máxima confianza dentro de la industria náutica."
     },
     homepage: {
@@ -3176,13 +3176,13 @@ const TeamPage = () => {
     },
     {
       name: t.teamPage?.member2Name || "Miriam Cirella",
-      role: t.teamPage?.member2Role || "Coordinadora y Administración",
+      role: t.teamPage?.member2Role || "Coordinadora de Operaciones y Administración",
       bio: t.teamPage?.member2Bio || "Miriam lleva muchos años navegando...",
       image: "https://customer-assets.emergentagent.com/job_netx-launch/artifacts/g1lya1ef_miriam.jpg"
     },
     {
       name: t.teamPage?.member3Name || "Markus Ruesseler",
-      role: t.teamPage?.member3Role || "Especialista en Sistemas Náuticos",
+      role: t.teamPage?.member3Role || "Responsable Técnico",
       bio: t.teamPage?.member3Bio || "Especialista en Sistemas Náuticos de Alta Gama. Con años de experiencia en el sector náutico, Markus Ruesseler es un técnico altamente cualificado especializado en la instalación y mantenimiento de sistemas avanzados para embarcaciones. Su trabajo se centra principalmente en soluciones de alto rendimiento como estabilizadores giroscópicos Seakeeper, mandos de control sin cables Dockmate y equipos premium de Opacmare. La pasión por la náutica y la precisión técnica definen cada uno de sus proyectos. Markus destaca por ofrecer instalaciones limpias, seguras y perfectamente integradas, siempre adaptadas a las exigencias específicas de cada cliente y embarcación. Cuenta con el título de Maestro de Seakeeper, la certificación más avanzada que avala su profundo conocimiento y experiencia en uno de los sistemas más innovadores del sector. Como técnico, Markus combina experiencia práctica, compromiso y una constante búsqueda de la excelencia, posicionándose como un profesional de la máxima confianza dentro de la industria náutica.",
       image: "https://customer-assets.emergentagent.com/job_netx-launch/artifacts/cawxlqna_marcus.jpg"
     }
