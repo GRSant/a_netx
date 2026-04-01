@@ -3804,19 +3804,17 @@ const SeakeeperPage = () => {
         
         {/* Logo y botón Equipos - centro abajo */}
         <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center text-center">
-          <img 
-            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" 
-            alt="Seakeeper" 
-            className="h-16 md:h-24 bg-white/90 rounded-xl p-3 mb-4"
-          />
+          <h1 className="text-3xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            SEAKEEPER
+          </h1>
+          <p className="text-white/90 text-sm md:text-base mb-4">Estabilizador giroscópico</p>
           <a 
-            href="https://www.seakeeper.com/products/" 
+            href="https://www.seakeeper.com" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="px-8 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-all duration-300"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.1em' }}
+            className="px-6 py-2 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-colors duration-300"
           >
-            EQUIPOS
+            Visitar Seakeeper
           </a>
         </div>
       </div>
@@ -3923,16 +3921,19 @@ const DockmatePage = () => {
         </div>
         
         {/* Logo y título - centro abajo */}
-        <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center text-center pointer-events-none">
-          <img 
-            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" 
-            alt="Dockmate" 
-            className="h-16 md:h-24 bg-white/90 rounded-xl p-3 mb-3"
-          />
-          <h1 className="text-2xl md:text-4xl font-bold text-white" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+        <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center text-center">
+          <h1 className="text-3xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
             DOCKMATE
           </h1>
-          <p className="text-white/80 text-sm md:text-base">Control remoto de maniobras</p>
+          <p className="text-white/90 text-sm md:text-base mb-4">Control remoto de maniobras</p>
+          <a 
+            href="https://www.dockmate.com" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="px-6 py-2 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-colors duration-300"
+          >
+            Visitar Dockmate
+          </a>
         </div>
       </div>
 
