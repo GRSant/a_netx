@@ -272,60 +272,60 @@ const translations = {
       about: "About Us",
       services: "Services",
       brands: "Brands",
-      works: "Works",
+      works: "Projects",
       contact: "Contact"
     },
     hero: {
-      subtitle: "Nautical Products & Services",
+      subtitle: "Marine Equipment & Services",
       title: "Your passion for the sea,",
-      highlight: "our specialty",
-      description: "Over 35 years equipping boats with the best nautical products and services on the market.",
-      cta1: "View Works",
-      cta2: "Contact Us"
+      highlight: "our expertise",
+      description: "Over 35 years outfitting vessels with premium marine equipment and professional nautical services.",
+      cta1: "View Projects",
+      cta2: "Get in Touch"
     },
     about: {
       subtitle: "About Us",
-      title: "OFFICIAL DISTRIBUTOR AND SERVICE",
-      title2: "EXPERTS IN",
-      highlight: "NAUTICAL",
-      description1: "Mextwave Marine is a leading company in the nautical sector, dedicated to providing the highest quality products and services for all types of vessels.",
-      description2: "Our team of professionals has extensive experience in the sector, guaranteeing effective solutions and personalized service for each client.",
+      title: "AUTHORIZED DEALER AND SERVICE CENTER",
+      title2: "SPECIALISTS IN",
+      highlight: "MARINE SYSTEMS",
+      description1: "NextWave Marine is a premier marine equipment company dedicated to providing top-tier products and services for recreational and commercial vessels.",
+      description2: "Our team of marine specialists brings extensive hands-on experience in vessel outfitting, ensuring tailored solutions and expert service for every boat owner.",
       stats: {
-        years: "Years of Experience",
-        projects: "Completed Projects",
-        clients: "Satisfied Clients",
-        brands: "Partner Brands"
+        years: "Years at Sea",
+        projects: "Vessels Equipped",
+        clients: "Satisfied Skippers",
+        brands: "Premium Brands"
       }
     },
     services: {
       subtitle: "Services",
       title: "OUR",
       highlight: "SERVICES",
-      description: "We offer comprehensive solutions for your boat.",
+      description: "Comprehensive marine solutions for your vessel.",
       items: [
-        { title: "Boat Sales", description: "Wide catalog of new and used boats from the best brands." },
-        { title: "Nautical Maintenance", description: "Specialized technical service for maintenance and repair of your boat." },
-        { title: "Accessories & Parts", description: "Everything you need: ropes, fenders, anchors, paints and more." },
-        { title: "Marine Electronics", description: "Navigation equipment, sounders, GPS, radars and communication systems." },
-        { title: "Safety Equipment", description: "Life jackets, rafts, flares and all approved equipment." },
-        { title: "Winterization & Boatyard", description: "Storage, winterization and seasonal preparation services." }
+        { title: "Vessel Sales", description: "Extensive selection of new and pre-owned yachts and motorboats from leading shipyards." },
+        { title: "Marine Engineering", description: "Expert technical service for hull maintenance, mechanical systems and vessel refits." },
+        { title: "Chandlery & Spares", description: "Complete chandlery: mooring lines, fenders, ground tackle, antifouling and marine hardware." },
+        { title: "Navigation Electronics", description: "Chart plotters, multifunction displays, radar systems, AIS and marine communication equipment." },
+        { title: "Safety Equipment", description: "SOLAS-approved lifejackets, life rafts, EPIRBs, flares and man-overboard systems." },
+        { title: "Winterization & Yard Services", description: "Haul-out, winter lay-up, hull maintenance and seasonal commissioning services." }
       ],
-      more: "More information"
+      more: "Learn more"
     },
     brands: {
       subtitle: "Brands",
-      title: "WE WORK WITH THE",
-      highlight: "BEST BRANDS",
-      description: "We distribute products from the most recognized brands in the nautical sector."
+      title: "PARTNERED WITH",
+      highlight: "LEADING MARINE BRANDS",
+      description: "Authorized distributor of the most trusted names in marine equipment."
     },
     works: {
-      subtitle: "Works",
+      subtitle: "Projects",
       title: "OUR",
-      highlight: "PROJECTS",
-      description: "Some of the work we have done for our clients.",
-      empty: "No works published yet",
-      addWork: "Add Work",
-      viewAll: "View all works",
+      highlight: "INSTALLATIONS",
+      description: "A selection of vessel projects completed for our clients.",
+      empty: "No projects published yet",
+      addWork: "Add Project",
+      viewAll: "View all projects",
       login: "Login",
       logout: "Logout",
       delete: "Delete",
@@ -333,9 +333,9 @@ const translations = {
     },
     contact: {
       subtitle: "Contact",
-      title: "DO YOU HAVE A PROJECT",
-      highlight: "IN MIND",
-      description: "Contact us and we will advise you without obligation.",
+      title: "PLANNING YOUR NEXT",
+      highlight: "REFIT",
+      description: "Get in touch for a no-obligation consultation on your vessel project.",
       form: {
         name: "Full name",
         email: "Email",
@@ -496,62 +496,62 @@ const translations = {
     nav: {
       home: "Startseite",
       about: "Über Uns",
-      services: "Dienstleistungen",
+      services: "Leistungen",
       brands: "Marken",
-      works: "Arbeiten",
+      works: "Projekte",
       contact: "Kontakt"
     },
     hero: {
-      subtitle: "Nautische Produkte & Dienstleistungen",
+      subtitle: "Yachtausrüstung & Bordtechnik",
       title: "Ihre Leidenschaft für das Meer,",
-      highlight: "unsere Spezialität",
-      description: "Über 35 Jahre Ausstattung von Booten mit den besten nautischen Produkten und Dienstleistungen.",
-      cta1: "Arbeiten Ansehen",
-      cta2: "Kontaktieren"
+      highlight: "unsere Expertise",
+      description: "Über 35 Jahre Erfahrung in der Ausstattung von Yachten und Motorbooten mit hochwertiger Bordtechnik.",
+      cta1: "Projekte ansehen",
+      cta2: "Kontakt aufnehmen"
     },
     about: {
       subtitle: "Über Uns",
-      title: "OFFIZIELLER VERTRIEB UND SERVICE",
-      title2: "EXPERTEN IN",
-      highlight: "NAUTIK",
-      description1: "Mextwave Marine ist ein führendes Unternehmen im nautischen Sektor, das sich der Bereitstellung von Produkten und Dienstleistungen höchster Qualität für alle Arten von Schiffen widmet.",
-      description2: "Unser Team von Fachleuten verfügt über umfangreiche Erfahrung in der Branche und garantiert effektive Lösungen und persönlichen Service für jeden Kunden.",
+      title: "AUTORISIERTER HÄNDLER UND SERVICEPARTNER",
+      title2: "SPEZIALISTEN FÜR",
+      highlight: "YACHTTECHNIK",
+      description1: "NextWave Marine ist ein führender Anbieter für Yachtausrüstung und bietet erstklassige Produkte und Dienstleistungen für Sport- und Freizeitboote.",
+      description2: "Unser Team erfahrener Yachttechniker garantiert maßgeschneiderte Lösungen und fachkundige Betreuung für jeden Bootseigner.",
       stats: {
-        years: "Jahre Erfahrung",
-        projects: "Abgeschlossene Projekte",
-        clients: "Zufriedene Kunden",
-        brands: "Partnermarken"
+        years: "Jahre auf See",
+        projects: "Ausgerüstete Yachten",
+        clients: "Zufriedene Skipper",
+        brands: "Premium-Marken"
       }
     },
     services: {
-      subtitle: "Dienstleistungen",
+      subtitle: "Leistungen",
       title: "UNSERE",
-      highlight: "SERVICES",
-      description: "Wir bieten umfassende Lösungen für Ihr Boot.",
+      highlight: "LEISTUNGEN",
+      description: "Umfassende Lösungen für Ihre Yacht.",
       items: [
-        { title: "Bootsverkauf", description: "Breiter Katalog neuer und gebrauchter Boote der besten Marken." },
-        { title: "Nautische Wartung", description: "Spezialisierter technischer Service für Wartung und Reparatur Ihres Bootes." },
-        { title: "Zubehör & Ersatzteile", description: "Alles was Sie brauchen: Seile, Fender, Anker, Farben und mehr." },
-        { title: "Meereslelektronik", description: "Navigationsausrüstung, Echolote, GPS, Radare und Kommunikationssysteme." },
-        { title: "Sicherheitsausrüstung", description: "Schwimmwesten, Rettungsinseln, Signalraketen und alle zugelassenen Ausrüstungen." },
-        { title: "Einwinterung & Werft", description: "Lagerung, Einwinterung und saisonale Vorbereitungsdienste." }
+        { title: "Yachtverkauf", description: "Große Auswahl an neuen und gebrauchten Yachten und Motorbooten führender Werften." },
+        { title: "Yachttechnik", description: "Fachkundiger Service für Rumpfpflege, Antriebstechnik und Refit-Arbeiten." },
+        { title: "Yachtzubehör & Ersatzteile", description: "Komplettes Sortiment: Festmacher, Fender, Ankergeschirr, Antifouling und Beschläge." },
+        { title: "Navigationselektronik", description: "Kartenplotter, Multifunktionsdisplays, Radarsysteme, AIS und Bordfunk." },
+        { title: "Sicherheitsausrüstung", description: "SOLAS-zugelassene Rettungswesten, Rettungsinseln, EPIRBs, Signalmittel und MOB-Systeme." },
+        { title: "Winterlager & Werftservice", description: "Kranen, Winterlagerung, Unterwasserschiffpflege und saisonale Inbetriebnahme." }
       ],
-      more: "Mehr Informationen"
+      more: "Mehr erfahren"
     },
     brands: {
       subtitle: "Marken",
-      title: "WIR ARBEITEN MIT DEN",
-      highlight: "BESTEN MARKEN",
-      description: "Wir vertreiben Produkte der anerkanntesten Marken im nautischen Sektor."
+      title: "PARTNER VON",
+      highlight: "FÜHRENDEN MARKEN",
+      description: "Autorisierter Vertrieb der renommiertesten Marken im Yachtzubehör."
     },
     works: {
-      subtitle: "Arbeiten",
+      subtitle: "Projekte",
       title: "UNSERE",
-      highlight: "PROJEKTE",
-      description: "Einige der Arbeiten, die wir für unsere Kunden durchgeführt haben.",
-      empty: "Noch keine Arbeiten veröffentlicht",
-      addWork: "Arbeit Hinzufügen",
-      viewAll: "Alle Arbeiten anzeigen",
+      highlight: "INSTALLATIONEN",
+      description: "Eine Auswahl unserer realisierten Yachtprojekte.",
+      empty: "Noch keine Projekte veröffentlicht",
+      addWork: "Projekt hinzufügen",
+      viewAll: "Alle Projekte anzeigen",
       login: "Anmelden",
       logout: "Abmelden",
       delete: "Löschen",
@@ -559,15 +559,15 @@ const translations = {
     },
     contact: {
       subtitle: "Kontakt",
-      title: "HABEN SIE EIN PROJEKT",
-      highlight: "IM SINN",
-      description: "Kontaktieren Sie uns und wir beraten Sie unverbindlich.",
+      title: "PLANEN SIE IHR NÄCHSTES",
+      highlight: "REFIT",
+      description: "Kontaktieren Sie uns für eine unverbindliche Beratung zu Ihrem Yachtprojekt.",
       form: {
         name: "Vollständiger Name",
         email: "E-Mail",
         phone: "Telefon",
         message: "Nachricht",
-        send: "Nachricht Senden",
+        send: "Nachricht senden",
         success: "Nachricht erfolgreich gesendet!",
         error: "Fehler beim Senden. Bitte versuchen Sie es erneut."
       }
@@ -724,70 +724,70 @@ const translations = {
       about: "Chi Siamo",
       services: "Servizi",
       brands: "Marchi",
-      works: "Lavori",
-      contact: "Contatto"
+      works: "Progetti",
+      contact: "Contatti"
     },
     hero: {
-      subtitle: "Prodotti e Servizi Nautici",
+      subtitle: "Accessori Nautici & Impiantistica di Bordo",
       title: "La tua passione per il mare,",
-      highlight: "la nostra specialità",
-      description: "Oltre 35 anni di equipaggiamento di barche con i migliori prodotti e servizi nautici sul mercato.",
-      cta1: "Vedi Lavori",
+      highlight: "la nostra competenza",
+      description: "Oltre 35 anni di esperienza nell'allestimento di yacht e imbarcazioni da diporto con le migliori attrezzature nautiche.",
+      cta1: "Vedi Progetti",
       cta2: "Contattaci"
     },
     about: {
       subtitle: "Chi Siamo",
-      title: "DISTRIBUTORE E SERVIZIO UFFICIALE",
-      title2: "ESPERTI IN",
-      highlight: "NAUTICA",
-      description1: "Mextwave Marine è un'azienda leader nel settore nautico, dedicata a fornire prodotti e servizi della massima qualità per tutti i tipi di imbarcazioni.",
-      description2: "Il nostro team di professionisti ha una vasta esperienza nel settore, garantendo soluzioni efficaci e un servizio personalizzato per ogni cliente.",
+      title: "DISTRIBUTORE AUTORIZZATO E CENTRO ASSISTENZA",
+      title2: "SPECIALISTI IN",
+      highlight: "IMPIANTISTICA NAUTICA",
+      description1: "NextWave Marine è un'azienda leader nel settore della nautica da diporto, dedicata a fornire prodotti e servizi di prima qualità per yacht e imbarcazioni.",
+      description2: "Il nostro team di tecnici nautici esperti garantisce soluzioni su misura e assistenza professionale per ogni armatore.",
       stats: {
-        years: "Anni di Esperienza",
-        projects: "Progetti Completati",
-        clients: "Clienti Soddisfatti",
-        brands: "Marchi Partner"
+        years: "Anni in Mare",
+        projects: "Imbarcazioni Allestite",
+        clients: "Armatori Soddisfatti",
+        brands: "Marchi Premium"
       }
     },
     services: {
       subtitle: "Servizi",
       title: "I NOSTRI",
       highlight: "SERVIZI",
-      description: "Offriamo soluzioni complete per la tua barca.",
+      description: "Soluzioni complete per la tua imbarcazione.",
       items: [
-        { title: "Vendita Barche", description: "Ampio catalogo di barche nuove e usate delle migliori marche." },
-        { title: "Manutenzione Nautica", description: "Servizio tecnico specializzato per la manutenzione e riparazione della tua barca." },
-        { title: "Accessori e Ricambi", description: "Tutto ciò di cui hai bisogno: cime, parabordi, ancore, vernici e altro." },
-        { title: "Elettronica Marina", description: "Apparecchiature di navigazione, ecoscandagli, GPS, radar e sistemi di comunicazione." },
-        { title: "Equipaggiamento di Sicurezza", description: "Giubbotti, zattere, razzi e tutte le attrezzature omologate." },
-        { title: "Rimessaggio e Cantiere", description: "Servizi di deposito, rimessaggio invernale e preparazione stagionale." }
+        { title: "Vendita Imbarcazioni", description: "Ampia selezione di yacht e motoscafi nuovi e usati dei migliori cantieri." },
+        { title: "Impiantistica Nautica", description: "Servizio tecnico specializzato per carene, motoristica e refit completi." },
+        { title: "Accessori & Ricambi", description: "Forniture complete: cime d'ormeggio, parabordi, ancore, antivegetativa e ferramenta nautica." },
+        { title: "Elettronica di Navigazione", description: "Chartplotter, display multifunzione, sistemi radar, AIS e apparati radio VHF." },
+        { title: "Dotazioni di Sicurezza", description: "Giubbotti SOLAS, zattere autogonfiabili, EPIRB, segnali di soccorso e sistemi MOB." },
+        { title: "Rimessaggio & Cantiere", description: "Alaggio, rimessaggio invernale, manutenzione carena e commissioning stagionale." }
       ],
-      more: "Maggiori informazioni"
+      more: "Scopri di più"
     },
     brands: {
       subtitle: "Marchi",
-      title: "LAVORIAMO CON I",
-      highlight: "MIGLIORI MARCHI",
-      description: "Distribuiamo prodotti dei marchi più riconosciuti nel settore nautico."
+      title: "PARTNER DEI",
+      highlight: "MIGLIORI MARCHI NAUTICI",
+      description: "Distributore autorizzato dei marchi più prestigiosi nel settore degli accessori nautici."
     },
     works: {
-      subtitle: "Lavori",
-      title: "I NOSTRI",
-      highlight: "PROGETTI",
-      description: "Alcuni dei lavori che abbiamo realizzato per i nostri clienti.",
-      empty: "Nessun lavoro pubblicato ancora",
-      addWork: "Aggiungi Lavoro",
-      viewAll: "Vedi tutti i lavori",
+      subtitle: "Progetti",
+      title: "LE NOSTRE",
+      highlight: "INSTALLAZIONI",
+      description: "Una selezione dei progetti realizzati per i nostri clienti.",
+      empty: "Nessun progetto pubblicato ancora",
+      addWork: "Aggiungi Progetto",
+      viewAll: "Vedi tutti i progetti",
       login: "Accedi",
       logout: "Esci",
       delete: "Elimina",
       edit: "Modifica"
     },
     contact: {
-      subtitle: "Contatto",
-      title: "HAI UN PROGETTO",
-      highlight: "IN MENTE",
-      description: "Contattaci e ti consiglieremo senza impegno.",
+      subtitle: "Contatti",
+      title: "STAI PIANIFICANDO IL TUO PROSSIMO",
+      highlight: "REFIT",
+      description: "Contattaci per una consulenza senza impegno sul tuo progetto nautico.",
       form: {
         name: "Nome completo",
         email: "Email",
