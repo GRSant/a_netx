@@ -2810,11 +2810,11 @@ const Footer = () => {
             href="https://www.pxs.es" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="text-orange-500 hover:text-orange-400 transition-colors font-semibold text-sm"
+            className="text-orange-500 hover:text-orange-400 transition-colors font-medium text-xs"
           >
             PXS Comunicación
           </a>
-          <p className="text-blue-200 text-sm mt-4">© {currentYear} NextWave Marine. {t.footer.rights}</p>
+          <p className="text-blue-200 text-xs mt-3">© {currentYear} NextWave Marine. {t.footer.rights}</p>
         </div>
       </div>
     </footer>
