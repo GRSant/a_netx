@@ -121,7 +121,7 @@ const translations = {
       }
     },
     footer: {
-      description: "Tu socio de confianza en productos y servicios náuticos desde 1992.",
+      description: "Tu socio de confianza en productos y servicios náuticos.",
       slogan: "Tu pasión por el mar, nuestra especialidad.",
       services: "Servicios",
       company: "Compañía",
@@ -2618,7 +2618,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">Email</p>
-                  <a href="mailto:info@mextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399]">info@mextwave-marine.com</a>
+                  <a href="mailto:info@nextwavemarine.com" className="font-semibold text-gray-900 hover:text-[#003399]">info@nextwavemarine.com</a>
                 </div>
               </div>
 
@@ -2767,14 +2767,39 @@ const Footer = () => {
                 <a href="tel:+34600956792" className="text-blue-200 hover:text-white">+34 600 95 67 92</a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail size={18} className="text-[#15BABD]" />
-                <a href="mailto:info@mextwave-marine.com" className="text-blue-200 hover:text-white">info@mextwave-marine.com</a>
-              </li>
-              <li className="flex items-center gap-3">
                 <MapPin size={18} className="text-[#15BABD]" />
                 <span className="text-blue-200">Puerto de Mallorca</span>
               </li>
             </ul>
+            
+            {/* Team contacts */}
+            <div className="mt-6 space-y-4">
+              <div>
+                <p className="text-white font-semibold text-sm">Jaime Capell</p>
+                <a href="mailto:jaime@nextwavemarine.com" className="text-blue-200 hover:text-white text-sm">jaime@nextwavemarine.com</a>
+                <div className="flex gap-1 mt-1">
+                  <span title="Español">🇪🇸</span>
+                  <span title="English">🇬🇧</span>
+                </div>
+              </div>
+              <div>
+                <p className="text-white font-semibold text-sm">Miriam Cirella</p>
+                <a href="mailto:miriam@nextwavemarine.com" className="text-blue-200 hover:text-white text-sm">miriam@nextwavemarine.com</a>
+                <div className="flex gap-1 mt-1">
+                  <span title="Italiano">🇮🇹</span>
+                  <span title="Español">🇪🇸</span>
+                  <span title="English">🇬🇧</span>
+                </div>
+              </div>
+              <div>
+                <p className="text-white font-semibold text-sm">Markus Ruesseler</p>
+                <a href="mailto:info@nextwavemarine.com" className="text-blue-200 hover:text-white text-sm">info@nextwavemarine.com</a>
+                <div className="flex gap-1 mt-1">
+                  <span title="Deutsch">🇩🇪</span>
+                  <span title="Español">🇪🇸</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -3546,7 +3571,7 @@ const PruebaMarPage = () => {
                   className="h-16"
                 />
               </div>
-              <p className="text-blue-200 mb-4">Tu socio de confianza en productos y servicios náuticos desde 1992.</p>
+              <p className="text-blue-200 mb-4">Tu socio de confianza en productos y servicios náuticos.</p>
               <p className="text-[#15BABD] font-medium italic">Tu pasión por el mar, nuestra especialidad.</p>
             </div>
 
@@ -3590,7 +3615,7 @@ const PruebaMarPage = () => {
                 </li>
                 <li className="flex items-center gap-3">
                   <Mail size={18} className="text-[#15BABD]" />
-                  <a href="mailto:info@mextwave-marine.com" className="text-blue-200 hover:text-white">info@mextwave-marine.com</a>
+                  <a href="mailto:info@nextwavemarine.com" className="text-blue-200 hover:text-white">info@nextwavemarine.com</a>
                 </li>
                 <li className="flex items-center gap-3">
                   <MapPin size={18} className="text-[#15BABD]" />
@@ -3631,7 +3656,7 @@ const AvisoLegalPage = () => (
     <ul className="list-disc pl-6 text-gray-600 mb-4">
       <li>Dirección: Puerto de Mallorca, Baleares, España</li>
       <li>Teléfono: +34 600 95 67 92</li>
-      <li>Email: info@mextwave-marine.com</li>
+      <li>Email: info@nextwavemarine.com</li>
     </ul>
     <h2 className="text-xl font-bold mt-8 mb-4">2. Propiedad Intelectual</h2>
     <p className="text-gray-600 mb-4">
