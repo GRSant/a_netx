@@ -2618,7 +2618,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">Email</p>
-                  <a href="mailto:info@nextwavemarine.com" className="font-semibold text-gray-900 hover:text-[#003399]">info@nextwavemarine.com</a>
+                  <a href="mailto:info@nextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399]">info@nextwave-marine.com</a>
                 </div>
               </div>
 
@@ -2776,7 +2776,7 @@ const Footer = () => {
             <div className="mt-6 space-y-4">
               <div>
                 <p className="text-white font-semibold text-sm">Jaime Capell</p>
-                <a href="mailto:jaime@nextwavemarine.com" className="text-blue-200 hover:text-white text-sm">jaime@nextwavemarine.com</a>
+                <a href="mailto:jaime@nextwave-marine.com" className="text-blue-200 hover:text-white text-sm">jaime@nextwave-marine.com</a>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
                   <img src="https://flagcdn.com/w20/gb.png" alt="English" className="h-4" />
@@ -2784,7 +2784,7 @@ const Footer = () => {
               </div>
               <div>
                 <p className="text-white font-semibold text-sm">Miriam Cirella</p>
-                <a href="mailto:miriam@nextwavemarine.com" className="text-blue-200 hover:text-white text-sm">miriam@nextwavemarine.com</a>
+                <a href="mailto:miriam@nextwave-marine.com" className="text-blue-200 hover:text-white text-sm">miriam@nextwave-marine.com</a>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/it.png" alt="Italiano" className="h-4" />
                   <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
@@ -2793,7 +2793,7 @@ const Footer = () => {
               </div>
               <div>
                 <p className="text-white font-semibold text-sm">Markus Ruesseler</p>
-                <a href="mailto:info@nextwavemarine.com" className="text-blue-200 hover:text-white text-sm">info@nextwavemarine.com</a>
+                <a href="mailto:info@nextwave-marine.com" className="text-blue-200 hover:text-white text-sm">info@nextwave-marine.com</a>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/de.png" alt="Deutsch" className="h-4" />
                   <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
@@ -3615,7 +3615,7 @@ const PruebaMarPage = () => {
                 </li>
                 <li className="flex items-center gap-3">
                   <Mail size={18} className="text-[#15BABD]" />
-                  <a href="mailto:info@nextwavemarine.com" className="text-blue-200 hover:text-white">info@nextwavemarine.com</a>
+                  <a href="mailto:info@nextwave-marine.com" className="text-blue-200 hover:text-white">info@nextwave-marine.com</a>
                 </li>
                 <li className="flex items-center gap-3">
                   <MapPin size={18} className="text-[#15BABD]" />
@@ -3656,7 +3656,7 @@ const AvisoLegalPage = () => (
     <ul className="list-disc pl-6 text-gray-600 mb-4">
       <li>Dirección: Puerto de Mallorca, Baleares, España</li>
       <li>Teléfono: +34 600 95 67 92</li>
-      <li>Email: info@nextwavemarine.com</li>
+      <li>Email: info@nextwave-marine.com</li>
     </ul>
     <h2 className="text-xl font-bold mt-8 mb-4">2. Propiedad Intelectual</h2>
     <p className="text-gray-600 mb-4">
