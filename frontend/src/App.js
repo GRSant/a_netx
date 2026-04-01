@@ -1219,7 +1219,7 @@ const HeroSection = () => {
           transformOrigin: 'center',
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#001a4d]/95 via-[#002266]/85 to-[#003399]/60" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#001a4d]/80 via-[#002266]/60 to-[#003399]/40" />
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-32">
         <div className="max-w-2xl">
           <p className="text-[#15BABD] font-semibold uppercase tracking-wider text-sm mb-4">{t.hero.subtitle}</p>
