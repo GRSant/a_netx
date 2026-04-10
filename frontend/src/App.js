@@ -4038,7 +4038,7 @@ const DockmatePage = () => {
           </h1>
           <p className="text-white/90 text-sm md:text-base mb-4">Control remoto de maniobras</p>
           <a 
-            href="https://www.dockmate.com" 
+            href="https://dockmate.eu/" 
             target="_blank" 
             rel="noopener noreferrer"
             className="px-6 py-2 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-colors duration-300"
