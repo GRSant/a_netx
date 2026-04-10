@@ -1304,9 +1304,24 @@ const AnimatedCounter = ({ end, duration = 2000, prefix = '', suffix = '' }) => 
 
 const AboutSection = () => {
   const { t } = useLanguage();
+  const [dockmateVideoOpen, setDockmateVideoOpen] = useState(false);
+  const [seekeeperVideoOpen, setSeekeeperVideoOpen] = useState(false);
 
   return (
     <section id="about" className="py-24 bg-white">
+      {/* Video Modals */}
+      <VideoModal 
+        isOpen={dockmateVideoOpen} 
+        onClose={() => setDockmateVideoOpen(false)}
+        videoUrl="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/gh0eom57_docmare.mp4"
+        title="Dockmate"
+      />
+      <VideoModal 
+        isOpen={seekeeperVideoOpen} 
+        onClose={() => setSeekeeperVideoOpen(false)}
+        videoUrl="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/gh0eom57_docmare.mp4"
+        title="Seakeeper"
+      />
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
@@ -1324,7 +1339,10 @@ const AboutSection = () => {
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Dockmate video thumbnail with overlay */}
-                <a href="https://vimeo.com/1181867761" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                <button 
+                  onClick={() => setDockmateVideoOpen(true)}
+                  className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group cursor-pointer"
+                >
                   <img 
                     src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/ke1eyl1v_foto%20dockmate.jpg" 
                     alt="Dockmate Video" 
@@ -1339,7 +1357,7 @@ const AboutSection = () => {
                       </svg>
                     </span>
                   </div>
-                </a>
+                </button>
                 <Link to="/dockmate" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
                   {t.homepage.products}
                 </Link>
@@ -1351,7 +1369,10 @@ const AboutSection = () => {
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ysagt9e_logo%20seakeeper.png" alt="Seakeeper" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Seakeeper video thumbnail with overlay */}
-                <a href="https://vimeo.com/1181867707" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                <button 
+                  onClick={() => setSeekeeperVideoOpen(true)}
+                  className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group cursor-pointer"
+                >
                   <img 
                     src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/6ekozjao_foto%20seakeeper.jpg" 
                     alt="Seakeeper Video" 
@@ -1366,7 +1387,7 @@ const AboutSection = () => {
                       </svg>
                     </span>
                   </div>
-                </a>
+                </button>
                 <Link to="/seakeeper" className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300">
                   {t.homepage.products}
                 </Link>
@@ -1499,6 +1520,40 @@ const TeamMemberPhoto = ({ src, name }) => {
   );
 };
 
+// Video Modal Component
+const VideoModal = ({ isOpen, onClose, videoUrl, title }) => {
+  if (!isOpen) return null;
+  
+  return (
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+      onClick={onClose}
+    >
+      <button 
+        onClick={onClose}
+        className="absolute top-4 right-4 text-white hover:text-gray-300 z-50"
+      >
+        <X size={32} />
+      </button>
+      <div 
+        className="relative w-full max-w-4xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <video 
+          controls 
+          autoPlay 
+          className="w-full h-auto max-h-[80vh] rounded-lg"
+          playsInline
+        >
+          <source src={videoUrl} type="video/mp4" />
+          Tu navegador no soporta el video.
+        </video>
+        {title && <p className="text-white text-center mt-4 text-lg">{title}</p>}
+      </div>
+    </div>
+  );
+};
+
 // Quienes Somos Section (replaces old Services cards)
 const QuienesSomosSection = () => {
   const { t } = useLanguage();
@@ -1579,7 +1634,7 @@ const QuienesSomosSection = () => {
 };
 
 // Brands Section
-const BrandsSection = () => {
+const BrandsSection = ({ setDockmateVideoOpen, setSeekeeperVideoOpen }) => {
   const { t } = useLanguage();
   
   const brands = [
