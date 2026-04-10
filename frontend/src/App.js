@@ -3815,7 +3815,7 @@ const SeakeeperPage = () => {
           </h1>
           <p className="text-white/90 text-sm md:text-base mb-4">Estabilizador giroscópico</p>
           <a 
-            href="https://www.seakeeper.com" 
+            href="https://www.seakeeper.com/products/" 
             target="_blank" 
             rel="noopener noreferrer"
             className="px-6 py-2 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-colors duration-300"
