@@ -1324,7 +1324,7 @@ const AboutSection = () => {
                   <img src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/1tyq48cm_logo%20dogmate.png" alt="Dockmate" className="max-h-20 md:max-h-28 max-w-full object-contain" />
                 </div>
                 {/* Dockmate video thumbnail with overlay */}
-                <a href="https://www.youtube.com/watch?v=e1Hc7lXuCDk" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
+                <a href="https://vimeo.com/1181867761" target="_blank" rel="noopener noreferrer" className="block w-full h-56 md:h-72 rounded-2xl overflow-hidden mb-4 relative group">
                   <img 
                     src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/ke1eyl1v_foto%20dockmate.jpg" 
                     alt="Dockmate Video" 
@@ -4059,7 +4059,7 @@ const DockmatePage = () => {
 
         {/* Video thumbnail */}
         <a 
-          href="https://www.youtube.com/watch?v=e1Hc7lXuCDk" 
+          href="https://vimeo.com/1181867761" 
           target="_blank" 
           rel="noopener noreferrer" 
           className="block w-full h-64 md:h-80 rounded-2xl overflow-hidden mb-12 relative group"
