@@ -32,7 +32,8 @@ import {
   Users,
   Briefcase,
   Award,
-  Home
+  Home,
+  Download
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -3881,6 +3882,125 @@ const SeakeeperPage = () => {
   );
 };
 
+// VCard Page for Jaime
+const JaimeVCardPage = () => {
+  const downloadVCard = () => {
+    const vCardData = `BEGIN:VCARD
+VERSION:3.0
+N:Capell;Jaime;;;
+FN:Jaime Capell
+ORG:NextWave Marine
+TITLE:Sales & Project Manager
+TEL;TYPE=CELL:+34 600 95 67 92
+EMAIL:jaime@nextwave-marine.com
+ADR;TYPE=WORK:;;Mallorca;Islas Baleares;;España
+URL:https://www.nextwave-marine.com
+NOTE:NextWave Marine - Tu pasión por el mar, nuestra especialidad
+END:VCARD`;
+
+    const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'Jaime_Capell_NextWave_Marine.vcf');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-[#003399] to-[#001a4d] flex flex-col items-center justify-center p-6">
+      {/* Logo */}
+      <div className="mb-8">
+        <img 
+          src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/wcfmu6xt_yate%20.jpg" 
+          alt="NextWave Marine"
+          className="h-16 md:h-20"
+          style={{ display: 'none' }}
+        />
+        <div className="flex items-center gap-2">
+          <div className="relative">
+            <span className="text-2xl md:text-3xl font-bold text-white tracking-wider" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              NEXT<span className="text-[#15BABD]">WAVE</span>
+            </span>
+            <div className="absolute -top-1 -right-6 w-8 h-4">
+              <svg viewBox="0 0 40 20" fill="none" className="w-full h-full">
+                <path d="M0 15 Q10 5 20 15 Q30 25 40 15" stroke="#15BABD" strokeWidth="3" fill="none"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <p className="text-white/60 text-xs tracking-[0.3em] mt-1 text-center">MARINE</p>
+      </div>
+
+      {/* Card */}
+      <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full">
+        {/* Profile */}
+        <div className="text-center mb-6">
+          <div className="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-[#15BABD]">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/9mmia5cc_jaime.jpg" 
+              alt="Jaime Capell"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <h1 className="text-2xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            Jaime Capell
+          </h1>
+          <p className="text-[#15BABD] font-medium">Sales & Project Manager</p>
+        </div>
+
+        {/* Contact Info */}
+        <div className="space-y-4 mb-8">
+          <div className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
+            <div className="w-10 h-10 bg-[#003399]/10 rounded-full flex items-center justify-center">
+              <MapPin className="text-[#003399]" size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500">Dirección</p>
+              <p className="text-gray-800 font-medium text-sm">Mallorca, Islas Baleares, España</p>
+            </div>
+          </div>
+
+          <a href="tel:+34600956792" className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg hover:bg-[#003399]/5 transition-colors">
+            <div className="w-10 h-10 bg-[#003399]/10 rounded-full flex items-center justify-center">
+              <Phone className="text-[#003399]" size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500">Teléfono</p>
+              <p className="text-gray-800 font-medium text-sm">+34 600 95 67 92</p>
+            </div>
+          </a>
+
+          <a href="mailto:jaime@nextwave-marine.com" className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg hover:bg-[#003399]/5 transition-colors">
+            <div className="w-10 h-10 bg-[#003399]/10 rounded-full flex items-center justify-center">
+              <Mail className="text-[#003399]" size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500">Email</p>
+              <p className="text-gray-800 font-medium text-sm">jaime@nextwave-marine.com</p>
+            </div>
+          </a>
+        </div>
+
+        {/* Save Button */}
+        <button
+          onClick={downloadVCard}
+          className="w-full py-4 bg-[#003399] text-white font-bold rounded-xl hover:bg-[#002266] transition-colors flex items-center justify-center gap-2"
+          style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.1em' }}
+        >
+          <Download size={20} />
+          GUARDAR CONTACTO
+        </button>
+      </div>
+
+      {/* Footer */}
+      <p className="text-white/40 text-xs mt-8">nextwave-marine.com</p>
+    </div>
+  );
+};
+
 // Dockmate Products Page
 const DockmatePage = () => {
   const { t } = useLanguage();
@@ -4070,6 +4190,7 @@ function App() {
                 <Route path="/otros-servicios" element={<OtrosServiciosPage />} />
                 <Route path="/seakeeper" element={<SeakeeperPage />} />
                 <Route path="/dockmate" element={<DockmatePage />} />
+                <Route path="/jaime" element={<JaimeVCardPage />} />
               </Routes>
               <CookieBanner />
               <AvisoLegalModal />
