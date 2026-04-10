@@ -1319,7 +1319,7 @@ const AboutSection = () => {
       <VideoModal 
         isOpen={seekeeperVideoOpen} 
         onClose={() => setSeekeeperVideoOpen(false)}
-        videoUrl="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/gh0eom57_docmare.mp4"
+        videoUrl="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/744tip44_seakeeper%20%281%29.mp4"
         title="Seakeeper"
       />
       <div className="max-w-7xl mx-auto px-6 md:px-12">
