@@ -3898,9 +3898,9 @@ ORG:NextWave Marine
 TITLE:Sales & Project Manager
 TEL;TYPE=CELL:+34 600 95 67 92
 EMAIL:jaime@nextwave-marine.com
-ADR;TYPE=WORK:;;Mallorca;Islas Baleares;;España
+ADR;TYPE=WORK:;;Mallorca;Balearic Islands;;Spain
 URL:https://www.nextwave-marine.com
-NOTE:NextWave Marine - Tu pasión por el mar, nuestra especialidad
+NOTE:NextWave Marine - Your passion for the sea, our expertise
 END:VCARD`;
 
     const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8' });
