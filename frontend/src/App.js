@@ -444,9 +444,9 @@ const translations = {
       member2Name: "Miriam Cirella",
       member2Role: "Coordinator & Administration",
       member2Bio: "Miriam has been sailing for many years and for several years now has been dedicated to the nautical world professionally, where she has discovered a passion that continues to grow. What started as an opportunity has become a vocation she lives with enthusiasm every day. With a degree in Economics, she combines her affinity for numbers with great organizational and planning skills. She likes to have everything under control and find the perfect balance in every detail. In day-to-day operations, she's the one who makes everything flow: schedules, timing, and coordination. Like a true Seakeeper, she brings stability to the team and ensures everything runs like a Swiss watch. Her goal is clear: take care of every detail and ensure an impeccable experience and maximum customer satisfaction.",
-      member3Name: "Miguel Fernández",
-      member3Role: "Technical Director",
-      member3Bio: "Naval engineer with official Seakeeper and Dockmate certifications, Miguel leads our technical team. His experience in complex installations and problem-solving makes him a reference in the sector."
+      member3Name: "Markus Ruesseler",
+      member3Role: "Technical Manager",
+      member3Bio: "Specialist in High-End Marine Systems. With years of experience in the marine sector, Markus Ruesseler is a highly qualified technician specialized in the installation and maintenance of advanced systems for vessels. His work focuses primarily on high-performance solutions such as Seakeeper gyroscopic stabilizers, Dockmate wireless controls and Opacmare premium equipment. Passion for boating and technical precision define each of his projects. Markus stands out for delivering clean, safe and perfectly integrated installations, always tailored to the specific requirements of each client and vessel. He holds the Seakeeper Master title, the most advanced certification that validates his deep knowledge and experience in one of the most innovative systems in the sector."
     },
     homepage: {
       watchVideo: "Watch video",
@@ -670,9 +670,9 @@ const translations = {
       member2Name: "Miriam Cirella",
       member2Role: "Koordinatorin & Verwaltung",
       member2Bio: "Miriam segelt seit vielen Jahren und widmet sich seit einigen Jahren beruflich der nautischen Welt, wo sie eine Leidenschaft entdeckt hat, die nicht aufhört zu wachsen. Was als Gelegenheit begann, ist zu einer Berufung geworden, die sie jeden Tag mit Begeisterung lebt. Mit einem Abschluss in Wirtschaftswissenschaften verbindet sie ihre Affinität zu Zahlen mit großartigen Organisations- und Planungsfähigkeiten. Sie hat gerne alles unter Kontrolle und findet die perfekte Balance in jedem Detail. Im Alltag ist sie diejenige, die alles zum Laufen bringt: Termine, Zeiten und Koordination. Wie ein echter Seakeeper bringt sie Stabilität ins Team und sorgt dafür, dass alles wie ein Schweizer Uhrwerk läuft. Ihr Ziel ist klar: auf jedes Detail achten und ein einwandfreies Erlebnis sowie maximale Kundenzufriedenheit gewährleisten.",
-      member3Name: "Miguel Fernández",
+      member3Name: "Markus Ruesseler",
       member3Role: "Technischer Leiter",
-      member3Bio: "Schiffsingenieur mit offiziellen Seakeeper- und Dockmate-Zertifizierungen, Miguel leitet unser technisches Team. Seine Erfahrung in komplexen Installationen und Problemlösung macht ihn zu einer Referenz in der Branche."
+      member3Bio: "Spezialist für hochwertige Yachtsysteme. Mit jahrelanger Erfahrung im Yachtsektor ist Markus Ruesseler ein hochqualifizierter Techniker, spezialisiert auf Installation und Wartung fortschrittlicher Systeme für Yachten. Seine Arbeit konzentriert sich hauptsächlich auf Hochleistungslösungen wie Seakeeper Kreiselstabilisatoren, Dockmate Funkfernsteuerungen und Opacmare Premium-Ausrüstung. Leidenschaft für Bootfahren und technische Präzision definieren jedes seiner Projekte. Markus zeichnet sich durch saubere, sichere und perfekt integrierte Installationen aus, immer auf die spezifischen Anforderungen jedes Kunden und jeder Yacht zugeschnitten. Er trägt den Titel Seakeeper Master, die fortschrittlichste Zertifizierung, die sein tiefes Wissen und seine Erfahrung in einem der innovativsten Systeme der Branche bestätigt."
     },
     homepage: {
       watchVideo: "Video ansehen",
@@ -896,9 +896,9 @@ const translations = {
       member2Name: "Miriam Cirella",
       member2Role: "Coordinatrice e Amministrazione",
       member2Bio: "Miriam naviga da molti anni e da alcuni anni si dedica al mondo nautico a livello professionale, dove ha scoperto una passione che non smette di crescere. Quello che è iniziato come un'opportunità è diventato una vocazione che vive con entusiasmo ogni giorno. Laureata in Economia, combina la sua affinità per i numeri con grandi capacità organizzative e di pianificazione. Le piace avere tutto sotto controllo e trovare l'equilibrio perfetto in ogni dettaglio. Nel quotidiano, è lei che fa fluire tutto: agenda, tempi e coordinamento. Come un autentico Seakeeper, apporta stabilità al team e garantisce che tutto funzioni come un orologio svizzero. Il suo obiettivo è chiaro: curare ogni dettaglio e assicurare un'esperienza impeccabile e la massima soddisfazione dei nostri clienti.",
-      member3Name: "Miguel Fernández",
-      member3Role: "Direttore Tecnico",
-      member3Bio: "Ingegnere navale con certificazioni ufficiali Seakeeper e Dockmate, Miguel dirige il nostro team tecnico. La sua esperienza in installazioni complesse e risoluzione di problemi lo rende un punto di riferimento nel settore."
+      member3Name: "Markus Ruesseler",
+      member3Role: "Responsabile Tecnico",
+      member3Bio: "Specialista in Sistemi Nautici di Alta Gamma. Con anni di esperienza nel settore nautico, Markus Ruesseler è un tecnico altamente qualificato specializzato nell'installazione e manutenzione di sistemi avanzati per imbarcazioni. Il suo lavoro si concentra principalmente su soluzioni ad alte prestazioni come stabilizzatori giroscopici Seakeeper, telecomandi wireless Dockmate e attrezzature premium Opacmare. La passione per la nautica e la precisione tecnica definiscono ogni suo progetto. Markus si distingue per installazioni pulite, sicure e perfettamente integrate, sempre adattate alle esigenze specifiche di ogni cliente e imbarcazione. Detiene il titolo di Maestro Seakeeper, la certificazione più avanzata che convalida la sua profonda conoscenza ed esperienza in uno dei sistemi più innovativi del settore."
     },
     homepage: {
       watchVideo: "Guarda video",
