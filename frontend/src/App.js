@@ -3917,11 +3917,11 @@ END:VCARD`;
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#003399] to-[#001a4d] flex flex-col items-center justify-center p-6">
       {/* Logo */}
-      <div className="mb-8 bg-black/80 p-4 rounded-xl">
+      <div className="mb-8">
         <img 
-          src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/f3f4f09z_Next_Wave_Marine_logo_final.png" 
+          src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/uwz2cpai_Next_Wave_Marine_con%20blanco_logo_final.png" 
           alt="NextWave Marine"
-          className="h-20 md:h-24"
+          className="h-24 md:h-28 rounded-xl"
         />
       </div>
 
