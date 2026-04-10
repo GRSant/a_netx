@@ -2911,8 +2911,13 @@ const WhatsAppButton = () => {
 const CookieBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
+    // Don't show on vCard pages
+    if (location.pathname === '/jaime' || location.pathname === '/miriam' || location.pathname === '/markus') {
+      return;
+    }
     const cookieConsent = localStorage.getItem('cookieConsent');
     if (!cookieConsent) {
       setTimeout(() => {
@@ -2920,7 +2925,7 @@ const CookieBanner = () => {
         setTimeout(() => setIsAnimating(true), 50);
       }, 1000);
     }
-  }, []);
+  }, [location.pathname]);
 
   const handleAccept = () => {
     localStorage.setItem('cookieConsent', 'accepted');
@@ -3912,26 +3917,12 @@ END:VCARD`;
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#003399] to-[#001a4d] flex flex-col items-center justify-center p-6">
       {/* Logo */}
-      <div className="mb-8">
+      <div className="mb-8 bg-black/80 p-4 rounded-xl">
         <img 
-          src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/wcfmu6xt_yate%20.jpg" 
+          src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/f3f4f09z_Next_Wave_Marine_logo_final.png" 
           alt="NextWave Marine"
-          className="h-16 md:h-20"
-          style={{ display: 'none' }}
+          className="h-20 md:h-24"
         />
-        <div className="flex items-center gap-2">
-          <div className="relative">
-            <span className="text-2xl md:text-3xl font-bold text-white tracking-wider" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              NEXT<span className="text-[#15BABD]">WAVE</span>
-            </span>
-            <div className="absolute -top-1 -right-6 w-8 h-4">
-              <svg viewBox="0 0 40 20" fill="none" className="w-full h-full">
-                <path d="M0 15 Q10 5 20 15 Q30 25 40 15" stroke="#15BABD" strokeWidth="3" fill="none"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <p className="text-white/60 text-xs tracking-[0.3em] mt-1 text-center">MARINE</p>
       </div>
 
       {/* Card */}
@@ -3958,8 +3949,8 @@ END:VCARD`;
               <MapPin className="text-[#003399]" size={20} />
             </div>
             <div>
-              <p className="text-xs text-gray-500">Dirección</p>
-              <p className="text-gray-800 font-medium text-sm">Mallorca, Islas Baleares, España</p>
+              <p className="text-xs text-gray-500">Location</p>
+              <p className="text-gray-800 font-medium text-sm">Mallorca, Balearic Islands, Spain</p>
             </div>
           </div>
 
@@ -3968,7 +3959,7 @@ END:VCARD`;
               <Phone className="text-[#003399]" size={20} />
             </div>
             <div>
-              <p className="text-xs text-gray-500">Teléfono</p>
+              <p className="text-xs text-gray-500">Phone</p>
               <p className="text-gray-800 font-medium text-sm">+34 600 95 67 92</p>
             </div>
           </a>
@@ -3991,7 +3982,7 @@ END:VCARD`;
           style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.1em' }}
         >
           <Download size={20} />
-          GUARDAR CONTACTO
+          SAVE CONTACT
         </button>
       </div>
 
