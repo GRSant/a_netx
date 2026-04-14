@@ -265,6 +265,21 @@ const translations = {
       logisticsTitle: "Logística",
       logisticsDesc: "Palma está perfectamente conectada con vuelos diarios desde España y Europa. Nos adaptamos a tu agenda y organizamos la prueba cualquier día, incluyendo fines de semana.",
       location: "Bahía de Palma de Mallorca"
+    },
+    seakeeperPage: {
+      subtitle: "Estabilizador giroscópico",
+      advantagesTitle: "VENTAJAS DE",
+      advantagesDesc: "Descubre por qué Seakeeper es la mejor inversión para tu embarcación",
+      requestSeaTrial: "Solicitar Prueba de Mar",
+      visitButton: "Visitar Seakeeper"
+    },
+    dockmatePage: {
+      subtitle: "Control remoto de maniobras",
+      advantagesTitle: "VENTAJAS DE",
+      visitButton: "Visitar Dockmate",
+      advantagesSubtitle: "Descubre por qué Dockmate revoluciona las maniobras de tu embarcación",
+      watchVideo: "Ver video",
+      contactButton: "Contactar"
     }
   },
   en: {
@@ -491,6 +506,43 @@ const translations = {
       logisticsTitle: "Logistics",
       logisticsDesc: "Palma is perfectly connected with daily flights from Spain and Europe. We adapt to your schedule and organize the trial any day, including weekends.",
       location: "Palma de Mallorca Bay"
+    },
+    seakeeperPage: {
+      subtitle: "Gyroscopic stabilizer",
+      advantagesTitle: "ADVANTAGES OF",
+      advantagesDesc: "Discover why Seakeeper is the best investment for your vessel",
+      requestSeaTrial: "Request Sea Trial",
+      visitButton: "Visit Seakeeper",
+      advantages: [
+        { title: "Anchoring freedom", desc: "No need to depend on protected coves; you can drop anchor wherever you like without waves ruining the moment." },
+        { title: "Goodbye seasickness", desc: "Eliminate the fear of guests prone to seasickness, allowing everyone to relax and enjoy the day." },
+        { title: "Total effectiveness", desc: "Unlike fins, it works 100% even when the boat is stationary or navigating at low speed." },
+        { title: "Unlimited navigation", desc: "Extend your days at sea; conditions that would have kept you in port are now perfectly navigable." },
+        { title: "Safe transfer", desc: "Facilitate access from the tender by preventing the main boat from swinging abruptly." },
+        { title: "Stable fishing platform", desc: "Essential for trolling or bottom fishing, allowing anglers to focus on the catch rather than keeping balance." },
+        { title: "Less physical fatigue", desc: "Avoid extreme tiredness caused by constant muscle effort to compensate for boat rolling." },
+        { title: "Safe loading maneuvers", desc: "Hoist or launch your jet ski or tender with total stability, reducing risk of bumps or accidents." },
+        { title: "Profitable investment", desc: "A boat with Seakeeper has a much higher resale value and sells much faster than one without." },
+        { title: "Comfort in port", desc: "Even when moored, it neutralizes the annoying roll caused by wakes from other boats or exposed ports." }
+      ]
+    },
+    dockmatePage: {
+      subtitle: "Wireless maneuvering control",
+      advantagesTitle: "ADVANTAGES OF",
+      visitButton: "Visit Dockmate",
+      advantagesSubtitle: "Discover why Dockmate is revolutionising vessel maneuvering",
+      watchVideo: "Watch video",
+      contactButton: "Get in touch",
+      advantages: [
+        { title: "Total control", desc: "Dock and undock your vessel from any point on the boat with the wireless remote control." },
+        { title: "Stress-free maneuvering", desc: "Eliminate the tension of port maneuvers, especially in tight spaces or windy conditions." },
+        { title: "Increased safety", desc: "Avoid bumps and scratches by being able to control the vessel with total precision from bow or stern." },
+        { title: "Solo navigation", desc: "Ideal for those who sail alone, without needing help when docking." },
+        { title: "Compatible with your boat", desc: "Adapts to most propulsion systems: outboards, inboards, stern drives and pod drives." },
+        { title: "Professional installation", desc: "Our certified technical team guarantees perfect integration with your vessel." },
+        { title: "Ease of use", desc: "Intuitive interface that allows you to control your boat with maximum precision from the first moment." },
+        { title: "Time saving", desc: "Significantly reduces the time needed for docking and undocking maneuvers." }
+      ]
     }
   },
   de: {
@@ -717,6 +769,43 @@ const translations = {
       logisticsTitle: "Logistik",
       logisticsDesc: "Palma ist perfekt mit täglichen Flügen aus Spanien und Europa verbunden. Wir passen uns Ihrem Zeitplan an und organisieren die Probefahrt an jedem Tag, auch am Wochenende.",
       location: "Bucht von Palma de Mallorca"
+    },
+    seakeeperPage: {
+      subtitle: "Kreiselstabilisator",
+      advantagesTitle: "VORTEILE VON",
+      advantagesDesc: "Entdecken Sie, warum Seakeeper die beste Investition für Ihre Yacht ist",
+      requestSeaTrial: "Probefahrt anfragen",
+      visitButton: "Seakeeper besuchen",
+      advantages: [
+        { title: "Ankerfreiheit", desc: "Keine Abhängigkeit von geschützten Buchten; ankern Sie wo es Ihnen gefällt, ohne dass Wellen den Moment verderben." },
+        { title: "Auf Wiedersehen Seekrankheit", desc: "Beseitigen Sie die Angst seekranker Gäste und lassen Sie alle entspannen und den Tag genießen." },
+        { title: "Totale Wirksamkeit", desc: "Im Gegensatz zu Flossen funktioniert es zu 100%, auch wenn das Boot steht oder bei niedriger Geschwindigkeit fährt." },
+        { title: "Grenzenlose Navigation", desc: "Erweitern Sie Ihre Seetage; Bedingungen, die Sie früher im Hafen gehalten hätten, sind jetzt perfekt befahrbar." },
+        { title: "Sicherer Überstieg", desc: "Erleichtern Sie den Zugang vom Beiboot, indem Sie verhindern, dass das Hauptboot abrupt schwankt." },
+        { title: "Stabile Angelplattform", desc: "Unerlässlich für Schleppangeln oder Grundfischen, damit sich die Angler auf den Fang konzentrieren können." },
+        { title: "Weniger körperliche Ermüdung", desc: "Vermeiden Sie extreme Müdigkeit durch ständige Muskelanspannung zum Ausgleich des Schaukelns." },
+        { title: "Sichere Lademanöver", desc: "Hieven oder lassen Sie Ihren Jetski oder Ihr Beiboot mit voller Stabilität zu Wasser." },
+        { title: "Rentable Investition", desc: "Eine Yacht mit Seakeeper hat einen viel höheren Wiederverkaufswert und verkauft sich schneller." },
+        { title: "Komfort im Hafen", desc: "Selbst am Steg neutralisiert es das lästige Schaukeln durch Bugwellen anderer Boote." }
+      ]
+    },
+    dockmatePage: {
+      subtitle: "Kabellose Manöversteuerung",
+      advantagesTitle: "VORTEILE VON",
+      visitButton: "Dockmate besuchen",
+      advantagesSubtitle: "Entdecken Sie, warum Dockmate das Manövrieren Ihrer Yacht revolutioniert",
+      watchVideo: "Video ansehen",
+      contactButton: "Kontakt aufnehmen",
+      advantages: [
+        { title: "Totale Kontrolle", desc: "Anlegen und Ablegen von jedem Punkt des Bootes mit der kabellosen Fernbedienung." },
+        { title: "Stressfreies Manövrieren", desc: "Beseitigen Sie die Anspannung bei Hafenmanövern, besonders bei beengten Verhältnissen oder Wind." },
+        { title: "Erhöhte Sicherheit", desc: "Vermeiden Sie Stöße und Kratzer durch präzise Kontrolle vom Bug oder Heck aus." },
+        { title: "Solo-Navigation", desc: "Ideal für Alleinsegler ohne Hilfe beim Anlegen." },
+        { title: "Kompatibel mit Ihrer Yacht", desc: "Passt zu den meisten Antriebssystemen: Außenborder, Innenborder, Z-Antriebe und Pod-Antriebe." },
+        { title: "Professionelle Installation", desc: "Unser zertifiziertes Technikteam garantiert perfekte Integration mit Ihrer Yacht." },
+        { title: "Einfache Bedienung", desc: "Intuitive Oberfläche für maximale Präzision von der ersten Sekunde an." },
+        { title: "Zeitersparnis", desc: "Reduziert die Zeit für An- und Ablegemanöver erheblich." }
+      ]
     }
   },
   it: {
@@ -943,6 +1032,43 @@ const translations = {
       logisticsTitle: "Logistica",
       logisticsDesc: "Palma è perfettamente collegata con voli giornalieri dalla Spagna e dall'Europa. Ci adattiamo alla tua agenda e organizziamo la prova qualsiasi giorno, compresi i fine settimana.",
       location: "Baia di Palma di Maiorca"
+    },
+    seakeeperPage: {
+      subtitle: "Stabilizzatore giroscopico",
+      advantagesTitle: "VANTAGGI DI",
+      advantagesDesc: "Scopri perché Seakeeper è il miglior investimento per la tua imbarcazione",
+      requestSeaTrial: "Richiedi Prova in Mare",
+      visitButton: "Visita Seakeeper",
+      advantages: [
+        { title: "Libertà di ancoraggio", desc: "Non dipendi da cale protette; puoi gettare l'ancora dove preferisci senza che le onde rovinino il momento." },
+        { title: "Addio mal di mare", desc: "Elimina la paura degli ospiti soggetti al mal di mare, permettendo a tutti di rilassarsi e godersi la giornata." },
+        { title: "Efficacia totale", desc: "A differenza delle pinne, funziona al 100% anche quando la barca è ferma o naviga a bassa velocità." },
+        { title: "Navigazione senza limiti", desc: "Estendi i tuoi giorni in mare; condizioni che prima ti avrebbero tenuto in porto ora sono perfettamente navigabili." },
+        { title: "Trasbordo sicuro", desc: "Facilita l'accesso dal tender evitando che l'imbarcazione principale oscilli bruscamente." },
+        { title: "Piattaforma di pesca stabile", desc: "Fondamentale per la traina o la pesca di fondo, permettendo ai pescatori di concentrarsi sulla cattura." },
+        { title: "Meno fatica fisica", desc: "Evita la stanchezza estrema prodotta dallo sforzo costante dei muscoli per compensare il rollio." },
+        { title: "Manovre di carico sicure", desc: "Issa o vara la tua moto d'acqua o tender con totale stabilità, riducendo rischi di urti o incidenti." },
+        { title: "Investimento redditizio", desc: "Un'imbarcazione con Seakeeper ha un valore di rivendita molto più alto e si vende molto più velocemente." },
+        { title: "Comfort in porto", desc: "Anche ormeggiato, neutralizza il fastidioso rollio provocato dalle scie di altre barche o porti esposti." }
+      ]
+    },
+    dockmatePage: {
+      subtitle: "Telecomando per manovre",
+      advantagesTitle: "VANTAGGI DI",
+      visitButton: "Visita Dockmate",
+      advantagesSubtitle: "Scopri perché Dockmate rivoluziona le manovre della tua imbarcazione",
+      watchVideo: "Guarda il video",
+      contactButton: "Contattaci",
+      advantages: [
+        { title: "Controllo totale", desc: "Ormeggia e disormeggia la tua imbarcazione da qualsiasi punto della barca con il telecomando wireless." },
+        { title: "Manovre senza stress", desc: "Elimina la tensione delle manovre in porto, specialmente in spazi ristretti o con vento." },
+        { title: "Sicurezza aumentata", desc: "Evita urti e graffi potendo controllare l'imbarcazione con totale precisione da prua o poppa." },
+        { title: "Navigazione in solitario", desc: "Ideale per chi naviga da solo, senza bisogno di aiuto negli ormeggi." },
+        { title: "Compatibile con la tua barca", desc: "Si adatta alla maggior parte dei sistemi di propulsione: fuoribordo, entrobordo, piede poppiero e pod drive." },
+        { title: "Installazione professionale", desc: "Il nostro team tecnico certificato garantisce un'integrazione perfetta con la tua imbarcazione." },
+        { title: "Facilità d'uso", desc: "Interfaccia intuitiva che permette di controllare la tua barca con massima precisione dal primo momento." },
+        { title: "Risparmio di tempo", desc: "Riduce significativamente il tempo necessario per le manovre di ormeggio e disormeggio." }
+      ]
     }
   }
 };
@@ -3345,25 +3471,7 @@ const TeamPage = () => {
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      {/* Header */}
-      <header className="bg-white shadow-sm py-4 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <Link to="/">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png" 
-              alt="Nextwave Marine" 
-              className="h-12 object-contain"
-            />
-          </Link>
-          <Link 
-            to="/" 
-            className="text-[#003399] hover:text-[#15BABD] font-medium flex items-center gap-2"
-          >
-            <Home size={20} />
-            {t.teamPage?.backHome || "Volver al inicio"}
-          </Link>
-        </div>
-      </header>
+      <InternalPageHeader />
 
       {/* Main Content */}
       <main className="flex-grow bg-gray-50 py-16">
@@ -3422,6 +3530,69 @@ const TeamPage = () => {
 };
 
 // Otros Servicios Page (placeholder)
+// Internal Page Header with Language Selector
+const InternalPageHeader = () => {
+  const { t, language, setLanguage } = useLanguage();
+  const [langOpen, setLangOpen] = useState(false);
+  
+  const languages = [
+    { code: 'es', name: 'Español', flag: 'https://flagcdn.com/w20/es.png' },
+    { code: 'en', name: 'English', flag: 'https://flagcdn.com/w20/gb.png' },
+    { code: 'de', name: 'Deutsch', flag: 'https://flagcdn.com/w20/de.png' },
+    { code: 'it', name: 'Italiano', flag: 'https://flagcdn.com/w20/it.png' }
+  ];
+  
+  const currentLang = languages.find(l => l.code === language) || languages[0];
+  
+  return (
+    <header className="bg-white shadow-sm py-4 px-6 md:px-12">
+      <div className="max-w-7xl mx-auto flex justify-between items-center">
+        <Link to="/">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png" 
+            alt="Nextwave Marine" 
+            className="h-12 object-contain"
+          />
+        </Link>
+        <div className="flex items-center gap-4">
+          {/* Language Selector */}
+          <div className="relative">
+            <button
+              onClick={() => setLangOpen(!langOpen)}
+              className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
+            >
+              <img src={currentLang.flag} alt={currentLang.name} className="w-5 h-4 object-cover" />
+              <span className="text-sm font-medium text-gray-700">{language.toUpperCase()}</span>
+              <ChevronDown size={16} className="text-gray-500" />
+            </button>
+            {langOpen && (
+              <div className="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border border-gray-100 py-1 z-50">
+                {languages.map((lang) => (
+                  <button
+                    key={lang.code}
+                    onClick={() => { setLanguage(lang.code); setLangOpen(false); }}
+                    className={`w-full px-4 py-2 text-left flex items-center gap-3 hover:bg-gray-50 ${language === lang.code ? 'bg-blue-50' : ''}`}
+                  >
+                    <img src={lang.flag} alt={lang.name} className="w-5 h-4 object-cover" />
+                    <span className="text-sm">{lang.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <Link 
+            to="/" 
+            className="text-[#003399] hover:text-[#15BABD] font-medium flex items-center gap-2"
+          >
+            <Home size={20} />
+            {t.seaTrial?.backHome || "Volver al inicio"}
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+};
+
 const OtrosServiciosPage = () => {
   const { t } = useLanguage();
   const { openModal } = useLegalModal();
@@ -3432,25 +3603,7 @@ const OtrosServiciosPage = () => {
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      {/* Header */}
-      <header className="bg-white shadow-sm py-4 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <Link to="/">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_bf4ebf2d-e70c-4269-8975-8daa1f36cb23/artifacts/c529ko5o_Next_Wave_Marine_logo_final.png" 
-              alt="Nextwave Marine" 
-              className="h-12 object-contain"
-            />
-          </Link>
-          <Link 
-            to="/" 
-            className="text-[#003399] hover:text-[#15BABD] font-medium flex items-center gap-2"
-          >
-            <Home size={20} />
-            {t.seaTrial?.backHome || "Volver al inicio"}
-          </Link>
-        </div>
-      </header>
+      <InternalPageHeader />
 
       {/* Main Content */}
       <main className="flex-grow bg-gray-50 py-16">
@@ -3824,14 +3977,24 @@ const PoliticaCookiesPage = () => (
 
 // Seakeeper Products Page
 const SeakeeperPage = () => {
-  const { t } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
   const { openModal } = useLegalModal();
+  const [langOpen, setLangOpen] = useState(false);
+  
+  const languages = [
+    { code: 'es', name: 'Español', flag: 'https://flagcdn.com/w20/es.png' },
+    { code: 'en', name: 'English', flag: 'https://flagcdn.com/w20/gb.png' },
+    { code: 'de', name: 'Deutsch', flag: 'https://flagcdn.com/w20/de.png' },
+    { code: 'it', name: 'Italiano', flag: 'https://flagcdn.com/w20/it.png' }
+  ];
+  
+  const currentLang = languages.find(l => l.code === language) || languages[0];
   
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const ventajas = [
+  const ventajas = t.seakeeperPage?.advantages || [
     { title: "Libertad de fondeo", desc: "No dependes de calas protegidas; puedes tirar el ancla donde más te guste sin que el oleaje arruine el momento." },
     { title: "Adiós al mareo", desc: "Eliminas el miedo de los invitados propensos a marearse, permitiendo que todos se relajen y disfruten de la jornada." },
     { title: "Efectividad total", desc: "A diferencia de las aletas, funciona al 100% incluso cuando el barco está parado o navegando a baja velocidad." },
@@ -3846,6 +4009,34 @@ const SeakeeperPage = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Language Selector - Fixed top right */}
+      <div className="fixed top-4 right-4 z-50">
+        <div className="relative">
+          <button
+            onClick={() => setLangOpen(!langOpen)}
+            className="flex items-center gap-2 px-3 py-2 bg-white/90 backdrop-blur rounded-lg shadow-lg hover:bg-white transition-colors"
+          >
+            <img src={currentLang.flag} alt={currentLang.name} className="w-5 h-4 object-cover" />
+            <span className="text-sm font-medium text-gray-700">{language.toUpperCase()}</span>
+            <ChevronDown size={16} className="text-gray-500" />
+          </button>
+          {langOpen && (
+            <div className="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border border-gray-100 py-1">
+              {languages.map((lang) => (
+                <button
+                  key={lang.code}
+                  onClick={() => { setLanguage(lang.code); setLangOpen(false); }}
+                  className={`w-full px-4 py-2 text-left flex items-center gap-3 hover:bg-gray-50 ${language === lang.code ? 'bg-blue-50' : ''}`}
+                >
+                  <img src={lang.flag} alt={lang.name} className="w-5 h-4 object-cover" />
+                  <span className="text-sm">{lang.name}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Hero Section */}
       <div className="relative h-[50vh] md:h-[60vh]">
         <img 
@@ -3859,7 +4050,7 @@ const SeakeeperPage = () => {
         <div className="absolute bottom-6 left-6 md:left-12 z-10">
           <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors">
             <ChevronLeft size={20} />
-            Volver al inicio
+            {t.seaTrial?.backHome || "Back"}
           </Link>
         </div>
         
@@ -3868,14 +4059,14 @@ const SeakeeperPage = () => {
           <h1 className="text-3xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
             SEAKEEPER
           </h1>
-          <p className="text-white/90 text-sm md:text-base mb-4">Estabilizador giroscópico</p>
+          <p className="text-white/90 text-sm md:text-base mb-4">{t.seakeeperPage?.subtitle || "Estabilizador giroscópico"}</p>
           <a 
             href="https://www.seakeeper.com/products/" 
             target="_blank" 
             rel="noopener noreferrer"
             className="px-6 py-2 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-colors duration-300"
           >
-            Visitar Seakeeper
+            {t.seakeeperPage?.visitButton || "Visitar Seakeeper"}
           </a>
         </div>
       </div>
@@ -3883,10 +4074,10 @@ const SeakeeperPage = () => {
       {/* Content */}
       <div className="max-w-5xl mx-auto px-6 md:px-12 py-16">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-          VENTAJAS DE <span className="text-[#003399]">SEAKEEPER</span>
+          {t.seakeeperPage?.advantagesTitle || "VENTAJAS DE"} <span className="text-[#003399]">SEAKEEPER</span>
         </h2>
         <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
-          Descubre por qué Seakeeper es la mejor inversión para tu embarcación
+          {t.seakeeperPage?.advantagesDesc || "Descubre por qué Seakeeper es la mejor inversión para tu embarcación"}
         </p>
 
         <div className="space-y-6">
@@ -3910,7 +4101,7 @@ const SeakeeperPage = () => {
             to="/prueba-de-mar" 
             className="inline-flex items-center gap-2 px-8 py-4 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors"
           >
-            Solicitar Prueba de Mar
+            {t.seakeeperPage?.requestSeaTrial || "Solicitar Prueba de Mar"}
             <ChevronRight size={20} />
           </Link>
         </div>
@@ -4049,14 +4240,24 @@ END:VCARD`;
 
 // Dockmate Products Page
 const DockmatePage = () => {
-  const { t } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
   const { openModal } = useLegalModal();
+  const [langOpen, setLangOpen] = useState(false);
+  
+  const languages = [
+    { code: 'es', name: 'Español', flag: 'https://flagcdn.com/w20/es.png' },
+    { code: 'en', name: 'English', flag: 'https://flagcdn.com/w20/gb.png' },
+    { code: 'de', name: 'Deutsch', flag: 'https://flagcdn.com/w20/de.png' },
+    { code: 'it', name: 'Italiano', flag: 'https://flagcdn.com/w20/it.png' }
+  ];
+  
+  const currentLang = languages.find(l => l.code === language) || languages[0];
   
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const ventajas = [
+  const ventajas = t.dockmatePage?.advantages || [
     { title: "Control total", desc: "Atraca y desatraca tu embarcación desde cualquier punto del barco con el mando inalámbrico." },
     { title: "Maniobras sin estrés", desc: "Elimina la tensión de las maniobras en puerto, especialmente en espacios reducidos o con viento." },
     { title: "Seguridad aumentada", desc: "Evita golpes y roces al poder controlar la embarcación con total precisión desde la proa o la popa." },
@@ -4069,6 +4270,34 @@ const DockmatePage = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Language Selector - Fixed top right */}
+      <div className="fixed top-4 right-4 z-50">
+        <div className="relative">
+          <button
+            onClick={() => setLangOpen(!langOpen)}
+            className="flex items-center gap-2 px-3 py-2 bg-white/90 backdrop-blur rounded-lg shadow-lg hover:bg-white transition-colors"
+          >
+            <img src={currentLang.flag} alt={currentLang.name} className="w-5 h-4 object-cover" />
+            <span className="text-sm font-medium text-gray-700">{language.toUpperCase()}</span>
+            <ChevronDown size={16} className="text-gray-500" />
+          </button>
+          {langOpen && (
+            <div className="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border border-gray-100 py-1">
+              {languages.map((lang) => (
+                <button
+                  key={lang.code}
+                  onClick={() => { setLanguage(lang.code); setLangOpen(false); }}
+                  className={`w-full px-4 py-2 text-left flex items-center gap-3 hover:bg-gray-50 ${language === lang.code ? 'bg-blue-50' : ''}`}
+                >
+                  <img src={lang.flag} alt={lang.name} className="w-5 h-4 object-cover" />
+                  <span className="text-sm">{lang.name}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Hero Section */}
       <div className="relative h-[50vh] md:h-[60vh]">
         <img 
@@ -4082,7 +4311,7 @@ const DockmatePage = () => {
         <div className="absolute bottom-6 left-6 md:left-12 z-10">
           <Link to="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors">
             <ChevronLeft size={20} />
-            Volver al inicio
+            {t.seaTrial?.backHome || "Back"}
           </Link>
         </div>
         
@@ -4091,14 +4320,14 @@ const DockmatePage = () => {
           <h1 className="text-3xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
             DOCKMATE
           </h1>
-          <p className="text-white/90 text-sm md:text-base mb-4">Control remoto de maniobras</p>
+          <p className="text-white/90 text-sm md:text-base mb-4">{t.dockmatePage?.subtitle || "Control remoto de maniobras"}</p>
           <a 
             href="https://dockmate.eu/" 
             target="_blank" 
             rel="noopener noreferrer"
             className="px-6 py-2 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-[#003399] transition-colors duration-300"
           >
-            Visitar Dockmate
+            {t.dockmatePage?.visitButton || "Visitar Dockmate"}
           </a>
         </div>
       </div>
@@ -4106,10 +4335,10 @@ const DockmatePage = () => {
       {/* Content */}
       <div className="max-w-5xl mx-auto px-6 md:px-12 py-16">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-          VENTAJAS DE <span className="text-[#003399]">DOCKMATE</span>
+          {t.dockmatePage?.advantagesTitle || "VENTAJAS DE"} <span className="text-[#003399]">DOCKMATE</span>
         </h2>
         <p className="text-gray-600 text-center mb-8 max-w-2xl mx-auto">
-          Descubre por qué Dockmate revoluciona las maniobras de tu embarcación
+          {t.dockmatePage?.advantagesSubtitle || "Descubre por qué Dockmate revoluciona las maniobras de tu embarcación"}
         </p>
 
         {/* Video thumbnail */}
@@ -4126,7 +4355,7 @@ const DockmatePage = () => {
           />
           <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/50 transition-colors">
             <span className="text-white text-2xl font-semibold flex items-center gap-3">
-              Ver video
+              {t.dockmatePage?.watchVideo || "Ver video"}
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
                 <polyline points="7 7 17 7 17 17"></polyline>
@@ -4156,7 +4385,7 @@ const DockmatePage = () => {
             to="/#contact" 
             className="inline-flex items-center gap-2 px-8 py-4 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors"
           >
-            Contactar
+            {t.dockmatePage?.contactButton || "Contactar"}
             <ChevronRight size={20} />
           </Link>
         </div>
