@@ -4,7 +4,7 @@
 Create a new website called NETX based on a cloned GitHub repo template (`https://github.com/GRSant/a_netx`). The goal is to rebrand and modify the template for NextWave Marine, including team member updates, video player integrations, vCard generation, translations with professional nautical terminology, and bug fixing.
 
 ## Architecture
-- **Frontend**: React + TailwindCSS (monolithic App.js ~4,480 lines)
+- **Frontend**: React + TailwindCSS (monolithic App.js ~4,700 lines)
 - **Backend**: FastAPI + MongoDB
 - **i18n**: Custom React Context (`LanguageContext`) with 4 languages: ES, EN, DE, IT
 - **Key File**: `/app/frontend/src/App.js` contains ALL components, pages, routing, and translation dictionaries
@@ -20,31 +20,29 @@ Create a new website called NETX based on a cloned GitHub repo template (`https:
 - Updated footer with new emails, location, removed specific phone numbers, added country flags
 - Connected team cards to contact forms with auto-selected recipients via `?to=` parameter
 - Replaced external Vimeo/YouTube with internal Modal playing uploaded `.mp4` videos for Dockmate and Seakeeper
-- Created responsive `/jaime` vCard page with `.vcf` download
 - Improved translations across EN, DE, IT using professional nautical terminology
 - Added language selector to internal pages (Seakeeper, Dockmate, etc.)
 
+### vCard Pages (DONE - Feb 2026)
+- `/jaime` - Jaime Capell vCard with phone +34 600 95 67 92 + office +34 625 03 42 34
+- `/miriam` - Miriam Cirella vCard with phone +34 605 77 95 46 + office +34 625 03 42 34
+- `/markus` - Markus Ruesseler vCard with phone +34 652 53 14 80 + office +34 625 03 42 34
+- All include: photo, name, role, location, personal phone, office phone, email, SAVE CONTACT button (.vcf download)
+
 ### Bug Fixes (DONE - Feb 2026)
-- Fixed hardcoded Spanish strings on DockmatePage that weren't translating:
-  - "Descubre por que Dockmate revoluciona..." subtitle
-  - "Ver video" button text
-  - "Contactar" button text
+- Fixed hardcoded Spanish strings on DockmatePage (subtitle, "Ver video", "Contactar")
 - Fixed hardcoded "Visitar Seakeeper" on SeakeeperPage
-- Added translation keys: `advantagesSubtitle`, `watchVideo`, `contactButton` to all 4 language dictionaries
+- Added translation keys to all 4 language dictionaries
 
 ## Prioritized Backlog
 
-### P1 - Next Tasks
-- Create vCard pages for Miriam (`/miriam`) and Markus (`/markus`) - pending user confirmation
-
 ### P2 - Refactoring
-- Split monolithic `App.js` (4,480+ lines) into separate files:
+- Split monolithic `App.js` (4,700+ lines) into separate files:
   - `locales/` for translation dictionaries
   - `pages/` for page components
   - `components/` for shared components
   
 ### P3 - Future/Nice-to-have
-- Additional internal pages if requested
 - SEO optimization
 - Performance optimization (lazy loading, code splitting)
 
@@ -57,3 +55,9 @@ Create a new website called NETX based on a cloned GitHub repo template (`https:
 - **Monolithic Frontend**: All code in App.js. Use precise `view_file` ranges and careful `search_replace`
 - **Translations**: Hardcoded in `translations` object in App.js. ALL 4 languages must be updated together
 - **Watermark**: Must remain hidden (CSS/Scripts). Do not remove hiding code
+
+## Team Contact Info
+- Jaime Capell: +34 600 95 67 92, jaime@nextwave-marine.com
+- Miriam Cirella: +34 605 77 95 46, miriam@nextwave-marine.com
+- Markus Ruesseler: +34 652 53 14 80, markus@nextwave-marine.com
+- Office: +34 625 03 42 34

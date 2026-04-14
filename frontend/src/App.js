@@ -4143,6 +4143,7 @@ FN:Jaime Capell
 ORG:NextWave Marine
 TITLE:Sales & Project Manager
 TEL;TYPE=CELL:+34 600 95 67 92
+TEL;TYPE=WORK:+34 625 03 42 34
 EMAIL:jaime@nextwave-marine.com
 ADR;TYPE=WORK:;;Mallorca;Balearic Islands;;Spain
 URL:https://www.nextwave-marine.com
@@ -4237,6 +4238,229 @@ END:VCARD`;
     </div>
   );
 };
+
+// Miriam VCard Page
+const MiriamVCardPage = () => {
+  const downloadVCard = () => {
+    const vCardData = `BEGIN:VCARD
+VERSION:3.0
+N:Cirella;Miriam;;;
+FN:Miriam Cirella
+ORG:NextWave Marine
+TITLE:Operations & Administration Coordinator
+TEL;TYPE=CELL:+34 605 77 95 46
+TEL;TYPE=WORK:+34 625 03 42 34
+EMAIL:miriam@nextwave-marine.com
+ADR;TYPE=WORK:;;Mallorca;Balearic Islands;;Spain
+URL:https://www.nextwave-marine.com
+NOTE:NextWave Marine - Your passion for the sea, our expertise
+END:VCARD`;
+
+    const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'Miriam_Cirella_NextWave_Marine.vcf');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-[#003399] to-[#001a4d] flex flex-col items-center justify-center p-6">
+      <div className="mb-8">
+        <img 
+          src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/uwz2cpai_Next_Wave_Marine_con%20blanco_logo_final.png" 
+          alt="NextWave Marine"
+          className="h-24 md:h-28 rounded-xl"
+        />
+      </div>
+
+      <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full">
+        <div className="text-center mb-6">
+          <div className="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-[#15BABD]">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/g1lya1ef_miriam.jpg" 
+              alt="Miriam Cirella"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <h1 className="text-2xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            Miriam Cirella
+          </h1>
+          <p className="text-[#15BABD] font-medium">Operations & Administration</p>
+        </div>
+
+        <div className="space-y-4 mb-8">
+          <div className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
+            <div className="w-10 h-10 bg-[#003399]/10 rounded-full flex items-center justify-center">
+              <MapPin className="text-[#003399]" size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500">Location</p>
+              <p className="text-gray-800 font-medium text-sm">Mallorca, Balearic Islands, Spain</p>
+            </div>
+          </div>
+
+          <a href="tel:+34605779546" className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg hover:bg-[#003399]/5 transition-colors">
+            <div className="w-10 h-10 bg-[#003399]/10 rounded-full flex items-center justify-center">
+              <Phone className="text-[#003399]" size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500">Phone</p>
+              <p className="text-gray-800 font-medium text-sm">+34 605 77 95 46</p>
+            </div>
+          </a>
+
+          <a href="tel:+34625034234" className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg hover:bg-[#003399]/5 transition-colors">
+            <div className="w-10 h-10 bg-[#003399]/10 rounded-full flex items-center justify-center">
+              <Phone className="text-[#003399]" size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500">Office</p>
+              <p className="text-gray-800 font-medium text-sm">+34 625 03 42 34</p>
+            </div>
+          </a>
+
+          <a href="mailto:miriam@nextwave-marine.com" className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg hover:bg-[#003399]/5 transition-colors">
+            <div className="w-10 h-10 bg-[#003399]/10 rounded-full flex items-center justify-center">
+              <Mail className="text-[#003399]" size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500">Email</p>
+              <p className="text-gray-800 font-medium text-sm">miriam@nextwave-marine.com</p>
+            </div>
+          </a>
+        </div>
+
+        <button
+          onClick={downloadVCard}
+          data-testid="miriam-save-contact-btn"
+          className="w-full py-4 bg-[#003399] text-white font-bold rounded-xl hover:bg-[#002266] transition-colors flex items-center justify-center gap-2"
+          style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.1em' }}
+        >
+          <Download size={20} />
+          SAVE CONTACT
+        </button>
+      </div>
+
+      <p className="text-white/40 text-xs mt-8">nextwave-marine.com</p>
+    </div>
+  );
+};
+
+// Markus VCard Page
+const MarkusVCardPage = () => {
+  const downloadVCard = () => {
+    const vCardData = `BEGIN:VCARD
+VERSION:3.0
+N:Ruesseler;Markus;;;
+FN:Markus Ruesseler
+ORG:NextWave Marine
+TITLE:Technical Manager
+TEL;TYPE=CELL:+34 652 53 14 80
+TEL;TYPE=WORK:+34 625 03 42 34
+EMAIL:markus@nextwave-marine.com
+ADR;TYPE=WORK:;;Mallorca;Balearic Islands;;Spain
+URL:https://www.nextwave-marine.com
+NOTE:NextWave Marine - Your passion for the sea, our expertise
+END:VCARD`;
+
+    const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'Markus_Ruesseler_NextWave_Marine.vcf');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-[#003399] to-[#001a4d] flex flex-col items-center justify-center p-6">
+      <div className="mb-8">
+        <img 
+          src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/uwz2cpai_Next_Wave_Marine_con%20blanco_logo_final.png" 
+          alt="NextWave Marine"
+          className="h-24 md:h-28 rounded-xl"
+        />
+      </div>
+
+      <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full">
+        <div className="text-center mb-6">
+          <div className="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-[#15BABD]">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/cawxlqna_marcus.jpg" 
+              alt="Markus Ruesseler"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <h1 className="text-2xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            Markus Ruesseler
+          </h1>
+          <p className="text-[#15BABD] font-medium">Technical Manager</p>
+        </div>
+
+        <div className="space-y-4 mb-8">
+          <div className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
+            <div className="w-10 h-10 bg-[#003399]/10 rounded-full flex items-center justify-center">
+              <MapPin className="text-[#003399]" size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500">Location</p>
+              <p className="text-gray-800 font-medium text-sm">Mallorca, Balearic Islands, Spain</p>
+            </div>
+          </div>
+
+          <a href="tel:+34652531480" className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg hover:bg-[#003399]/5 transition-colors">
+            <div className="w-10 h-10 bg-[#003399]/10 rounded-full flex items-center justify-center">
+              <Phone className="text-[#003399]" size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500">Phone</p>
+              <p className="text-gray-800 font-medium text-sm">+34 652 53 14 80</p>
+            </div>
+          </a>
+
+          <a href="tel:+34625034234" className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg hover:bg-[#003399]/5 transition-colors">
+            <div className="w-10 h-10 bg-[#003399]/10 rounded-full flex items-center justify-center">
+              <Phone className="text-[#003399]" size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500">Office</p>
+              <p className="text-gray-800 font-medium text-sm">+34 625 03 42 34</p>
+            </div>
+          </a>
+
+          <a href="mailto:markus@nextwave-marine.com" className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg hover:bg-[#003399]/5 transition-colors">
+            <div className="w-10 h-10 bg-[#003399]/10 rounded-full flex items-center justify-center">
+              <Mail className="text-[#003399]" size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500">Email</p>
+              <p className="text-gray-800 font-medium text-sm">markus@nextwave-marine.com</p>
+            </div>
+          </a>
+        </div>
+
+        <button
+          onClick={downloadVCard}
+          data-testid="markus-save-contact-btn"
+          className="w-full py-4 bg-[#003399] text-white font-bold rounded-xl hover:bg-[#002266] transition-colors flex items-center justify-center gap-2"
+          style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.1em' }}
+        >
+          <Download size={20} />
+          SAVE CONTACT
+        </button>
+      </div>
+
+      <p className="text-white/40 text-xs mt-8">nextwave-marine.com</p>
+    </div>
+  );
+};
+
 
 // Dockmate Products Page
 const DockmatePage = () => {
@@ -4466,6 +4690,8 @@ function App() {
                 <Route path="/seakeeper" element={<SeakeeperPage />} />
                 <Route path="/dockmate" element={<DockmatePage />} />
                 <Route path="/jaime" element={<JaimeVCardPage />} />
+                <Route path="/miriam" element={<MiriamVCardPage />} />
+                <Route path="/markus" element={<MarkusVCardPage />} />
               </Routes>
               <CookieBanner />
               <AvisoLegalModal />
