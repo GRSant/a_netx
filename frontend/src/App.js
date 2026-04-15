@@ -2980,7 +2980,9 @@ const Footer = () => {
             </div>
             <p className="text-blue-200 mb-4">{t.footer.description}</p>
             <p className="text-[#15BABD] font-medium">{t.footer.slogan}</p>
-            <p className="text-blue-200 text-sm mt-4">Mallorca (Islas Baleares) España</p>
+            <p className="text-blue-200 text-sm mt-4">C/ Francesc Vallduvi, 18</p>
+            <p className="text-blue-200 text-sm">07011 Pol. Can Valero, Palma</p>
+            <p className="text-blue-200 text-sm">Mallorca - Baleares, España</p>
           </div>
 
           <div>
@@ -3003,7 +3005,7 @@ const Footer = () => {
               <li><button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button></li>
               <li className="flex items-center gap-2 mt-2">
                 <MapPin size={16} className="text-[#15BABD]" />
-                <span className="text-blue-200">Puerto de Mallorca</span>
+                <span className="text-blue-200">C/ Francesc Vallduvi, 18 - Palma</span>
               </li>
             </ul>
             <div className="flex gap-4 mt-6">
@@ -3862,7 +3864,9 @@ const PruebaMarPage = () => {
               </div>
               <p className="text-blue-200 mb-4">Tu socio de confianza en productos y servicios náuticos.</p>
               <p className="text-[#15BABD] font-medium italic">Tu pasión por el mar, nuestra especialidad.</p>
-              <p className="text-blue-200 text-sm mt-4">Mallorca (Islas Baleares) España</p>
+              <p className="text-blue-200 text-sm mt-4">C/ Francesc Vallduvi, 18</p>
+            <p className="text-blue-200 text-sm">07011 Pol. Can Valero, Palma</p>
+            <p className="text-blue-200 text-sm">Mallorca - Baleares, España</p>
             </div>
 
             <div>
@@ -4152,7 +4156,7 @@ TITLE:Sales & Project Manager
 TEL;TYPE=CELL:+34 600 95 67 92
 TEL;TYPE=WORK:+34 625 03 42 34
 EMAIL:jaime@nextwave-marine.com
-ADR;TYPE=WORK:;;Mallorca;Balearic Islands;;Spain
+ADR;TYPE=WORK:;;C/ Francesc Vallduvi 18, Pol. Can Valero;Palma de Mallorca;Baleares;07011;Spain
 URL:https://www.nextwave-marine.com
 NOTE:NextWave Marine - Your passion for the sea, our expertise
 END:VCARD`;
@@ -4204,7 +4208,7 @@ END:VCARD`;
             </div>
             <div>
               <p className="text-xs text-gray-500">Location</p>
-              <p className="text-gray-800 font-medium text-sm">Mallorca, Balearic Islands, Spain</p>
+              <p className="text-gray-800 font-medium text-sm">C/ Francesc Vallduvi, 18 - Palma, Mallorca</p>
             </div>
           </div>
 
@@ -4258,7 +4262,7 @@ TITLE:Operations & Administration Coordinator
 TEL;TYPE=CELL:+34 605 77 95 46
 TEL;TYPE=WORK:+34 625 03 42 34
 EMAIL:miriam@nextwave-marine.com
-ADR;TYPE=WORK:;;Mallorca;Balearic Islands;;Spain
+ADR;TYPE=WORK:;;C/ Francesc Vallduvi 18, Pol. Can Valero;Palma de Mallorca;Baleares;07011;Spain
 URL:https://www.nextwave-marine.com
 NOTE:NextWave Marine - Your passion for the sea, our expertise
 END:VCARD`;
@@ -4306,7 +4310,7 @@ END:VCARD`;
             </div>
             <div>
               <p className="text-xs text-gray-500">Location</p>
-              <p className="text-gray-800 font-medium text-sm">Mallorca, Balearic Islands, Spain</p>
+              <p className="text-gray-800 font-medium text-sm">C/ Francesc Vallduvi, 18 - Palma, Mallorca</p>
             </div>
           </div>
 
@@ -4369,7 +4373,7 @@ TITLE:Technical Manager
 TEL;TYPE=CELL:+34 652 53 14 80
 TEL;TYPE=WORK:+34 625 03 42 34
 EMAIL:markus@nextwave-marine.com
-ADR;TYPE=WORK:;;Mallorca;Balearic Islands;;Spain
+ADR;TYPE=WORK:;;C/ Francesc Vallduvi 18, Pol. Can Valero;Palma de Mallorca;Baleares;07011;Spain
 URL:https://www.nextwave-marine.com
 NOTE:NextWave Marine - Your passion for the sea, our expertise
 END:VCARD`;
@@ -4417,7 +4421,7 @@ END:VCARD`;
             </div>
             <div>
               <p className="text-xs text-gray-500">Location</p>
-              <p className="text-gray-800 font-medium text-sm">Mallorca, Balearic Islands, Spain</p>
+              <p className="text-gray-800 font-medium text-sm">C/ Francesc Vallduvi, 18 - Palma, Mallorca</p>
             </div>
           </div>
 
