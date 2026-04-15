@@ -2,6 +2,8 @@ import { useState, useEffect, useRef, createContext, useContext, useCallback } f
 import "@/App.css";
 import axios from "axios";
 import { BrowserRouter, Routes, Route, Link, useNavigate, useLocation } from "react-router-dom";
+import { HelmetProvider } from 'react-helmet-async';
+import { SEOHead } from './components/SEOHead';
 import { 
   Anchor,
   Ship,
@@ -2292,6 +2294,7 @@ const WorksPage = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEOHead language={language} />
       <Navigation isScrolled={true} />
       
       {/* Hero */}
@@ -3441,7 +3444,7 @@ const LegalPage = ({ title, children }) => {
 
 // Team Page
 const TeamPage = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { openModal } = useLegalModal();
 
   useEffect(() => {
@@ -3472,6 +3475,7 @@ const TeamPage = () => {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <InternalPageHeader />
+      <SEOHead language={language} />
 
       {/* Main Content */}
       <main className="flex-grow bg-gray-50 py-16">
@@ -3594,7 +3598,7 @@ const InternalPageHeader = () => {
 };
 
 const OtrosServiciosPage = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { openModal } = useLegalModal();
 
   useEffect(() => {
@@ -3604,6 +3608,7 @@ const OtrosServiciosPage = () => {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <InternalPageHeader />
+      <SEOHead language={language} />
 
       {/* Main Content */}
       <main className="flex-grow bg-gray-50 py-16">
@@ -3647,7 +3652,7 @@ const OtrosServiciosPage = () => {
 
 // Sea Trial Request Page
 const PruebaMarPage = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { openModal } = useLegalModal();
   const [formData, setFormData] = useState({ 
     name: '', 
@@ -3684,6 +3689,7 @@ const PruebaMarPage = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SEOHead language={language} />
       {/* Header */}
       <header className="bg-white shadow-sm py-4">
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
@@ -4009,6 +4015,7 @@ const SeakeeperPage = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEOHead language={language} />
       {/* Language Selector - Fixed top right */}
       <div className="fixed top-4 right-4 z-50">
         <div className="relative">
@@ -4495,6 +4502,7 @@ const DockmatePage = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEOHead language={language} />
       {/* Language Selector - Fixed top right */}
       <div className="fixed top-4 right-4 z-50">
         <div className="relative">
@@ -4648,10 +4656,10 @@ const DockmatePage = () => {
 
 // Home Page
 const HomePage = () => {
+  const { language } = useLanguage();
   const location = useLocation();
   
   useEffect(() => {
-    // Check if there's a hash in the URL
     if (location.hash) {
       const element = document.querySelector(location.hash);
       if (element) {
@@ -4666,6 +4674,7 @@ const HomePage = () => {
 
   return (
     <>
+      <SEOHead language={language} />
       <Navigation />
       <HeroSection />
       <AboutSection />
@@ -4681,6 +4690,7 @@ const HomePage = () => {
 // Main App
 function App() {
   return (
+    <HelmetProvider>
     <div className="App">
       <LanguageProvider>
         <AuthProvider>
@@ -4707,6 +4717,7 @@ function App() {
         </AuthProvider>
       </LanguageProvider>
     </div>
+    </HelmetProvider>
   );
 }
 

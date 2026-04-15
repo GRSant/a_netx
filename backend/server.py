@@ -1,5 +1,6 @@
 from fastapi import FastAPI, APIRouter, HTTPException, UploadFile, File, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.responses import Response
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -375,6 +376,49 @@ async def upload_image(file: UploadFile = File(...)):
         logger.error(f"Error uploading image: {e}")
         raise HTTPException(status_code=500, detail="Error al subir la imagen")
 
+
+# SEO: Sitemap XML endpoint
+@api_router.get("/sitemap.xml")
+async def sitemap():
+    base_url = "https://www.nextwave-marine.com"
+    languages = ["es", "en", "de", "it"]
+    pages = [
+        {"path": "/", "priority": "1.0", "changefreq": "weekly"},
+        {"path": "/seakeeper", "priority": "0.9", "changefreq": "monthly"},
+        {"path": "/dockmate", "priority": "0.9", "changefreq": "monthly"},
+        {"path": "/equipo", "priority": "0.8", "changefreq": "monthly"},
+        {"path": "/trabajos", "priority": "0.8", "changefreq": "monthly"},
+        {"path": "/otros-servicios", "priority": "0.7", "changefreq": "monthly"},
+        {"path": "/prueba-de-mar", "priority": "0.7", "changefreq": "monthly"},
+        {"path": "/jaime", "priority": "0.5", "changefreq": "yearly"},
+        {"path": "/miriam", "priority": "0.5", "changefreq": "yearly"},
+        {"path": "/markus", "priority": "0.5", "changefreq": "yearly"},
+    ]
+    
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    
+    urls = []
+    for page in pages:
+        xhtml_links = ""
+        for lang in languages:
+            xhtml_links += f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{base_url}{page["path"]}?lang={lang}" />\n'
+        xhtml_links += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{base_url}{page["path"]}" />'
+        
+        urls.append(f"""  <url>
+    <loc>{base_url}{page["path"]}</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>{page["changefreq"]}</changefreq>
+    <priority>{page["priority"]}</priority>
+{xhtml_links}
+  </url>""")
+    
+    sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{chr(10).join(urls)}
+</urlset>"""
+    
+    return Response(content=sitemap_xml, media_type="application/xml")
 
 # Include the router
 app.include_router(api_router)
