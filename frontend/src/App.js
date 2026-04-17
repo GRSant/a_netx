@@ -3055,6 +3055,7 @@ const Footer = () => {
                 <p className="text-blue-200 text-sm">+34 652 53 14 80</p>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/de.png" alt="Deutsch" className="h-4" />
+                  <img src="https://flagcdn.com/w20/gb.png" alt="English" className="h-4" />
                   <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
                 </div>
               </a>
