@@ -120,7 +120,12 @@ const translations = {
         message: "Mensaje",
         send: "Enviar Mensaje",
         success: "¡Mensaje enviado correctamente!",
-        error: "Error al enviar. Inténtalo de nuevo."
+        error: "Error al enviar. Inténtalo de nuevo.",
+        recipient: "Destinatario",
+        generalTeam: "Equipo General",
+        jaimeRole: "Ventas y Proyectos",
+        miriamRole: "Operaciones",
+        markusRole: "Técnico"
       }
     },
     footer: {
@@ -361,7 +366,12 @@ const translations = {
         message: "Message",
         send: "Send Message",
         success: "Message sent successfully!",
-        error: "Error sending. Please try again."
+        error: "Error sending. Please try again.",
+        recipient: "Recipient",
+        generalTeam: "General Team",
+        jaimeRole: "Sales & Projects",
+        miriamRole: "Operations",
+        markusRole: "Technical"
       }
     },
     footer: {
@@ -624,7 +634,12 @@ const translations = {
         message: "Nachricht",
         send: "Nachricht senden",
         success: "Nachricht erfolgreich gesendet!",
-        error: "Fehler beim Senden. Bitte versuchen Sie es erneut."
+        error: "Fehler beim Senden. Bitte versuchen Sie es erneut.",
+        recipient: "Empfänger",
+        generalTeam: "Allgemeines Team",
+        jaimeRole: "Vertrieb & Projekte",
+        miriamRole: "Betrieb",
+        markusRole: "Technik"
       }
     },
     footer: {
@@ -887,7 +902,12 @@ const translations = {
         message: "Messaggio",
         send: "Invia Messaggio",
         success: "Messaggio inviato con successo!",
-        error: "Errore nell'invio. Riprova."
+        error: "Errore nell'invio. Riprova.",
+        recipient: "Destinatario",
+        generalTeam: "Team Generale",
+        jaimeRole: "Vendite e Progetti",
+        miriamRole: "Operazioni",
+        markusRole: "Tecnico"
       }
     },
     footer: {
@@ -2881,16 +2901,16 @@ const ContactSection = () => {
               <div className="space-y-6">
                 {!selectedRecipient && (
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Destinatario</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t.contact.form.recipient || "Destinatario"}</label>
                     <select
                       value={formData.recipient}
                       onChange={(e) => setFormData({...formData, recipient: e.target.value})}
                       className="form-input-marine"
                     >
-                      <option value="info">Equipo General</option>
-                      <option value="jaime">Jaime Capell - Ventas y Proyectos</option>
-                      <option value="miriam">Miriam Cirella - Operaciones</option>
-                      <option value="markus">Markus Ruesseler - Técnico</option>
+                      <option value="info">{t.contact.form.generalTeam || "Equipo General"}</option>
+                      <option value="jaime">Jaime Capell - {t.contact.form.jaimeRole || "Ventas y Proyectos"}</option>
+                      <option value="miriam">Miriam Cirella - {t.contact.form.miriamRole || "Operaciones"}</option>
+                      <option value="markus">Markus Ruesseler - {t.contact.form.markusRole || "Técnico"}</option>
                     </select>
                   </div>
                 )}
