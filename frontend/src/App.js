@@ -4097,13 +4097,13 @@ const SeakeeperPage = () => {
               {t.seakeeperPage?.advantagesDesc || "Descubre por qué Seakeeper es la mejor inversión para tu embarcación"}
             </p>
           </div>
-          <div className="md:w-1/2 w-full rounded-2xl overflow-hidden shadow-lg">
+          <div className="md:w-1/4 w-48 rounded-2xl overflow-hidden shadow-lg flex-shrink-0">
             <video 
               autoPlay 
               muted 
               loop 
               playsInline
-              className="w-full h-auto"
+              className="w-full h-auto max-h-[280px] object-cover"
             >
               <source src="/seakeeper_video.mp4" type="video/mp4" />
             </video>
