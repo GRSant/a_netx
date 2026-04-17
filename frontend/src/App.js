@@ -2825,7 +2825,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">{t.contact.form.phone}</p>
-                  <a href="tel:+34600956792" className="font-semibold text-gray-900 hover:text-[#003399]">+34 600 95 67 92</a>
+                  <a href="tel:+34625034234" className="font-semibold text-gray-900 hover:text-[#003399]">+34 625 03 42 34</a>
                 </div>
               </div>
 
