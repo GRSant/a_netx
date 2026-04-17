@@ -3004,6 +3004,10 @@ const Footer = () => {
                 <MapPin size={16} className="text-[#15BABD] mt-0.5 flex-shrink-0" />
                 <span className="text-blue-200 text-sm">C/ Francesc Vallduvi, 18<br />07011 Pol. Can Valero<br />Palma - Mallorca<br />Baleares, España</span>
               </li>
+              <li className="flex items-center gap-2 mt-2">
+                <Phone size={16} className="text-[#15BABD] flex-shrink-0" />
+                <a href="tel:+34625034234" className="text-blue-200 text-sm hover:text-white">+34 625 03 42 34</a>
+              </li>
             </ul>
             <div className="flex gap-4 mt-6">
               <a href="https://instagram.com/mextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
