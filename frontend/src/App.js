@@ -4088,12 +4088,27 @@ const SeakeeperPage = () => {
 
       {/* Content */}
       <div className="max-w-5xl mx-auto px-6 md:px-12 py-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-          {t.seakeeperPage?.advantagesTitle || "VENTAJAS DE"} <span className="text-[#003399]">SEAKEEPER</span>
-        </h2>
-        <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
-          {t.seakeeperPage?.advantagesDesc || "Descubre por qué Seakeeper es la mejor inversión para tu embarcación"}
-        </p>
+        <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-center mb-12">
+          <div className="md:w-1/2 text-left">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              {t.seakeeperPage?.advantagesTitle || "VENTAJAS DE"}<br /><span className="text-[#003399]">SEAKEEPER</span>
+            </h2>
+            <p className="text-gray-600">
+              {t.seakeeperPage?.advantagesDesc || "Descubre por qué Seakeeper es la mejor inversión para tu embarcación"}
+            </p>
+          </div>
+          <div className="md:w-1/2 w-full rounded-2xl overflow-hidden shadow-lg">
+            <video 
+              autoPlay 
+              muted 
+              loop 
+              playsInline
+              className="w-full h-auto"
+            >
+              <source src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/7d677eru_WhatsApp%20Video%202026-04-17%20at%2020.57.12.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
 
         <div className="space-y-6">
           {ventajas.map((ventaja, index) => (
