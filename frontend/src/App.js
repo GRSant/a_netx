@@ -4105,7 +4105,7 @@ const SeakeeperPage = () => {
               playsInline
               className="w-full h-auto"
             >
-              <source src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/7d677eru_WhatsApp%20Video%202026-04-17%20at%2020.57.12.mp4" type="video/mp4" />
+              <source src="/seakeeper_video.mp4" type="video/mp4" />
             </video>
           </div>
         </div>
