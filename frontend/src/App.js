@@ -263,7 +263,7 @@ const translations = {
       errorMessage: "Error al enviar. Inténtelo de nuevo.",
       infoTitle: "Prueba de Mar en Palma",
       infoDesc1: "Ven a comprobar la eficacia de Seakeeper en la bahía de Palma. Realizaremos pruebas en estático y dinámico (entre 3 y 10 nudos), buscando siempre el peor ángulo de oleaje —o usando la estela de los ferrys— para que veas cómo desaparece el balanceo.",
-      infoDesc2: "Nuestras unidades de prueba usan baterías de litio, permitiéndote experimentar el confort de un fondeo silencioso, sin ruidos de motor ni generador. Este sistema de bajo consumo es aplicable a cualquier eslora, desde barcos ligeros hasta grandes yates como el SK 35.",
+      infoDesc2: "Nuestras unidades de prueba usan baterías de litio, permitiéndote experimentar el confort de un fondeo silencioso, sin ruidos de motor ni generador. Este sistema de bajo consumo es aplicable a cualquier eslora desde barcos de 8 metros hasta grandes yates de más de 40 m. de eslora.",
       logisticsTitle: "Logística",
       logisticsDesc: "Palma está perfectamente conectada con vuelos diarios desde España y Europa. Nos adaptamos a tu agenda y organizamos la prueba cualquier día, incluyendo fines de semana.",
       location: "Bahía de Palma de Mallorca"
@@ -504,7 +504,7 @@ const translations = {
       errorMessage: "Error sending. Please try again.",
       infoTitle: "Sea Trial in Palma",
       infoDesc1: "Come and experience the effectiveness of Seakeeper in Palma Bay. We will conduct static and dynamic tests (between 3 and 10 knots), always seeking the worst wave angle —or using the ferry wake— so you can see how the rolling disappears.",
-      infoDesc2: "Our test units use lithium batteries, allowing you to experience the comfort of a silent anchorage, without engine or generator noise. This low-consumption system is applicable to any length, from light boats to large yachts like the SK 35.",
+      infoDesc2: "Our test units use lithium batteries, allowing you to experience the comfort of a silent anchorage, without engine or generator noise. This low-consumption system is suitable for any hull length, from 8-metre boats to large yachts over 40 m. LOA.",
       logisticsTitle: "Logistics",
       logisticsDesc: "Palma is perfectly connected with daily flights from Spain and Europe. We adapt to your schedule and organize the trial any day, including weekends.",
       location: "Palma de Mallorca Bay"
@@ -767,7 +767,7 @@ const translations = {
       errorMessage: "Fehler beim Senden. Bitte versuchen Sie es erneut.",
       infoTitle: "Probefahrt in Palma",
       infoDesc1: "Kommen Sie und erleben Sie die Wirksamkeit von Seakeeper in der Bucht von Palma. Wir führen statische und dynamische Tests durch (zwischen 3 und 10 Knoten), immer auf der Suche nach dem schlechtesten Wellenwinkel —oder mit dem Kielwasser der Fähren— damit Sie sehen können, wie das Rollen verschwindet.",
-      infoDesc2: "Unsere Testeinheiten verwenden Lithiumbatterien, so dass Sie den Komfort eines ruhigen Ankerplatzes erleben können, ohne Motor- oder Generatorgeräusche. Dieses verbrauchsarme System ist für jede Länge geeignet, von leichten Booten bis zu großen Yachten wie der SK 35.",
+      infoDesc2: "Unsere Testeinheiten verwenden Lithiumbatterien, so dass Sie den Komfort eines ruhigen Ankerplatzes erleben können, ohne Motor- oder Generatorgeräusche. Dieses verbrauchsarme System ist für jede Rumpflänge geeignet, von 8-Meter-Booten bis zu großen Yachten über 40 m. Länge.",
       logisticsTitle: "Logistik",
       logisticsDesc: "Palma ist perfekt mit täglichen Flügen aus Spanien und Europa verbunden. Wir passen uns Ihrem Zeitplan an und organisieren die Probefahrt an jedem Tag, auch am Wochenende.",
       location: "Bucht von Palma de Mallorca"
@@ -1030,7 +1030,7 @@ const translations = {
       errorMessage: "Errore nell'invio. Riprova.",
       infoTitle: "Prova in Mare a Palma",
       infoDesc1: "Vieni a provare l'efficacia di Seakeeper nella baia di Palma. Effettueremo test statici e dinamici (tra 3 e 10 nodi), cercando sempre il peggior angolo d'onda —o usando la scia dei traghetti— per farti vedere come scompare il rollio.",
-      infoDesc2: "Le nostre unità di prova utilizzano batterie al litio, permettendoti di sperimentare il comfort di un ancoraggio silenzioso, senza rumori di motore o generatore. Questo sistema a basso consumo è applicabile a qualsiasi lunghezza, dalle barche leggere ai grandi yacht come l'SK 35.",
+      infoDesc2: "Le nostre unità di prova utilizzano batterie al litio, permettendoti di sperimentare il comfort di un ancoraggio silenzioso, senza rumori di motore o generatore. Questo sistema a basso consumo è applicabile a qualsiasi lunghezza di scafo, da barche di 8 metri a grandi yacht di oltre 40 m. di lunghezza.",
       logisticsTitle: "Logistica",
       logisticsDesc: "Palma è perfettamente collegata con voli giornalieri dalla Spagna e dall'Europa. Ci adattiamo alla tua agenda e organizziamo la prova qualsiasi giorno, compresi i fine settimana.",
       location: "Baia di Palma di Maiorca"
