@@ -2980,9 +2980,6 @@ const Footer = () => {
             </div>
             <p className="text-blue-200 mb-4">{t.footer.description}</p>
             <p className="text-[#15BABD] font-medium">{t.footer.slogan}</p>
-            <p className="text-blue-200 text-sm mt-4">C/ Francesc Vallduvi, 18</p>
-            <p className="text-blue-200 text-sm">07011 Pol. Can Valero, Palma</p>
-            <p className="text-blue-200 text-sm">Mallorca - Baleares, España</p>
           </div>
 
           <div>
@@ -3003,9 +3000,9 @@ const Footer = () => {
               <li><button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button></li>
               <li><button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</button></li>
               <li><button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button></li>
-              <li className="flex items-center gap-2 mt-2">
-                <MapPin size={16} className="text-[#15BABD]" />
-                <span className="text-blue-200">C/ Francesc Vallduvi, 18 - Palma</span>
+              <li className="flex items-start gap-2 mt-2">
+                <MapPin size={16} className="text-[#15BABD] mt-0.5 flex-shrink-0" />
+                <span className="text-blue-200 text-sm">C/ Francesc Vallduvi, 18<br />07011 Pol. Can Valero<br />Palma - Mallorca<br />Baleares, España</span>
               </li>
             </ul>
             <div className="flex gap-4 mt-6">
@@ -3040,6 +3037,7 @@ const Footer = () => {
                 <p className="text-white font-semibold text-sm">Miriam Cirella</p>
                 <p className="text-[#15BABD] text-xs">Coordinadora de Operaciones y Administración</p>
                 <p className="text-blue-200 text-sm">miriam@nextwave-marine.com</p>
+                <p className="text-blue-200 text-sm">+34 605 77 95 46</p>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/it.png" alt="Italiano" className="h-4" />
                   <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
@@ -3050,6 +3048,7 @@ const Footer = () => {
                 <p className="text-white font-semibold text-sm">Markus Ruesseler</p>
                 <p className="text-[#15BABD] text-xs">Responsable Técnico</p>
                 <p className="text-blue-200 text-sm">markus@nextwave-marine.com</p>
+                <p className="text-blue-200 text-sm">+34 652 53 14 80</p>
                 <div className="flex gap-2 mt-1">
                   <img src="https://flagcdn.com/w20/de.png" alt="Deutsch" className="h-4" />
                   <img src="https://flagcdn.com/w20/es.png" alt="Español" className="h-4" />
@@ -3864,9 +3863,6 @@ const PruebaMarPage = () => {
               </div>
               <p className="text-blue-200 mb-4">Tu socio de confianza en productos y servicios náuticos.</p>
               <p className="text-[#15BABD] font-medium italic">Tu pasión por el mar, nuestra especialidad.</p>
-              <p className="text-blue-200 text-sm mt-4">C/ Francesc Vallduvi, 18</p>
-            <p className="text-blue-200 text-sm">07011 Pol. Can Valero, Palma</p>
-            <p className="text-blue-200 text-sm">Mallorca - Baleares, España</p>
             </div>
 
             <div>
@@ -3886,6 +3882,10 @@ const PruebaMarPage = () => {
                 <li><button onClick={() => openModal('avisoLegal')} className="text-blue-200 hover:text-white transition-colors">{t.footer.legal}</button></li>
                 <li><button onClick={() => openModal('privacidad')} className="text-blue-200 hover:text-white transition-colors">{t.footer.privacy}</button></li>
                 <li><button onClick={() => openModal('cookies')} className="text-blue-200 hover:text-white transition-colors">{t.footer.cookies}</button></li>
+                <li className="flex items-start gap-2 mt-2">
+                  <MapPin size={16} className="text-[#15BABD] mt-0.5 flex-shrink-0" />
+                  <span className="text-blue-200 text-sm">C/ Francesc Vallduvi, 18<br />07011 Pol. Can Valero<br />Palma - Mallorca<br />Baleares, España</span>
+                </li>
               </ul>
               <div className="flex gap-4 mt-6">
                 <a href="https://instagram.com/nextwavemarine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#15BABD] transition-colors">
@@ -3911,9 +3911,9 @@ const PruebaMarPage = () => {
                   <Mail size={18} className="text-[#15BABD]" />
                   <a href="mailto:info@nextwave-marine.com" className="text-blue-200 hover:text-white">info@nextwave-marine.com</a>
                 </li>
-                <li className="flex items-center gap-3">
-                  <MapPin size={18} className="text-[#15BABD]" />
-                  <span className="text-blue-200">Puerto de Mallorca</span>
+                <li className="flex items-start gap-3">
+                  <MapPin size={18} className="text-[#15BABD] mt-0.5 flex-shrink-0" />
+                  <span className="text-blue-200 text-sm">C/ Francesc Vallduvi, 18<br />07011 Pol. Can Valero<br />Palma - Mallorca<br />Baleares, España</span>
                 </li>
               </ul>
             </div>
