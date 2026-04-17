@@ -2854,7 +2854,9 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">Ubicación</p>
-                  <p className="font-semibold text-gray-900">Mallorca / Baleares / España</p>
+                  <p className="font-semibold text-gray-900">C/ Francesc Vallduvi, 18</p>
+                  <p className="text-gray-600 text-sm">07011 Pol. Can Valero, Palma</p>
+                  <p className="text-gray-600 text-sm">Mallorca - Baleares, España</p>
                 </div>
               </div>
             </div>
