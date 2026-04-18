@@ -281,6 +281,13 @@ const translations = {
         "Cocinas y electrodomésticos marinos",
         "Toldos y equipamiento de cubierta",
         "Sistemas sanitarios marinos"
+      ],
+      servicesList: [
+        "Aire Acondicionado",
+        "Packs de baterías de Litio",
+        "Generadores",
+        "Potabilizadoras",
+        "Etc."
       ]
     },
     seaTrial: {
@@ -561,6 +568,13 @@ const translations = {
         "Marine galleys and appliances",
         "Awnings and deck equipment",
         "Marine sanitation systems"
+      ],
+      servicesList: [
+        "Air Conditioning",
+        "Lithium Battery Packs",
+        "Generators",
+        "Watermakers",
+        "Etc."
       ]
     },
     seaTrial: {
@@ -1165,6 +1179,13 @@ const translations = {
         "Cucine ed elettrodomestici marini",
         "Tendalini e attrezzature di coperta",
         "Sistemi sanitari marini"
+      ],
+      servicesList: [
+        "Aria Condizionata",
+        "Pacchi batterie al Litio",
+        "Generatori",
+        "Potabilizzatori",
+        "Ecc."
       ]
     },
     seaTrial: {
@@ -1718,15 +1739,29 @@ const AboutSection = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
             {/* Otros Servicios - Izquierda */}
             <div className="text-center">
-              <h3 className="text-2xl md:text-3xl font-bold mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              <h3 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                 {t.homepage?.otherServices || "OTROS"} <span className="text-[#003399]">{t.homepage?.otherServicesHighlight || "SERVICIOS"}</span>
               </h3>
-              <button 
-                onClick={() => alert(t.homepage?.comingSoon || 'Próximamente')}
-                className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
+              <ul className="space-y-2 text-left max-w-xs mx-auto mb-6">
+                {(t.otherBrands?.servicesList || [
+                  "Aire Acondicionado",
+                  "Packs de baterías de Litio",
+                  "Generadores",
+                  "Potabilizadoras",
+                  "Etc."
+                ]).map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-gray-700 text-sm">
+                    <span className="w-2.5 h-2.5 bg-[#15BABD] rounded-full flex-shrink-0"></span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link 
+                to="/otros-servicios"
+                className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300 inline-block"
               >
                 {t.homepage?.viewServices || "Ver Servicios"}
-              </button>
+              </Link>
             </div>
 
             {/* Opacmare - Centro */}
@@ -2358,8 +2393,7 @@ const WorksSection = () => {
         </div>
 
         {loading ? (
-          <div className="flex justify-center py-12">
-            <div className="loading-spinner" />
+          <div className="flex justify-center py-8"><div className="loading-spinner" />
           </div>
         ) : works.length === 0 ? (
           <div className="text-center py-16 bg-gray-50 rounded-2xl">
