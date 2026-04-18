@@ -257,6 +257,30 @@ const translations = {
         "Monitorización remota con VRM Portal",
         "Sistemas de baterías de litio inteligentes",
         "Gestión integral de energía a bordo"
+      ],
+      ecosistemsDesc: "EcoSistems ofrece soluciones avanzadas de tratamiento de aguas y sistemas ecológicos para embarcaciones. Especialistas en potabilizadoras, desalinizadoras y sistemas de gestión de aguas residuales a bordo.",
+      ecosistemsFeatures: [
+        "Potabilizadoras marinas",
+        "Sistemas de desalinización",
+        "Tratamiento de aguas residuales",
+        "Soluciones ecológicas a bordo",
+        "Mantenimiento y servicio técnico"
+      ],
+      fischerPandaDesc: "Fischer Panda es referente mundial en generadores marinos ultrasilenciosos y compactos. Sus sistemas de generación eléctrica están diseñados específicamente para el entorno náutico, ofreciendo máxima potencia con mínimo ruido y vibración.",
+      fischerPandaFeatures: [
+        "Generadores marinos ultrasilenciosos",
+        "Diseño compacto y ligero",
+        "Sistemas de propulsión híbridos",
+        "Aire acondicionado marino",
+        "Servicio técnico especializado"
+      ],
+      dometicDesc: "Dometic es líder global en soluciones de confort para embarcaciones. Desde sistemas de climatización marina hasta refrigeración, cocinas y equipamiento de cubierta, Dometic hace la vida a bordo más cómoda.",
+      dometicFeatures: [
+        "Aire acondicionado marino",
+        "Refrigeración y congelación a bordo",
+        "Cocinas y electrodomésticos marinos",
+        "Toldos y equipamiento de cubierta",
+        "Sistemas sanitarios marinos"
       ]
     },
     seaTrial: {
@@ -513,6 +537,30 @@ const translations = {
         "Remote monitoring via VRM Portal",
         "Smart lithium battery systems",
         "Complete on-board energy management"
+      ],
+      ecosistemsDesc: "EcoSistems provides advanced water treatment solutions and ecological systems for vessels. Specialists in watermakers, desalinators and on-board wastewater management systems.",
+      ecosistemsFeatures: [
+        "Marine watermakers",
+        "Desalination systems",
+        "Wastewater treatment",
+        "Eco-friendly on-board solutions",
+        "Maintenance and technical service"
+      ],
+      fischerPandaDesc: "Fischer Panda is the world reference in ultra-quiet, compact marine generators. Their power generation systems are designed specifically for the marine environment, delivering maximum power with minimum noise and vibration.",
+      fischerPandaFeatures: [
+        "Ultra-quiet marine generators",
+        "Compact and lightweight design",
+        "Hybrid propulsion systems",
+        "Marine air conditioning",
+        "Specialist technical service"
+      ],
+      dometicDesc: "Dometic is the global leader in comfort solutions for vessels. From marine climate systems to refrigeration, galleys and deck equipment, Dometic makes life on board more comfortable.",
+      dometicFeatures: [
+        "Marine air conditioning",
+        "On-board refrigeration and freezing",
+        "Marine galleys and appliances",
+        "Awnings and deck equipment",
+        "Marine sanitation systems"
       ]
     },
     seaTrial: {
@@ -791,6 +839,30 @@ const translations = {
         "Fernüberwachung über VRM Portal",
         "Intelligente Lithium-Batteriesysteme",
         "Komplettes Energiemanagement an Bord"
+      ],
+      ecosistemsDesc: "EcoSistems bietet fortschrittliche Wasseraufbereitungslösungen und ökologische Systeme für Yachten. Spezialisten für Wassermacher, Entsalzungsanlagen und Abwassermanagementsysteme an Bord.",
+      ecosistemsFeatures: [
+        "Marine Wassermacher",
+        "Entsalzungssysteme",
+        "Abwasseraufbereitung",
+        "Umweltfreundliche Bordlösungen",
+        "Wartung und technischer Service"
+      ],
+      fischerPandaDesc: "Fischer Panda ist die weltweite Referenz für ultraleise, kompakte Marinegeneratoren. Ihre Stromerzeugungssysteme sind speziell für die Yachtumgebung konzipiert und liefern maximale Leistung bei minimalem Geräusch und Vibration.",
+      fischerPandaFeatures: [
+        "Ultraleise Marinegeneratoren",
+        "Kompaktes und leichtes Design",
+        "Hybride Antriebssysteme",
+        "Marine Klimaanlage",
+        "Spezialisierter technischer Service"
+      ],
+      dometicDesc: "Dometic ist der globale Marktführer für Komfortlösungen auf Yachten. Von Klimaanlagen über Kühlung bis hin zu Kombüsen und Deckausrüstung – Dometic macht das Leben an Bord komfortabler.",
+      dometicFeatures: [
+        "Marine Klimaanlage",
+        "Kühlung und Gefrieren an Bord",
+        "Marine Kombüsen und Geräte",
+        "Markisen und Deckausrüstung",
+        "Marine Sanitärsysteme"
       ]
     },
     seaTrial: {
@@ -1069,6 +1141,30 @@ const translations = {
         "Monitoraggio remoto tramite VRM Portal",
         "Sistemi intelligenti di batterie al litio",
         "Gestione completa dell'energia a bordo"
+      ],
+      ecosistemsDesc: "EcoSistems offre soluzioni avanzate di trattamento delle acque e sistemi ecologici per imbarcazioni. Specialisti in potabilizzatori, desalinizzatori e sistemi di gestione delle acque reflue a bordo.",
+      ecosistemsFeatures: [
+        "Potabilizzatori marini",
+        "Sistemi di desalinizzazione",
+        "Trattamento acque reflue",
+        "Soluzioni ecologiche a bordo",
+        "Manutenzione e servizio tecnico"
+      ],
+      fischerPandaDesc: "Fischer Panda è il riferimento mondiale per generatori marini ultra-silenziosi e compatti. I loro sistemi di generazione elettrica sono progettati specificamente per l'ambiente nautico, offrendo massima potenza con minimo rumore e vibrazione.",
+      fischerPandaFeatures: [
+        "Generatori marini ultra-silenziosi",
+        "Design compatto e leggero",
+        "Sistemi di propulsione ibridi",
+        "Aria condizionata marina",
+        "Servizio tecnico specializzato"
+      ],
+      dometicDesc: "Dometic è il leader globale nelle soluzioni di comfort per imbarcazioni. Dai sistemi di climatizzazione marina alla refrigerazione, cucine e attrezzature di coperta, Dometic rende la vita a bordo più confortevole.",
+      dometicFeatures: [
+        "Aria condizionata marina",
+        "Refrigerazione e congelamento a bordo",
+        "Cucine ed elettrodomestici marini",
+        "Tendalini e attrezzature di coperta",
+        "Sistemi sanitari marini"
       ]
     },
     seaTrial: {
@@ -1696,7 +1792,6 @@ const OtherBrandsAccordion = () => {
     {
       id: 'victron',
       name: 'Victron Energy',
-      logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Victron_Energy_logo.svg/200px-Victron_Energy_logo.svg.png',
       description: t.otherBrands?.victronDesc || "Victron Energy es el líder mundial en sistemas de energía independiente para embarcaciones. Sus inversores, cargadores, controladores solares y sistemas de monitorización ofrecen la máxima fiabilidad y eficiencia energética a bordo.",
       features: t.otherBrands?.victronFeatures || [
         "Inversores y cargadores de alta eficiencia",
@@ -1704,6 +1799,42 @@ const OtherBrandsAccordion = () => {
         "Monitorización remota con VRM Portal",
         "Sistemas de baterías de litio inteligentes",
         "Gestión integral de energía a bordo"
+      ]
+    },
+    {
+      id: 'ecosistems',
+      name: 'EcoSistems',
+      description: t.otherBrands?.ecosistemsDesc || "EcoSistems ofrece soluciones avanzadas de tratamiento de aguas y sistemas ecológicos para embarcaciones. Especialistas en potabilizadoras, desalinizadoras y sistemas de gestión de aguas residuales a bordo.",
+      features: t.otherBrands?.ecosistemsFeatures || [
+        "Potabilizadoras marinas",
+        "Sistemas de desalinización",
+        "Tratamiento de aguas residuales",
+        "Soluciones ecológicas a bordo",
+        "Mantenimiento y servicio técnico"
+      ]
+    },
+    {
+      id: 'fischerpanda',
+      name: 'Fischer Panda',
+      description: t.otherBrands?.fischerPandaDesc || "Fischer Panda es referente mundial en generadores marinos ultrasilenciosos y compactos. Sus sistemas de generación eléctrica están diseñados específicamente para el entorno náutico, ofreciendo máxima potencia con mínimo ruido y vibración.",
+      features: t.otherBrands?.fischerPandaFeatures || [
+        "Generadores marinos ultrasilenciosos",
+        "Diseño compacto y ligero",
+        "Sistemas de propulsión híbridos",
+        "Aire acondicionado marino",
+        "Servicio técnico especializado"
+      ]
+    },
+    {
+      id: 'dometic',
+      name: 'Dometic',
+      description: t.otherBrands?.dometicDesc || "Dometic es líder global en soluciones de confort para embarcaciones. Desde sistemas de climatización marina hasta refrigeración, cocinas y equipamiento de cubierta, Dometic hace la vida a bordo más cómoda.",
+      features: t.otherBrands?.dometicFeatures || [
+        "Aire acondicionado marino",
+        "Refrigeración y congelación a bordo",
+        "Cocinas y electrodomésticos marinos",
+        "Toldos y equipamiento de cubierta",
+        "Sistemas sanitarios marinos"
       ]
     }
   ];
