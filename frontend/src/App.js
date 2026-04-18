@@ -1738,11 +1738,17 @@ const AboutSection = () => {
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
             {/* Otros Servicios - Izquierda */}
-            <div className="text-center">
+            <div className="text-center flex flex-col">
               <h3 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                 {t.homepage?.otherServices || "OTROS"} <span className="text-[#003399]">{t.homepage?.otherServicesHighlight || "SERVICIOS"}</span>
               </h3>
-              <ul className="space-y-2 text-left max-w-xs mx-auto mb-6">
+              <Link 
+                to="/otros-servicios"
+                className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300 inline-block mx-auto mb-6"
+              >
+                {t.homepage?.viewServices || "Ver Servicios"}
+              </Link>
+              <ul className="space-y-2 text-left max-w-xs mx-auto">
                 {(t.otherBrands?.servicesList || [
                   "Aire Acondicionado",
                   "Packs de baterías de Litio",
@@ -1756,12 +1762,6 @@ const AboutSection = () => {
                   </li>
                 ))}
               </ul>
-              <Link 
-                to="/otros-servicios"
-                className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300 inline-block"
-              >
-                {t.homepage?.viewServices || "Ver Servicios"}
-              </Link>
             </div>
 
             {/* Opacmare - Centro */}
