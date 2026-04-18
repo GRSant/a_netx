@@ -249,6 +249,16 @@ const translations = {
       seaTrialButton: "Solicitar",
       requestSeaTrial: "Solicitar Prueba de Mar"
     },
+    otherBrands: {
+      victronDesc: "Victron Energy es el líder mundial en sistemas de energía independiente para embarcaciones. Sus inversores, cargadores, controladores solares y sistemas de monitorización ofrecen la máxima fiabilidad y eficiencia energética a bordo.",
+      victronFeatures: [
+        "Inversores y cargadores de alta eficiencia",
+        "Controladores de carga solar MPPT",
+        "Monitorización remota con VRM Portal",
+        "Sistemas de baterías de litio inteligentes",
+        "Gestión integral de energía a bordo"
+      ]
+    },
     seaTrial: {
       backHome: "Volver al inicio",
       title: "SOLICITE UNA",
@@ -494,6 +504,16 @@ const translations = {
       seaTrialTitle: "REQUEST A SEA TRIAL",
       seaTrialButton: "Request",
       requestSeaTrial: "Request Sea Trial"
+    },
+    otherBrands: {
+      victronDesc: "Victron Energy is the world leader in independent power systems for vessels. Their inverters, chargers, solar controllers and monitoring systems offer maximum reliability and energy efficiency on board.",
+      victronFeatures: [
+        "High-efficiency inverters and chargers",
+        "MPPT solar charge controllers",
+        "Remote monitoring via VRM Portal",
+        "Smart lithium battery systems",
+        "Complete on-board energy management"
+      ]
     },
     seaTrial: {
       backHome: "Back to home",
@@ -763,6 +783,16 @@ const translations = {
       seaTrialButton: "Anfragen",
       requestSeaTrial: "Probefahrt anfragen"
     },
+    otherBrands: {
+      victronDesc: "Victron Energy ist der Weltmarktführer für unabhängige Energiesysteme auf Yachten. Ihre Wechselrichter, Ladegeräte, Solarregler und Überwachungssysteme bieten höchste Zuverlässigkeit und Energieeffizienz an Bord.",
+      victronFeatures: [
+        "Hocheffiziente Wechselrichter und Ladegeräte",
+        "MPPT-Solarladeregler",
+        "Fernüberwachung über VRM Portal",
+        "Intelligente Lithium-Batteriesysteme",
+        "Komplettes Energiemanagement an Bord"
+      ]
+    },
     seaTrial: {
       backHome: "Zurück zur Startseite",
       title: "PROBEFAHRT",
@@ -1030,6 +1060,16 @@ const translations = {
       seaTrialTitle: "RICHIEDI UNA PROVA IN MARE",
       seaTrialButton: "Richiedi",
       requestSeaTrial: "Richiedi Prova in Mare"
+    },
+    otherBrands: {
+      victronDesc: "Victron Energy è il leader mondiale nei sistemi di energia indipendente per imbarcazioni. I loro inverter, caricabatterie, regolatori solari e sistemi di monitoraggio offrono la massima affidabilità ed efficienza energetica a bordo.",
+      victronFeatures: [
+        "Inverter e caricabatterie ad alta efficienza",
+        "Regolatori di carica solare MPPT",
+        "Monitoraggio remoto tramite VRM Portal",
+        "Sistemi intelligenti di batterie al litio",
+        "Gestione completa dell'energia a bordo"
+      ]
     },
     seaTrial: {
       backHome: "Torna alla home",
@@ -1615,12 +1655,7 @@ const AboutSection = () => {
               <h3 className="text-2xl md:text-3xl font-bold mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                 {t.homepage.otherBrands} <span className="text-[#003399]">{t.homepage.otherBrandsHighlight}</span>
               </h3>
-              <button 
-                onClick={() => alert(t.homepage?.comingSoon || 'Próximamente')}
-                className="px-8 py-2.5 bg-[#15BABD] text-white font-semibold rounded-lg hover:bg-[#003399] transition-colors duration-300"
-              >
-                {t.homepage?.viewServices || "Ver Servicios"}
-              </button>
+              <OtherBrandsAccordion />
             </div>
           </div>
         </div>
@@ -1649,6 +1684,63 @@ const AboutSection = () => {
         </div>
       </div>
     </section>
+  );
+};
+
+// Other Brands Accordion
+const OtherBrandsAccordion = () => {
+  const { t } = useLanguage();
+  const [openBrand, setOpenBrand] = useState(null);
+
+  const brands = [
+    {
+      id: 'victron',
+      name: 'Victron Energy',
+      logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Victron_Energy_logo.svg/200px-Victron_Energy_logo.svg.png',
+      description: t.otherBrands?.victronDesc || "Victron Energy es el líder mundial en sistemas de energía independiente para embarcaciones. Sus inversores, cargadores, controladores solares y sistemas de monitorización ofrecen la máxima fiabilidad y eficiencia energética a bordo.",
+      features: t.otherBrands?.victronFeatures || [
+        "Inversores y cargadores de alta eficiencia",
+        "Controladores de carga solar MPPT",
+        "Monitorización remota con VRM Portal",
+        "Sistemas de baterías de litio inteligentes",
+        "Gestión integral de energía a bordo"
+      ]
+    }
+  ];
+
+  return (
+    <div className="space-y-3 text-left max-w-md mx-auto">
+      {brands.map((brand) => (
+        <div key={brand.id} className="border border-gray-200 rounded-xl overflow-hidden">
+          <button
+            onClick={() => setOpenBrand(openBrand === brand.id ? null : brand.id)}
+            className="w-full flex items-center justify-between p-4 bg-white hover:bg-gray-50 transition-colors"
+            data-testid={`brand-${brand.id}-toggle`}
+          >
+            <span className="font-bold text-[#003399] text-lg" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+              {brand.name}
+            </span>
+            <ChevronDown 
+              size={20} 
+              className={`text-[#003399] transition-transform duration-300 ${openBrand === brand.id ? 'rotate-180' : ''}`} 
+            />
+          </button>
+          {openBrand === brand.id && (
+            <div className="px-4 pb-4 bg-gray-50">
+              <p className="text-gray-600 text-sm mb-3">{brand.description}</p>
+              <ul className="space-y-1.5">
+                {brand.features.map((feature, i) => (
+                  <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
+                    <ChevronRight size={14} className="text-[#15BABD] mt-0.5 flex-shrink-0" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
   );
 };
 
