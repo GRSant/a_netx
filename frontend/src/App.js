@@ -1743,6 +1743,11 @@ const AboutSection = () => {
                 >
                   {t.homepage?.visitOpacmare || "Visitar Opacmare"}
                 </a>
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_netx-launch/artifacts/84hfs30p_image.png" 
+                  alt="Opacmare Yacht" 
+                  className="w-full max-w-sm rounded-xl shadow-lg mt-2"
+                />
               </div>
             </div>
 
