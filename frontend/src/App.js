@@ -3890,41 +3890,232 @@ const InternalPageHeader = () => {
 const OtrosServiciosPage = () => {
   const { t, language } = useLanguage();
   const { openModal } = useLegalModal();
+  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [showCodeModal, setShowCodeModal] = useState(false);
+  const [codeAction, setCodeAction] = useState(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState(null);
+  const [selectedImages, setSelectedImages] = useState([null, null, null]);
+
+  const ADMIN_CODE = "6792";
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    fetchServices();
   }, []);
+
+  const fetchServices = async () => {
+    try {
+      const response = await axios.get(`${API}/services`);
+      setServices(response.data);
+    } catch (error) {
+      console.error('Error fetching services:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleImageUpload = async (index, file) => {
+    if (!file) return;
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+      const response = await axios.post(`${API}/upload-image-optimized`, formData);
+      setSelectedImages(prev => {
+        const updated = [...prev];
+        updated[index] = response.data.url;
+        return updated;
+      });
+    } catch (error) {
+      alert('Error al subir la imagen');
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.serviceName.value;
+    const description = form.serviceDesc.value;
+    const images = selectedImages.filter(img => img !== null);
+    
+    if (!name || !description) return;
+
+    try {
+      await axios.post(`${API}/services`, { name, description, images });
+      setShowAddModal(false);
+      setSelectedImages([null, null, null]);
+      fetchServices();
+    } catch (error) {
+      alert('Error al crear el servicio');
+    }
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      await axios.delete(`${API}/services/${id}`);
+      fetchServices();
+    } catch (error) {
+      alert('Error al eliminar');
+    }
+  };
+
+  const handleCodeSubmit = (code) => {
+    if (code === ADMIN_CODE) {
+      setShowCodeModal(false);
+      if (codeAction === 'add') {
+        setShowAddModal(true);
+      } else if (codeAction === 'delete' && pendingDeleteId) {
+        handleDelete(pendingDeleteId);
+        setPendingDeleteId(null);
+      }
+    } else {
+      alert('Código incorrecto');
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <InternalPageHeader />
       <SEOHead language={language} />
 
-      {/* Main Content */}
       <main className="flex-grow bg-gray-50 py-16">
         <div className="max-w-6xl mx-auto px-6 md:px-12">
-          {/* Title */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h1 className="text-4xl sm:text-5xl font-bold mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               {t.homepage?.otherServices || "OTROS"} <span className="text-[#003399]">{t.homepage?.otherServicesHighlight || "SERVICIOS"}</span>
             </h1>
-            <p className="text-gray-600 text-lg">Próximamente más información</p>
+            <p className="text-gray-600 text-lg">{t.otherBrands?.servicesSubtitle || "Productos y servicios complementarios para tu embarcación"}</p>
           </div>
 
-          {/* Placeholder content */}
-          <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
-            <div className="text-gray-400 text-6xl mb-6">🚧</div>
-            <h2 className="text-2xl font-bold text-[#003399] mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              En construcción
-            </h2>
-            <p className="text-gray-600">
-              Estamos preparando nuevos servicios para ti. ¡Vuelve pronto!
-            </p>
+          <div className="flex justify-end mb-8">
+            <button
+              onClick={() => { setCodeAction('add'); setShowCodeModal(true); }}
+              data-testid="add-service-btn"
+              className="flex items-center gap-2 px-6 py-3 bg-[#003399] text-white font-semibold rounded-lg hover:bg-[#002266] transition-colors"
+            >
+              <Plus size={20} /> Añadir Servicio
+            </button>
           </div>
+
+          {loading ? (
+            <div className="flex justify-center py-12"><div className="loading-spinner" /></div>
+          ) : services.length === 0 ? (
+            <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
+              <Package size={48} className="mx-auto text-gray-300 mb-4" />
+              <p className="text-gray-500">{t.otherBrands?.noServices || "No hay servicios disponibles aún"}</p>
+            </div>
+          ) : (
+            <div className="space-y-8">
+              {services.map((service) => (
+                <div key={service.id} className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row">
+                  {/* Photos left */}
+                  <div className="md:w-2/5 p-4">
+                    {service.images && service.images.length > 0 ? (
+                      <div className="grid gap-2" style={{ gridTemplateRows: service.images.length === 1 ? '1fr' : service.images.length === 2 ? '1fr 1fr' : '1fr 1fr' }}>
+                        <img src={service.images[0]} alt={service.name} className="w-full h-48 object-cover rounded-xl" />
+                        {service.images.length > 1 && (
+                          <div className={`grid gap-2 ${service.images.length === 3 ? 'grid-cols-2' : ''}`}>
+                            {service.images.slice(1).map((img, i) => (
+                              <img key={i} src={img} alt={`${service.name} ${i + 2}`} className="w-full h-32 object-cover rounded-xl" />
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="w-full h-48 bg-gray-100 rounded-xl flex items-center justify-center">
+                        <Image size={40} className="text-gray-300" />
+                      </div>
+                    )}
+                  </div>
+                  {/* Info right */}
+                  <div className="md:w-3/5 p-6 flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-2xl font-bold text-[#003399] mb-3" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                        {service.name}
+                      </h3>
+                      <p className="text-gray-600 whitespace-pre-line">{service.description}</p>
+                    </div>
+                    <div className="mt-4 flex justify-end">
+                      <button
+                        onClick={() => { setPendingDeleteId(service.id); setCodeAction('delete'); setShowCodeModal(true); }}
+                        className="text-red-400 hover:text-red-600 transition-colors p-2"
+                        data-testid={`delete-service-${service.id}`}
+                      >
+                        <Trash2 size={18} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </main>
 
-      {/* Footer */}
+      {/* Code Modal */}
+      {showCodeModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setShowCodeModal(false)}>
+          <div className="bg-white rounded-2xl p-8 max-w-sm w-full" onClick={e => e.stopPropagation()}>
+            <h3 className="text-xl font-bold text-[#003399] mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Código de acceso</h3>
+            <form onSubmit={(e) => { e.preventDefault(); handleCodeSubmit(e.target.code.value); }}>
+              <input name="code" type="password" maxLength={4} placeholder="Introduce el código" className="w-full p-3 border border-gray-300 rounded-lg mb-4 text-center text-2xl tracking-widest" autoFocus />
+              <button type="submit" className="w-full py-3 bg-[#003399] text-white font-bold rounded-lg hover:bg-[#002266]">Verificar</button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Add Service Modal */}
+      {showAddModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto" onClick={() => setShowAddModal(false)}>
+          <div className="bg-white rounded-2xl p-8 max-w-2xl w-full my-8" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Nuevo Servicio</h3>
+              <button onClick={() => setShowAddModal(false)}><X size={24} className="text-gray-400" /></button>
+            </div>
+            <form onSubmit={handleSubmit}>
+              <div className="flex flex-col md:flex-row gap-6">
+                {/* Photos left */}
+                <div className="md:w-2/5 space-y-3">
+                  <p className="text-sm font-medium text-gray-700 mb-2">Fotos (max 3)</p>
+                  {[0, 1, 2].map((idx) => (
+                    <div key={idx} className="relative">
+                      {selectedImages[idx] ? (
+                        <div className="relative">
+                          <img src={selectedImages[idx]} alt={`Foto ${idx + 1}`} className="w-full h-28 object-cover rounded-lg" />
+                          <button type="button" onClick={() => setSelectedImages(prev => { const u = [...prev]; u[idx] = null; return u; })} className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1"><X size={14} /></button>
+                        </div>
+                      ) : (
+                        <label className="flex items-center justify-center w-full h-28 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-[#15BABD] transition-colors">
+                          <div className="text-center">
+                            <Plus size={24} className="mx-auto text-gray-400" />
+                            <span className="text-xs text-gray-400">Foto {idx + 1}</span>
+                          </div>
+                          <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(idx, e.target.files[0])} />
+                        </label>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                {/* Info right */}
+                <div className="md:w-3/5 space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Nombre del producto</label>
+                    <input name="serviceName" type="text" required className="w-full p-3 border border-gray-300 rounded-lg" placeholder="Ej: Aire Acondicionado Dometic" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
+                    <textarea name="serviceDesc" required rows={6} className="w-full p-3 border border-gray-300 rounded-lg resize-none" placeholder="Descripción del producto o servicio..." />
+                  </div>
+                  <button type="submit" className="w-full py-3 bg-[#003399] text-white font-bold rounded-lg hover:bg-[#002266] transition-colors">Crear Servicio</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
       <footer className="bg-[#003399] text-white py-8">
         <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
           <p className="text-blue-200 mb-4">© {new Date().getFullYear()} Nextwave Marine. {t.footer?.rights}</p>

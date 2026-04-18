@@ -99,6 +99,22 @@ class WorkUpdate(BaseModel):
     source_language: str = "es"
 
 
+class Service(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    description: str
+    images: List[str] = []
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class ServiceCreate(BaseModel):
+    name: str = Field(..., min_length=1, max_length=150)
+    description: str = Field(..., min_length=1, max_length=2000)
+    images: List[str] = Field(default=[], max_length=3)
+
+
 # Helper functions
 def create_token(email: str) -> str:
     payload = {
@@ -351,6 +367,85 @@ async def translate_all_works():
     except Exception as e:
         logger.error(f"Error in translate_all_works: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# Services endpoints
+@api_router.get("/services", response_model=List[Service])
+async def get_services():
+    services = await db.services.find({}, {"_id": 0}).sort("created_at", -1).to_list(100)
+    for svc in services:
+        if isinstance(svc.get('created_at'), str):
+            svc['created_at'] = datetime.fromisoformat(svc['created_at'])
+    return services
+
+
+@api_router.post("/services", response_model=Service)
+async def create_service(input: ServiceCreate):
+    try:
+        svc_dict = input.model_dump()
+        if len(svc_dict['images']) > 3:
+            svc_dict['images'] = svc_dict['images'][:3]
+        
+        svc_obj = Service(**svc_dict)
+        doc = svc_obj.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        
+        await db.services.insert_one(doc)
+        logger.info(f"New service created: {input.name}")
+        return svc_obj
+    except Exception as e:
+        logger.error(f"Error creating service: {e}")
+        raise HTTPException(status_code=500, detail="Error al crear el servicio")
+
+
+@api_router.delete("/services/{service_id}")
+async def delete_service(service_id: str):
+    result = await db.services.delete_one({"id": service_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Servicio no encontrado")
+    return {"message": "Servicio eliminado"}
+
+
+# Image upload with optimization
+@api_router.post("/upload-image-optimized")
+async def upload_image_optimized(file: UploadFile = File(...)):
+    try:
+        content = await file.read()
+        
+        if len(content) > 10 * 1024 * 1024:
+            raise HTTPException(status_code=400, detail="La imagen es demasiado grande (max. 10MB)")
+        
+        allowed_types = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+        if file.content_type not in allowed_types:
+            raise HTTPException(status_code=400, detail="Tipo de archivo no permitido")
+        
+        from PIL import Image as PILImage
+        import io
+        
+        img = PILImage.open(io.BytesIO(content))
+        
+        max_size = 800
+        if img.width > max_size or img.height > max_size:
+            ratio = min(max_size / img.width, max_size / img.height)
+            new_size = (int(img.width * ratio), int(img.height * ratio))
+            img = img.resize(new_size, PILImage.LANCZOS)
+        
+        if img.mode in ('RGBA', 'P'):
+            img = img.convert('RGB')
+        
+        buffer = io.BytesIO()
+        img.save(buffer, format='JPEG', quality=70, optimize=True)
+        optimized = buffer.getvalue()
+        
+        base64_content = base64.b64encode(optimized).decode('utf-8')
+        data_url = f"data:image/jpeg;base64,{base64_content}"
+        
+        return {"url": data_url, "size": len(optimized)}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error optimizing image: {e}")
+        raise HTTPException(status_code=500, detail="Error al optimizar la imagen")
 
 
 # Image upload
