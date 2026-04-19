@@ -258,14 +258,8 @@ const translations = {
         "Sistemas de baterías de litio inteligentes",
         "Gestión integral de energía a bordo"
       ],
-      ecosistemsDesc: "EcoSistems ofrece soluciones avanzadas de tratamiento de aguas y sistemas ecológicos para embarcaciones. Especialistas en potabilizadoras, desalinizadoras y sistemas de gestión de aguas residuales a bordo.",
-      ecosistemsFeatures: [
-        "Potabilizadoras marinas",
-        "Sistemas de desalinización",
-        "Tratamiento de aguas residuales",
-        "Soluciones ecológicas a bordo",
-        "Mantenimiento y servicio técnico"
-      ],
+      ecosistemsDesc: "Eco-Sistems Watermakers diseña, desarrolla y fabrica potabilizadoras/desalinizadoras de agua de mar que se caracterizan por sus eficientes sistemas de ahorro de energía. De 25 a 300 litros/hora.",
+      ecosistemsFeatures: [],
       fischerPandaDesc: "Fischer Panda es referente mundial en generadores marinos ultrasilenciosos y compactos. Sus sistemas de generación eléctrica están diseñados específicamente para el entorno náutico, ofreciendo máxima potencia con mínimo ruido y vibración.",
       fischerPandaFeatures: [
         "Generadores marinos ultrasilenciosos",
@@ -545,14 +539,8 @@ const translations = {
         "Smart lithium battery systems",
         "Complete on-board energy management"
       ],
-      ecosistemsDesc: "EcoSistems provides advanced water treatment solutions and ecological systems for vessels. Specialists in watermakers, desalinators and on-board wastewater management systems.",
-      ecosistemsFeatures: [
-        "Marine watermakers",
-        "Desalination systems",
-        "Wastewater treatment",
-        "Eco-friendly on-board solutions",
-        "Maintenance and technical service"
-      ],
+      ecosistemsDesc: "Eco-Sistems Watermakers designs, develops and manufactures seawater watermakers/desalinators characterised by their efficient energy-saving systems. From 25 to 300 litres/hour.",
+      ecosistemsFeatures: [],
       fischerPandaDesc: "Fischer Panda is the world reference in ultra-quiet, compact marine generators. Their power generation systems are designed specifically for the marine environment, delivering maximum power with minimum noise and vibration.",
       fischerPandaFeatures: [
         "Ultra-quiet marine generators",
@@ -854,14 +842,8 @@ const translations = {
         "Intelligente Lithium-Batteriesysteme",
         "Komplettes Energiemanagement an Bord"
       ],
-      ecosistemsDesc: "EcoSistems bietet fortschrittliche Wasseraufbereitungslösungen und ökologische Systeme für Yachten. Spezialisten für Wassermacher, Entsalzungsanlagen und Abwassermanagementsysteme an Bord.",
-      ecosistemsFeatures: [
-        "Marine Wassermacher",
-        "Entsalzungssysteme",
-        "Abwasseraufbereitung",
-        "Umweltfreundliche Bordlösungen",
-        "Wartung und technischer Service"
-      ],
+      ecosistemsDesc: "Eco-Sistems Watermakers entwirft, entwickelt und fertigt Seewasser-Entsalzungsanlagen, die sich durch ihre effizienten Energiesparsysteme auszeichnen. Von 25 bis 300 Liter/Stunde.",
+      ecosistemsFeatures: [],
       fischerPandaDesc: "Fischer Panda ist die weltweite Referenz für ultraleise, kompakte Marinegeneratoren. Ihre Stromerzeugungssysteme sind speziell für die Yachtumgebung konzipiert und liefern maximale Leistung bei minimalem Geräusch und Vibration.",
       fischerPandaFeatures: [
         "Ultraleise Marinegeneratoren",
@@ -1156,14 +1138,8 @@ const translations = {
         "Sistemi intelligenti di batterie al litio",
         "Gestione completa dell'energia a bordo"
       ],
-      ecosistemsDesc: "EcoSistems offre soluzioni avanzate di trattamento delle acque e sistemi ecologici per imbarcazioni. Specialisti in potabilizzatori, desalinizzatori e sistemi di gestione delle acque reflue a bordo.",
-      ecosistemsFeatures: [
-        "Potabilizzatori marini",
-        "Sistemi di desalinizzazione",
-        "Trattamento acque reflue",
-        "Soluzioni ecologiche a bordo",
-        "Manutenzione e servizio tecnico"
-      ],
+      ecosistemsDesc: "Eco-Sistems Watermakers progetta, sviluppa e produce potabilizzatori/desalinizzatori di acqua di mare caratterizzati da efficienti sistemi di risparmio energetico. Da 25 a 300 litri/ora.",
+      ecosistemsFeatures: [],
       fischerPandaDesc: "Fischer Panda è il riferimento mondiale per generatori marini ultra-silenziosi e compatti. I loro sistemi di generazione elettrica sono progettati specificamente per l'ambiente nautico, offrendo massima potenza con minimo rumore e vibrazione.",
       fischerPandaFeatures: [
         "Generatori marini ultra-silenziosi",
@@ -1844,14 +1820,8 @@ const OtherBrandsAccordion = () => {
     {
       id: 'ecosistems',
       name: 'EcoSistems',
-      description: t.otherBrands?.ecosistemsDesc || "EcoSistems ofrece soluciones avanzadas de tratamiento de aguas y sistemas ecológicos para embarcaciones. Especialistas en potabilizadoras, desalinizadoras y sistemas de gestión de aguas residuales a bordo.",
-      features: t.otherBrands?.ecosistemsFeatures || [
-        "Potabilizadoras marinas",
-        "Sistemas de desalinización",
-        "Tratamiento de aguas residuales",
-        "Soluciones ecológicas a bordo",
-        "Mantenimiento y servicio técnico"
-      ]
+      description: t.otherBrands?.ecosistemsDesc || "Eco-Sistems Watermakers diseña, desarrolla y fabrica potabilizadoras/desalinizadoras de agua de mar que se caracterizan por sus eficientes sistemas de ahorro de energía. De 25 a 300 litros/hora.",
+      features: t.otherBrands?.ecosistemsFeatures || []
     },
     {
       id: 'fischerpanda',
