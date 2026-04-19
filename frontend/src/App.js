@@ -125,8 +125,17 @@ const translations = {
         generalTeam: "Equipo General",
         jaimeRole: "Ventas y Proyectos",
         miriamRole: "Operaciones",
-        markusRole: "Técnico"
+        markusRole: "Técnico",
+        locationLabel: "Ubicación",
+        messageTo: "Mensaje para:"
       }
+    },
+    cookieBanner: {
+      title: "Valoramos tu privacidad",
+      text: "Usamos cookies para mejorar su experiencia de navegación, mostrarle anuncios o contenidos personalizados y analizar nuestro tráfico. Al hacer clic en \"Aceptar todo\" usted da su consentimiento a nuestro uso de las cookies.",
+      acceptAll: "Aceptar todo",
+      rejectAll: "Rechazar todo",
+      customize: "Personalizar"
     },
     footer: {
       description: "Tu socio de confianza en productos y servicios náuticos.",
@@ -422,8 +431,17 @@ const translations = {
         generalTeam: "General Team",
         jaimeRole: "Sales & Projects",
         miriamRole: "Operations",
-        markusRole: "Technical"
+        markusRole: "Technical",
+        locationLabel: "Location",
+        messageTo: "Message for:"
       }
+    },
+    cookieBanner: {
+      title: "We value your privacy",
+      text: "We use cookies to improve your browsing experience, show you personalised ads or content and analyse our traffic. By clicking \"Accept all\" you consent to our use of cookies.",
+      acceptAll: "Accept all",
+      rejectAll: "Reject all",
+      customize: "Customise"
     },
     footer: {
       description: "Your trusted partner in nautical products and services since 1992.",
@@ -741,8 +759,17 @@ const translations = {
         generalTeam: "Allgemeines Team",
         jaimeRole: "Vertrieb & Projekte",
         miriamRole: "Betrieb",
-        markusRole: "Technik"
+        markusRole: "Technik",
+        locationLabel: "Standort",
+        messageTo: "Nachricht an:"
       }
+    },
+    cookieBanner: {
+      title: "Wir schätzen Ihre Privatsphäre",
+      text: "Wir verwenden Cookies, um Ihr Surferlebnis zu verbessern, Ihnen personalisierte Werbung oder Inhalte anzuzeigen und unseren Datenverkehr zu analysieren. Durch Klicken auf \"Alle akzeptieren\" stimmen Sie unserer Verwendung von Cookies zu.",
+      acceptAll: "Alle akzeptieren",
+      rejectAll: "Alle ablehnen",
+      customize: "Anpassen"
     },
     footer: {
       description: "Ihr vertrauenswürdiger Partner für nautische Produkte und Dienstleistungen seit 1992.",
@@ -1060,8 +1087,17 @@ const translations = {
         generalTeam: "Team Generale",
         jaimeRole: "Vendite e Progetti",
         miriamRole: "Operazioni",
-        markusRole: "Tecnico"
+        markusRole: "Tecnico",
+        locationLabel: "Posizione",
+        messageTo: "Messaggio per:"
       }
+    },
+    cookieBanner: {
+      title: "Apprezziamo la tua privacy",
+      text: "Utilizziamo i cookie per migliorare la tua esperienza di navigazione, mostrarti annunci o contenuti personalizzati e analizzare il nostro traffico. Cliccando su \"Accetta tutto\" acconsenti all'uso dei cookie.",
+      acceptAll: "Accetta tutto",
+      rejectAll: "Rifiuta tutto",
+      customize: "Personalizza"
     },
     footer: {
       description: "Il tuo partner di fiducia in prodotti e servizi nautici dal 1992.",
@@ -3093,10 +3129,10 @@ const ContactSection = () => {
   const [selectedRecipient, setSelectedRecipient] = useState(null);
 
   const recipients = {
-    jaime: { name: 'Jaime Capell', email: 'jaime@nextwave-marine.com', role: 'Responsable de Ventas y Proyectos' },
-    miriam: { name: 'Miriam Cirella', email: 'miriam@nextwave-marine.com', role: 'Coordinadora de Operaciones y Administración' },
-    markus: { name: 'Markus Ruesseler', email: 'markus@nextwave-marine.com', role: 'Responsable Técnico' },
-    info: { name: 'NextWave Marine', email: 'info@nextwave-marine.com', role: 'Equipo General' }
+    jaime: { name: 'Jaime Capell', email: 'jaime@nextwave-marine.com', role: t.contact?.form?.jaimeRole || 'Responsable de Ventas y Proyectos' },
+    miriam: { name: 'Miriam Cirella', email: 'miriam@nextwave-marine.com', role: t.contact?.form?.miriamRole || 'Coordinadora de Operaciones y Administración' },
+    markus: { name: 'Markus Ruesseler', email: 'markus@nextwave-marine.com', role: t.contact?.form?.markusRole || 'Responsable Técnico' },
+    info: { name: 'NextWave Marine', email: 'info@nextwave-marine.com', role: t.contact?.form?.generalTeam || 'Equipo General' }
   };
 
   useEffect(() => {
@@ -3173,13 +3209,13 @@ const ContactSection = () => {
                   <a href="mailto:info@nextwave-marine.com" className="font-semibold text-gray-900 hover:text-[#003399] block">info@nextwave-marine.com</a>
                   
                   <a href="mailto:jaime@nextwave-marine.com" className="text-gray-900 hover:text-[#003399] block mt-2">jaime@nextwave-marine.com</a>
-                  <p className="text-gray-500 text-xs">Responsable de Ventas y Proyectos</p>
+                  <p className="text-gray-500 text-xs">{t.contact?.form?.jaimeRole || "Ventas y Proyectos"}</p>
                   
                   <a href="mailto:miriam@nextwave-marine.com" className="text-gray-900 hover:text-[#003399] block mt-2">miriam@nextwave-marine.com</a>
-                  <p className="text-gray-500 text-xs">Coordinadora de Operaciones y Administración</p>
+                  <p className="text-gray-500 text-xs">{t.contact?.form?.miriamRole || "Operaciones"}</p>
                   
                   <a href="mailto:markus@nextwave-marine.com" className="text-gray-900 hover:text-[#003399] block mt-2">markus@nextwave-marine.com</a>
-                  <p className="text-gray-500 text-xs">Responsable Técnico</p>
+                  <p className="text-gray-500 text-xs">{t.contact?.form?.markusRole || "Técnico"}</p>
                 </div>
               </div>
 
@@ -3188,7 +3224,7 @@ const ContactSection = () => {
                   <MapPin className="text-[#003399]" size={24} />
                 </div>
                 <div>
-                  <p className="text-gray-500 text-sm">Ubicación</p>
+                  <p className="text-gray-500 text-sm">{t.contact?.form?.locationLabel || "Ubicación"}</p>
                   <p className="font-semibold text-gray-900">C/ Francesc Vallduvi, 18</p>
                   <p className="text-gray-600 text-sm">07011 Pol. Can Valero, Palma</p>
                   <p className="text-gray-600 text-sm">Mallorca - Baleares, España</p>
@@ -3200,7 +3236,7 @@ const ContactSection = () => {
           <div className="bg-white rounded-2xl p-8 shadow-lg">
             {selectedRecipient && (
               <div className="mb-6 p-4 bg-[#003399]/10 rounded-lg border border-[#003399]/20">
-                <p className="text-sm text-gray-600">Mensaje para:</p>
+                <p className="text-sm text-gray-600">{t.contact?.form?.messageTo || "Mensaje para:"}</p>
                 <p className="font-semibold text-[#003399]">{recipients[selectedRecipient]?.name}</p>
                 <p className="text-xs text-gray-500">{recipients[selectedRecipient]?.role}</p>
                 <button 
@@ -3366,7 +3402,7 @@ const Footer = () => {
             <div className="space-y-4">
               <a href="/?to=jaime#contact" className="block p-3 border border-blue-400/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
                 <p className="text-white font-semibold text-sm">Jaime Capell</p>
-                <p className="text-[#15BABD] text-xs">Responsable de Ventas y Proyectos</p>
+                <p className="text-[#15BABD] text-xs">{t.contact?.form?.jaimeRole || "Ventas y Proyectos"}</p>
                 <p className="text-blue-200 text-sm">jaime@nextwave-marine.com</p>
                 <p className="text-blue-200 text-sm">+34 600 95 67 92</p>
                 <div className="flex gap-2 mt-1">
@@ -3376,7 +3412,7 @@ const Footer = () => {
               </a>
               <a href="/?to=miriam#contact" className="block p-3 border border-blue-400/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
                 <p className="text-white font-semibold text-sm">Miriam Cirella</p>
-                <p className="text-[#15BABD] text-xs">Coordinadora de Operaciones y Administración</p>
+                <p className="text-[#15BABD] text-xs">{t.contact?.form?.miriamRole || "Operaciones"}</p>
                 <p className="text-blue-200 text-sm">miriam@nextwave-marine.com</p>
                 <p className="text-blue-200 text-sm">+34 605 77 95 46</p>
                 <div className="flex gap-2 mt-1">
@@ -3387,7 +3423,7 @@ const Footer = () => {
               </a>
               <a href="/?to=markus#contact" className="block p-3 border border-blue-400/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
                 <p className="text-white font-semibold text-sm">Markus Ruesseler</p>
-                <p className="text-[#15BABD] text-xs">Responsable Técnico</p>
+                <p className="text-[#15BABD] text-xs">{t.contact?.form?.markusRole || "Técnico"}</p>
                 <p className="text-blue-200 text-sm">markus@nextwave-marine.com</p>
                 <p className="text-blue-200 text-sm">+34 652 53 14 80</p>
                 <div className="flex gap-2 mt-1">
@@ -3439,6 +3475,7 @@ const CookieBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const location = useLocation();
+  const { t } = useLanguage();
 
   useEffect(() => {
     // Don't show on vCard pages
@@ -3478,10 +3515,10 @@ const CookieBanner = () => {
       {/* Banner - solo este elemento captura eventos */}
       <div className={`pointer-events-auto w-full max-w-2xl mx-4 mb-6 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl p-6 md:p-8 transform transition-transform duration-300 ${isAnimating ? 'translate-y-0' : 'translate-y-full'}`}>
         <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-          Valoramos tu privacidad
+          {t.cookieBanner?.title || "Valoramos tu privacidad"}
         </h3>
         <p className="text-gray-600 text-sm md:text-base mb-6 leading-relaxed">
-          Usamos cookies para mejorar su experiencia de navegación, mostrarle anuncios o contenidos personalizados y analizar nuestro tráfico. Al hacer clic en "Aceptar todo" usted da su consentimiento a nuestro uso de las cookies.
+          {t.cookieBanner?.text || "Usamos cookies para mejorar su experiencia de navegación, mostrarle anuncios o contenidos personalizados y analizar nuestro tráfico."}
         </p>
         
         <div className="flex flex-col sm:flex-row gap-3">
@@ -3489,19 +3526,19 @@ const CookieBanner = () => {
             onClick={handleCustomize}
             className="px-6 py-3 border-2 border-[#003399] text-[#003399] font-semibold rounded-lg hover:bg-[#003399]/10 transition-colors"
           >
-            Personalizar
+            {t.cookieBanner?.customize || "Personalizar"}
           </button>
           <button
             onClick={handleReject}
             className="px-6 py-3 border-2 border-[#003399] text-[#003399] font-semibold rounded-lg hover:bg-[#003399]/10 transition-colors"
           >
-            Rechazar todo
+            {t.cookieBanner?.rejectAll || "Rechazar todo"}
           </button>
           <button
             onClick={handleAccept}
             className="px-6 py-3 bg-[#003399] text-white font-semibold rounded-lg hover:bg-[#002266] transition-colors"
           >
-            Aceptar todo
+            {t.cookieBanner?.acceptAll || "Aceptar todo"}
           </button>
         </div>
       </div>
@@ -4394,18 +4431,18 @@ const PruebaMarPage = () => {
                   className="h-16"
                 />
               </div>
-              <p className="text-blue-200 mb-4">Tu socio de confianza en productos y servicios náuticos.</p>
-              <p className="text-[#15BABD] font-medium italic">Tu pasión por el mar, nuestra especialidad.</p>
+              <p className="text-blue-200 mb-4">{t.footer?.description || "Tu socio de confianza en productos y servicios náuticos."}</p>
+              <p className="text-[#15BABD] font-medium italic">{t.footer?.slogan || "Tu pasión por el mar, nuestra especialidad."}</p>
             </div>
 
             <div>
-              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>SERVICIOS</h4>
+              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.footer?.services?.toUpperCase() || "SERVICIOS"}</h4>
               <ul className="space-y-2">
-                <li><Link to="/" className="text-blue-200 hover:text-white transition-colors">Inicio</Link></li>
-                <li><Link to="/#about" className="text-blue-200 hover:text-white transition-colors">Qué Hacemos</Link></li>
-                <li><Link to="/#services" className="text-blue-200 hover:text-white transition-colors">Quiénes Somos</Link></li>
-                <li><Link to="/trabajos" className="text-blue-200 hover:text-white transition-colors">Trabajos</Link></li>
-                <li><Link to="/#contact" className="text-blue-200 hover:text-white transition-colors">Contacto</Link></li>
+                <li><Link to="/" className="text-blue-200 hover:text-white transition-colors">{t.nav?.home || "Inicio"}</Link></li>
+                <li><Link to="/#about" className="text-blue-200 hover:text-white transition-colors">{t.nav?.services || "Qué Hacemos"}</Link></li>
+                <li><Link to="/#services" className="text-blue-200 hover:text-white transition-colors">{t.nav?.about || "Quiénes Somos"}</Link></li>
+                <li><Link to="/trabajos" className="text-blue-200 hover:text-white transition-colors">{t.nav?.works || "Trabajos"}</Link></li>
+                <li><Link to="/#contact" className="text-blue-200 hover:text-white transition-colors">{t.nav?.contact || "Contacto"}</Link></li>
               </ul>
             </div>
 
@@ -4434,7 +4471,7 @@ const PruebaMarPage = () => {
             </div>
 
             <div>
-              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>CONTACTO</h4>
+              <h4 className="font-bold text-lg mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.footer?.contact?.toUpperCase() || "CONTACTO"}</h4>
               <ul className="space-y-3">
                 <li className="flex items-center gap-3">
                   <Phone size={18} className="text-[#15BABD]" />
