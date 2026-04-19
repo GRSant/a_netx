@@ -282,7 +282,8 @@ const translations = {
         "Generadores",
         "Potabilizadoras",
         "Etc."
-      ]
+      ],
+      visitWebsite: "Visitar web"
     },
     seaTrial: {
       backHome: "Volver al inicio",
@@ -563,7 +564,8 @@ const translations = {
         "Generators",
         "Watermakers",
         "Etc."
-      ]
+      ],
+      visitWebsite: "Visit website"
     },
     seaTrial: {
       backHome: "Back to home",
@@ -859,7 +861,15 @@ const translations = {
         "Marine Kombüsen und Geräte",
         "Markisen und Deckausrüstung",
         "Marine Sanitärsysteme"
-      ]
+      ],
+      servicesList: [
+        "Klimaanlage",
+        "Lithium-Batteriepacks",
+        "Generatoren",
+        "Wassermacher",
+        "Usw."
+      ],
+      visitWebsite: "Webseite besuchen"
     },
     seaTrial: {
       backHome: "Zurück zur Startseite",
@@ -1162,7 +1172,8 @@ const translations = {
         "Generatori",
         "Potabilizzatori",
         "Ecc."
-      ]
+      ],
+      visitWebsite: "Visita il sito"
     },
     seaTrial: {
       backHome: "Torna alla home",
@@ -1808,6 +1819,7 @@ const OtherBrandsAccordion = () => {
     {
       id: 'victron',
       name: 'Victron Energy',
+      url: 'https://www.victronenergy.com',
       description: t.otherBrands?.victronDesc || "Victron Energy es el líder mundial en sistemas de energía independiente para embarcaciones. Sus inversores, cargadores, controladores solares y sistemas de monitorización ofrecen la máxima fiabilidad y eficiencia energética a bordo.",
       features: t.otherBrands?.victronFeatures || [
         "Inversores y cargadores de alta eficiencia",
@@ -1820,12 +1832,14 @@ const OtherBrandsAccordion = () => {
     {
       id: 'ecosistems',
       name: 'EcoSistems',
+      url: 'https://www.eco-sistems.com',
       description: t.otherBrands?.ecosistemsDesc || "Eco-Sistems Watermakers diseña, desarrolla y fabrica potabilizadoras/desalinizadoras de agua de mar que se caracterizan por sus eficientes sistemas de ahorro de energía. De 25 a 300 litros/hora.",
       features: t.otherBrands?.ecosistemsFeatures || []
     },
     {
       id: 'fischerpanda',
       name: 'Fischer Panda',
+      url: 'https://www.fischerpanda.de',
       description: t.otherBrands?.fischerPandaDesc || "Fischer Panda es referente mundial en generadores marinos ultrasilenciosos y compactos. Sus sistemas de generación eléctrica están diseñados específicamente para el entorno náutico, ofreciendo máxima potencia con mínimo ruido y vibración.",
       features: t.otherBrands?.fischerPandaFeatures || [
         "Generadores marinos ultrasilenciosos",
@@ -1838,6 +1852,7 @@ const OtherBrandsAccordion = () => {
     {
       id: 'dometic',
       name: 'Dometic',
+      url: 'https://www.dometic.com',
       description: t.otherBrands?.dometicDesc || "Dometic es líder global en soluciones de confort para embarcaciones. Desde sistemas de climatización marina hasta refrigeración, cocinas y equipamiento de cubierta, Dometic hace la vida a bordo más cómoda.",
       features: t.otherBrands?.dometicFeatures || [
         "Aire acondicionado marino",
@@ -1869,14 +1884,22 @@ const OtherBrandsAccordion = () => {
           {openBrand === brand.id && (
             <div className="px-4 pb-4 bg-gray-50">
               <p className="text-gray-600 text-sm mb-3">{brand.description}</p>
-              <ul className="space-y-1.5">
-                {brand.features.map((feature, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                    <ChevronRight size={14} className="text-[#15BABD] mt-0.5 flex-shrink-0" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+              {brand.features.length > 0 && (
+                <ul className="space-y-1.5 mb-3">
+                  {brand.features.map((feature, i) => (
+                    <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
+                      <ChevronRight size={14} className="text-[#15BABD] mt-0.5 flex-shrink-0" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {brand.url && (
+                <a href={brand.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 bg-[#15BABD] text-white text-sm font-semibold rounded-lg hover:bg-[#003399] transition-colors">
+                  {t.otherBrands?.visitWebsite || "Visitar web"}
+                  <ChevronRight size={14} />
+                </a>
+              )}
             </div>
           )}
         </div>
