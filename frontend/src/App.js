@@ -283,7 +283,22 @@ const translations = {
         "Potabilizadoras",
         "Etc."
       ],
-      visitWebsite: "Visitar web"
+      visitWebsite: "Visitar web",
+      servicesSubtitle: "Productos y servicios complementarios para tu embarcación",
+      noServices: "No hay servicios disponibles aún",
+      addService: "Añadir Servicio",
+      accessCode: "Código de acceso",
+      enterCode: "Introduce el código",
+      verify: "Verificar",
+      newService: "Nuevo Servicio",
+      photos: "Fotos (max 3)",
+      photo: "Foto",
+      productName: "Nombre del producto",
+      productNamePlaceholder: "Ej: Aire Acondicionado Dometic",
+      descLabel: "Descripción",
+      descPlaceholder: "Descripción del producto o servicio...",
+      createService: "Crear Servicio",
+      wrongCode: "Código incorrecto"
     },
     seaTrial: {
       backHome: "Volver al inicio",
@@ -565,7 +580,22 @@ const translations = {
         "Watermakers",
         "Etc."
       ],
-      visitWebsite: "Visit website"
+      visitWebsite: "Visit website",
+      servicesSubtitle: "Complementary products and services for your vessel",
+      noServices: "No services available yet",
+      addService: "Add Service",
+      accessCode: "Access code",
+      enterCode: "Enter the code",
+      verify: "Verify",
+      newService: "New Service",
+      photos: "Photos (max 3)",
+      photo: "Photo",
+      productName: "Product name",
+      productNamePlaceholder: "E.g.: Dometic Air Conditioning",
+      descLabel: "Description",
+      descPlaceholder: "Product or service description...",
+      createService: "Create Service",
+      wrongCode: "Incorrect code"
     },
     seaTrial: {
       backHome: "Back to home",
@@ -869,7 +899,22 @@ const translations = {
         "Wassermacher",
         "Usw."
       ],
-      visitWebsite: "Webseite besuchen"
+      visitWebsite: "Webseite besuchen",
+      servicesSubtitle: "Ergänzende Produkte und Dienstleistungen für Ihre Yacht",
+      noServices: "Noch keine Dienstleistungen verfügbar",
+      addService: "Dienst hinzufügen",
+      accessCode: "Zugangscode",
+      enterCode: "Code eingeben",
+      verify: "Bestätigen",
+      newService: "Neuer Dienst",
+      photos: "Fotos (max 3)",
+      photo: "Foto",
+      productName: "Produktname",
+      productNamePlaceholder: "Z.B.: Dometic Klimaanlage",
+      descLabel: "Beschreibung",
+      descPlaceholder: "Produkt- oder Dienstleistungsbeschreibung...",
+      createService: "Dienst erstellen",
+      wrongCode: "Falscher Code"
     },
     seaTrial: {
       backHome: "Zurück zur Startseite",
@@ -1173,7 +1218,22 @@ const translations = {
         "Potabilizzatori",
         "Ecc."
       ],
-      visitWebsite: "Visita il sito"
+      visitWebsite: "Visita il sito",
+      servicesSubtitle: "Prodotti e servizi complementari per la tua imbarcazione",
+      noServices: "Nessun servizio disponibile al momento",
+      addService: "Aggiungi Servizio",
+      accessCode: "Codice di accesso",
+      enterCode: "Inserisci il codice",
+      verify: "Verifica",
+      newService: "Nuovo Servizio",
+      photos: "Foto (max 3)",
+      photo: "Foto",
+      productName: "Nome del prodotto",
+      productNamePlaceholder: "Es: Aria Condizionata Dometic",
+      descLabel: "Descrizione",
+      descPlaceholder: "Descrizione del prodotto o servizio...",
+      createService: "Crea Servizio",
+      wrongCode: "Codice errato"
     },
     seaTrial: {
       backHome: "Torna alla home",
@@ -3987,7 +4047,7 @@ const OtrosServiciosPage = () => {
               data-testid="add-service-btn"
               className="flex items-center gap-2 px-6 py-3 bg-[#003399] text-white font-semibold rounded-lg hover:bg-[#002266] transition-colors"
             >
-              <Plus size={20} /> Añadir Servicio
+              <Plus size={20} /> {t.otherBrands?.addService || "Añadir Servicio"}
             </button>
           </div>
 
@@ -4050,10 +4110,10 @@ const OtrosServiciosPage = () => {
       {showCodeModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setShowCodeModal(false)}>
           <div className="bg-white rounded-2xl p-8 max-w-sm w-full" onClick={e => e.stopPropagation()}>
-            <h3 className="text-xl font-bold text-[#003399] mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Código de acceso</h3>
+            <h3 className="text-xl font-bold text-[#003399] mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.otherBrands?.accessCode || "Código de acceso"}</h3>
             <form onSubmit={(e) => { e.preventDefault(); handleCodeSubmit(e.target.code.value); }}>
-              <input name="code" type="password" maxLength={4} placeholder="Introduce el código" className="w-full p-3 border border-gray-300 rounded-lg mb-4 text-center text-2xl tracking-widest" autoFocus />
-              <button type="submit" className="w-full py-3 bg-[#003399] text-white font-bold rounded-lg hover:bg-[#002266]">Verificar</button>
+              <input name="code" type="password" maxLength={4} placeholder={t.otherBrands?.enterCode || "Introduce el código"} className="w-full p-3 border border-gray-300 rounded-lg mb-4 text-center text-2xl tracking-widest" autoFocus />
+              <button type="submit" className="w-full py-3 bg-[#003399] text-white font-bold rounded-lg hover:bg-[#002266]">{t.otherBrands?.verify || "Verificar"}</button>
             </form>
           </div>
         </div>
@@ -4064,14 +4124,14 @@ const OtrosServiciosPage = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto" onClick={() => setShowAddModal(false)}>
           <div className="bg-white rounded-2xl p-8 max-w-2xl w-full my-8" onClick={e => e.stopPropagation()}>
             <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Nuevo Servicio</h3>
+              <h3 className="text-xl font-bold text-[#003399]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.otherBrands?.newService || "Nuevo Servicio"}</h3>
               <button onClick={() => setShowAddModal(false)}><X size={24} className="text-gray-400" /></button>
             </div>
             <form onSubmit={handleSubmit}>
               <div className="flex flex-col md:flex-row gap-6">
                 {/* Photos left */}
                 <div className="md:w-2/5 space-y-3">
-                  <p className="text-sm font-medium text-gray-700 mb-2">Fotos (max 3)</p>
+                  <p className="text-sm font-medium text-gray-700 mb-2">{t.otherBrands?.photos || "Fotos (max 3)"}</p>
                   {[0, 1, 2].map((idx) => (
                     <div key={idx} className="relative">
                       {selectedImages[idx] ? (
@@ -4083,7 +4143,7 @@ const OtrosServiciosPage = () => {
                         <label className="flex items-center justify-center w-full h-28 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-[#15BABD] transition-colors">
                           <div className="text-center">
                             <Plus size={24} className="mx-auto text-gray-400" />
-                            <span className="text-xs text-gray-400">Foto {idx + 1}</span>
+                            <span className="text-xs text-gray-400">{t.otherBrands?.photo || "Foto"} {idx + 1}</span>
                           </div>
                           <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(idx, e.target.files[0])} />
                         </label>
@@ -4094,14 +4154,14 @@ const OtrosServiciosPage = () => {
                 {/* Info right */}
                 <div className="md:w-3/5 space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Nombre del producto</label>
-                    <input name="serviceName" type="text" required className="w-full p-3 border border-gray-300 rounded-lg" placeholder="Ej: Aire Acondicionado Dometic" />
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{t.otherBrands?.productName || "Nombre del producto"}</label>
+                    <input name="serviceName" type="text" required className="w-full p-3 border border-gray-300 rounded-lg" placeholder={t.otherBrands?.productNamePlaceholder || "Ej: Aire Acondicionado Dometic"} />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
-                    <textarea name="serviceDesc" required rows={6} className="w-full p-3 border border-gray-300 rounded-lg resize-none" placeholder="Descripción del producto o servicio..." />
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{t.otherBrands?.descLabel || "Descripción"}</label>
+                    <textarea name="serviceDesc" required rows={6} className="w-full p-3 border border-gray-300 rounded-lg resize-none" placeholder={t.otherBrands?.descPlaceholder || "Descripción del producto o servicio..."} />
                   </div>
-                  <button type="submit" className="w-full py-3 bg-[#003399] text-white font-bold rounded-lg hover:bg-[#002266] transition-colors">Crear Servicio</button>
+                  <button type="submit" className="w-full py-3 bg-[#003399] text-white font-bold rounded-lg hover:bg-[#002266] transition-colors">{t.otherBrands?.createService || "Crear Servicio"}</button>
                 </div>
               </div>
             </form>
