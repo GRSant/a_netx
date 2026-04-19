@@ -1,0 +1,13 @@
+{
+  "short_name": "NextWave Marine",
+  "name": "NextWave Marine - Marine Equipment & Services",
+  "icons": [],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#003399",
+  "background_color": "#001a4d",
+  "description": "Distribuidor autorizado de Seakeeper, Dockmate y Opacmare en Mallorca. Equipamiento y servicios náuticos premium.",
+  "lang": "es",
+  "categories": ["business", "navigation"],
+  "scope": "/"
+}

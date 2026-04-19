@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: netx-mongodb
+    restart: always
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+
+  web:
+    build: .
+    container_name: netx-web
+    restart: always
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017
+      - DB_NAME=netx_production
+      - JWT_SECRET=cambia-esto-por-una-clave-segura
+      - ADMIN_EMAIL=admin@netx.com
+      - ADMIN_PASSWORD=NETX-Admin-2024
+
+volumes:
+  mongo_data:
